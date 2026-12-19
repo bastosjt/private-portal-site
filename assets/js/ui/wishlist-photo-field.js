@@ -272,10 +272,10 @@ function getCoverScale(imageWidth, imageHeight, cropSize) {
   return Math.max(cropSize / imageWidth, cropSize / imageHeight);
 }
 
-function renderCropOverlay() {
+function renderCropOverlay(theme) {
   const overlay = document.createElement('div');
   overlay.className = 'add-modal-overlay wishlist-photo-crop-overlay is-loading';
-  overlay.dataset.theme = 'pink';
+  if (theme) overlay.dataset.theme = theme;
   overlay.innerHTML = `
     <div class="add-modal add-modal--photo-crop" role="dialog" aria-modal="true" aria-labelledby="wishlist-photo-crop-title">
       ${MODAL_DRAG_HANDLE_HTML}
@@ -350,8 +350,8 @@ function hasCropLetterbox(drawW, drawH, cropSize) {
   return drawW < cropSize - 0.5 || drawH < cropSize - 0.5;
 }
 
-function openCropModal(prepareImage) {
-  const overlay = renderCropOverlay();
+function openCropModal(prepareImage, theme) {
+  const overlay = renderCropOverlay(theme);
   const viewport = overlay.querySelector('[data-crop-viewport]');
   const windowEl = overlay.querySelector('[data-crop-window]');
   const letterboxEl = overlay.querySelector('[data-crop-letterbox]');
@@ -668,12 +668,16 @@ function openCropModal(prepareImage) {
   });
 }
 
-function openCropModalFromFile(file) {
-  return openCropModal(() => prepareImageForCrop(file));
+function openCropModalFromFile(file, theme) {
+  return openCropModal(() => prepareImageForCrop(file), theme);
 }
 
-function openCropModalFromUrl(imageUrl) {
-  return openCropModal(() => prepareImageForCropFromUrl(imageUrl));
+function openCropModalFromUrl(imageUrl, theme) {
+  return openCropModal(() => prepareImageForCropFromUrl(imageUrl), theme);
+}
+
+function getPhotoFieldTheme(root) {
+  return root.closest('[data-theme]')?.dataset.theme || '';
 }
 
 async function applyCroppedPhoto(root, dataUrl, { photoName } = {}) {
@@ -690,7 +694,7 @@ async function applyCroppedPhoto(root, dataUrl, { photoName } = {}) {
 async function handleFileSelected(root, file) {
   setPhotoError(root, '');
   try {
-    const dataUrl = await openCropModalFromFile(file);
+    const dataUrl = await openCropModalFromFile(file, getPhotoFieldTheme(root));
     await applyCroppedPhoto(root, dataUrl, { photoName: file?.name });
   } catch (error) {
     if (error?.message === 'cancelled') return;
@@ -705,7 +709,7 @@ async function handleModifyPhoto(root) {
   if (!imageUrl) return;
 
   try {
-    const dataUrl = await openCropModalFromUrl(imageUrl);
+    const dataUrl = await openCropModalFromUrl(imageUrl, getPhotoFieldTheme(root));
     await applyCroppedPhoto(root, dataUrl);
   } catch (error) {
     if (error?.message === 'cancelled') return;
@@ -723,6 +727,30 @@ function bindWishlistPhotoField(fieldWrap) {
   if (!fileInput || !hiddenInput || !trigger) return () => {};
 
   const openFilePicker = () => {
+    if (typeof window.showOpenFilePicker === 'function') {
+      window.showOpenFilePicker({
+        multiple: false,
+        excludeAcceptAllOption: false,
+        types: [{
+          description: 'Images',
+          accept: {
+            'image/jpeg': ['.jpg', '.jpeg'],
+            'image/png': ['.png'],
+            'image/webp': ['.webp'],
+            'image/gif': ['.gif'],
+          },
+        }],
+      }).then(async ([handle]) => {
+        const file = await handle?.getFile();
+        if (file) handleFileSelected(fieldWrap, file);
+      }).catch((error) => {
+        if (error?.name === 'AbortError') return;
+        fileInput.value = '';
+        fileInput.click();
+      });
+      return;
+    }
+
     fileInput.value = '';
     fileInput.click();
   };
@@ -787,7 +815,8 @@ function bindWishlistPhotoField(fieldWrap) {
 }
 
 export function initFormWishlistPhotoFields(form, category) {
-  if (!form || category?.id !== 'wishlist') return () => {};
+  const hasPhotoField = category?.fields?.some((field) => field.type === 'wishlistPhoto');
+  if (!form || !hasPhotoField) return () => {};
 
   const cleanups = [];
   form.querySelectorAll('[data-wishlist-photo-field]').forEach((fieldWrap) => {

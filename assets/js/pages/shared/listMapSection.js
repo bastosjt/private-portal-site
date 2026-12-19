@@ -38,12 +38,7 @@ export function createMapTabOptions({
 }
 
 function renderListPanelMarkup(listId, { grid = false } = {}) {
-  return `
-            <div class="act-cat-panel">
-              <span class="cat-panel-accent" aria-hidden="true"></span>
-              <ul class="act-list is-loading${grid ? ' act-list--grid' : ''}" id="${listId}"></ul>
-            </div>
-  `;
+  return `<ul class="act-list is-loading${grid ? ' act-list--grid' : ''}" id="${listId}"></ul>`;
 }
 
 function renderLayoutViewportMarkup({ layoutViewportId, layoutPanels }) {

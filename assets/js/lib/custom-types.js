@@ -7,7 +7,7 @@ import { fetchAllCustomOptions, persistCustomOptions } from '../firebase/firesto
 const LEGACY_STORAGE_KEY = 'portal-custom-options';
 
 /** Catégories dont les types proviennent exclusivement de Firestore. */
-export const FIRESTORE_OPTION_CATEGORIES = ['activities', 'restaurants', 'travels', 'movies'];
+export const FIRESTORE_OPTION_CATEGORIES = ['activities', 'restaurants', 'travels', 'movies', 'decorations'];
 
 let cache = {};
 let initPromise = null;

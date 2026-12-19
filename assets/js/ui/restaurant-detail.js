@@ -32,6 +32,7 @@ import {
   renderDetailMetaRow,
   renderDetailTravelBadge,
   revealDetailPlacePhoto,
+  showDetailMediaIconFallback,
 } from './category-detail-layout.js';
 
 const COLLECTION = 'restaurants';
@@ -160,7 +161,7 @@ export function initRestaurantDetail({ onChanged, onEdit, onMovePin, onClose, th
         revealDetailPlacePhoto(bodyEl.querySelector('.act-detail-media-wrap'), placeMedia.url);
       },
       onSettled: () => {
-        bodyEl.querySelector('.act-detail-media-stage')?.classList.remove('act-detail-media-stage--loading');
+        showDetailMediaIconFallback(bodyEl.querySelector('.act-detail-media-stage'));
       },
     });
   }
@@ -230,7 +231,7 @@ export function initRestaurantDetail({ onChanged, onEdit, onMovePin, onClose, th
     await initCustomOptions();
     currentItem = item;
     isBusy = false;
-    renderContent(item, { placeMedia: getPlacePhotoMediaFromItem(item) });
+    renderContent(item);
     setSelectedItem(item.id);
     loadPlaceMedia(item);
     overlay.classList.remove('hidden');

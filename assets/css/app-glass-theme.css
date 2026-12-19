@@ -3845,3 +3845,915 @@ body.app-page[data-app-theme="midnight"] .settings-page .settings-theme-check {
   background: rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.92);
 }
+
+/* Fond = ancien masque SVG, avec la couleur et le contour de la nav actuelle. */
+body.app-page[data-app-theme] .bottom-nav-glass {
+  display: block !important;
+  background: color-mix(in srgb, var(--bg) 78%, var(--glass-chrome-bg, var(--surface))) !important;
+  backdrop-filter: blur(28px) saturate(1.35);
+  -webkit-backdrop-filter: blur(28px) saturate(1.35);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] .bottom-nav-shape {
+  display: block !important;
+}
+
+body.app-page[data-app-theme] .bottom-nav-item .sidebar-link-icon,
+body.app-page[data-app-theme] .bottom-nav-item:hover .sidebar-link-icon {
+  background: transparent;
+  box-shadow: none;
+  color: color-mix(in srgb, var(--text-primary) 46%, transparent);
+}
+
+body.app-page[data-app-theme] .bottom-nav-item.is-active .sidebar-link-icon {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--bg) 88%, black);
+  border: 1px solid transparent;
+  border-radius: 25px;
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] .bottom-nav-fab,
+body.app-page[data-app-theme] .bottom-nav-fab:active,
+body.app-page[data-app-theme] .bottom-nav-fab.is-pressed,
+body.app-page[data-app-theme].modal-open .bottom-nav-fab {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  border: 1px solid transparent;
+  background: color-mix(in srgb, var(--bg) 88%, black);
+  color: var(--accent);
+  box-shadow: var(--neu-in);
+  transform: none;
+}
+
+body.app-page[data-app-theme] .bottom-nav-fab:active,
+body.app-page[data-app-theme] .bottom-nav-fab.is-pressed,
+body.app-page[data-app-theme].modal-open .bottom-nav-fab {
+  box-shadow: var(--neu-press);
+  transform: none;
+}
+
+body.app-page[data-app-theme] .bottom-nav-fab:active svg,
+body.app-page[data-app-theme] .bottom-nav-fab.is-pressed svg,
+body.app-page[data-app-theme].modal-open .bottom-nav-fab svg {
+  transform: rotate(90deg);
+}
+
+body.app-page[data-app-theme] .explorer-page .map-search-row {
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+}
+
+body.app-page[data-app-theme] .explorer-page .map-search-field,
+body.app-page[data-app-theme] .explorer-page .map-search.is-open .map-search-field,
+body.app-page[data-app-theme] .explorer-page .map-search-field:focus-within,
+body.app-page[data-app-theme] .map-page .map-search-field,
+body.app-page[data-app-theme] .map-page .map-search.is-open .map-search-field,
+body.app-page[data-app-theme] .map-page .map-search-field:focus-within,
+body.app-page[data-app-theme] .map-page .map-search-filter {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body.app-page[data-app-theme] .map-page .map-search-row {
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+}
+
+body.app-page[data-app-theme] .map-search-results.is-panel-open {
+  border-radius: 22px !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+}
+
+body.app-page[data-app-theme] .map-dock {
+  border-radius: 22px !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+}
+
+body.app-page[data-app-theme] .map-dock-btn:not(.is-active) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.app-page[data-app-theme] .map-dock-btn.is-active {
+  background: color-mix(in srgb, var(--map-filter-color, var(--accent)) 14%, var(--bg)) !important;
+  border-color: color-mix(in srgb, var(--map-filter-color, var(--accent)) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] .map-locate-feedback:not(.is-error):not(.is-warning) {
+  border-radius: 22px !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.12);
+}
+
+body.app-page[data-app-theme] .settings-page .settings-panel-inner,
+body.app-page[data-app-theme] .settings-page .settings-menu,
+body.app-page[data-app-theme] .settings-page .settings-profile-side-card,
+body.app-page[data-app-theme] .settings-page .settings-theme-card {
+  border-radius: 22px !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .settings-page .settings-theme-card.is-selected {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent) !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .settings-page .settings-menu-icon,
+body.app-page[data-app-theme] .settings-page .settings-profile-side-card-icon,
+body.app-page[data-app-theme] .settings-page .settings-profile-side-card--love .settings-profile-side-card-icon,
+body.app-page[data-app-theme] .settings-page .settings-row-leading {
+  border-radius: 14px !important;
+  color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] .settings-page .settings-member,
+body.app-page[data-app-theme] .settings-page .settings-btn:not(.settings-btn--danger),
+body.app-page[data-app-theme] .settings-page .settings-api-compact-row:not([data-level]),
+body.app-page[data-app-theme] .settings-page .settings-api-dashboard-inner {
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .settings-page .settings-api-compact-row[data-level] {
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .settings-page .settings-api-compact-icon,
+body.app-page[data-app-theme] .settings-page .settings-api-dashboard-icon {
+  color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-pick-card,
+body.app-page[data-app-theme] .activities-page .act-list-group--travel,
+body.app-page[data-app-theme] .activities-page .act-list--grid .act-list-group--travel.is-collapsed,
+body.app-page[data-app-theme] .activities-page .act-list-group.act-list-group--travel:not(.is-collapsed),
+body.app-page[data-app-theme] .activities-page .act-list-item-inner,
+body.app-page[data-app-theme] .activities-page .act-category-map-place,
+body.app-page[data-app-theme] .activities-page .act-list-toolbar-wrap--sticky,
+body.app-page[data-app-theme] .activities-page .act-view-switch,
+body.app-page[data-app-theme] .activities-page .empty-state:not(.empty-state--pick) {
+  border-radius: 22px !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-layout-viewport,
+body.app-page[data-app-theme] .activities-page .act-map-viewport > .act-view-panel,
+body.app-page[data-app-theme] .activities-page .act-layout-viewport > .act-view-panel,
+body.app-page[data-app-theme] .activities-page .act-cat-panel:not(.act-cat-panel--map),
+body.app-page[data-app-theme] .activities-page .act-list {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible;
+  border-radius: 0 !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-list-group.act-list-group--travel,
+body.app-page[data-app-theme] .activities-page .act-list-group.act-list-group--travel.is-collapsed {
+  border-radius: 22px !important;
+  overflow: hidden !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-cat-panel.act-cat-panel--map {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-list-item-inner {
+  background: var(--glass-panel-bg) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.12) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.12) !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-list-item--done .act-list-item-inner {
+  background: color-mix(in srgb, var(--bg) 16%, transparent) !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-list-item--done .act-list-status--done {
+  opacity: 1;
+  color: #4ade80 !important;
+  background: color-mix(in srgb, #4ade80 14%, var(--bg)) !important;
+  border-color: color-mix(in srgb, #4ade80 28%, var(--bg)) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-list-item-inner::before,
+body.app-page[data-app-theme] .activities-page .act-cat-panel::before,
+body.app-page[data-app-theme] .activities-page .act-list-group--travel::before {
+  display: none;
+}
+
+body.app-page[data-app-theme] .activities-page .act-list-group--travel {
+  background-color: var(--bg) !important;
+  background-repeat: no-repeat !important;
+  background-position: top center !important;
+  background-size: 100% 1400px !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-view-switch-btn:not(.is-active) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-filter-btn:not(.is-active) {
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .activities-page .act-filter-btn.is-active,
+body.app-page[data-app-theme] .activities-page .act-view-switch-btn.is-active {
+  color: var(--cat-color, var(--accent)) !important;
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg)) !important;
+  border-color: color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal {
+  border-radius: 22px;
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] :is(#profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal[data-theme] .add-modal-title {
+  background: var(--cat-title-gradient, none);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal-back,
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 14px;
+  color: var(--accent) !important;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal-back:active,
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal-back.is-pressed,
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal-close:active {
+  color: var(--accent) !important;
+  box-shadow: var(--neu-press) !important;
+}
+
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .form-input-wrap,
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .form-select-wrap,
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .form-textarea {
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 88%, black);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-form-footer {
+  background: transparent;
+  border-top-color: transparent;
+}
+
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-form-submit {
+  height: auto;
+  min-height: var(--btn-height-md);
+  border: none !important;
+  border-radius: 20px !important;
+  color: var(--cat-on-accent, #0c1a22) !important;
+  background: linear-gradient(135deg, var(--cat-color, var(--accent)) 0%, var(--cat-color-deep, color-mix(in srgb, var(--cat-color, var(--accent)) 75%, #000)) 100%) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  filter: none;
+}
+
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-form-submit:hover,
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-form-submit:active {
+  color: var(--cat-on-accent, #0c1a22) !important;
+  background: linear-gradient(135deg, var(--cat-color, var(--accent)) 0%, var(--cat-color-deep, color-mix(in srgb, var(--cat-color, var(--accent)) 75%, #000)) 100%) !important;
+  filter: none;
+}
+
+body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-form-submit:active {
+  box-shadow: var(--neu-press) !important;
+}
+
+@media (max-width: 639px) {
+  body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal {
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+@media (min-width: 640px) {
+  body.app-page[data-app-theme] :is(#profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal-body,
+  body.app-page[data-app-theme] :is(#profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal-content,
+  body.app-page[data-app-theme] :is(#profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-form,
+  body.app-page[data-app-theme] :is(#profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-form-scroll {
+    flex: none;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .add-modal {
+  border-radius: 22px;
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .add-modal-title {
+  background: var(--cat-title-gradient, none);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .add-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 14px;
+  color: var(--cat-color, var(--accent)) !important;
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .add-modal-close:active {
+  color: var(--cat-color, var(--accent)) !important;
+  box-shadow: var(--neu-press) !important;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-media-wrap {
+  border-radius: 22px;
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+  background: var(--glass-panel-bg);
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .url-import-preview__price-badge,
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-media-type-icon {
+  color: var(--cat-color, var(--accent)) !important;
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-schedule-note {
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-card {
+  border-radius: 22px;
+  background: var(--glass-panel-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-toggle-icon,
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-card.is-done .act-done-toggle-icon {
+  border-radius: 14px;
+  color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-card.is-done .act-done-toggle-icon,
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-card.is-done .act-done-icon--checked {
+  color: #4ade80;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-card.is-done .act-done-toggle-icon {
+  background: color-mix(in srgb, #4ade80 14%, var(--bg));
+  border-color: color-mix(in srgb, #4ade80 28%, var(--bg));
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-card.is-done .act-done-toggle-label {
+  color: #4ade80;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-switch-track {
+  background: color-mix(in srgb, var(--bg) 88%, black);
+  border: 1px solid transparent;
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-card.is-done .act-done-switch-track {
+  background: color-mix(in srgb, #4ade80 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, #4ade80 28%, var(--bg));
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-switch-thumb {
+  background: color-mix(in srgb, var(--surface) 88%, white);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-done-card.is-done .act-done-switch-thumb {
+  background: #4ade80;
+  border-color: color-mix(in srgb, #4ade80 28%, var(--bg));
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-actions {
+  background: transparent !important;
+  border-top-color: transparent !important;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-actions-divider {
+  background: transparent;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-btn {
+  border-radius: 20px !important;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-btn--edit,
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-btn--edit:not(:disabled):hover {
+  color: var(--text-primary) !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  filter: none;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-btn--delete,
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-btn--delete:not(:disabled):hover {
+  color: #ff8a8a !important;
+  background: color-mix(in srgb, #ff6b6b 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, #ff6b6b 28%, transparent) !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-btn--move-pin,
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-btn--move-pin:not(:disabled):hover {
+  color: var(--cat-on-accent, #0c1a22) !important;
+  background: linear-gradient(135deg, var(--cat-color) 0%, var(--cat-color-deep, color-mix(in srgb, var(--cat-color) 75%, #000)) 100%) !important;
+  border: none !important;
+  box-shadow: var(--neu-up-sm) !important;
+  filter: none;
+}
+
+body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .act-detail-btn:not(:disabled):active {
+  box-shadow: var(--neu-press) !important;
+  filter: none;
+}
+
+body.app-page[data-app-theme] .wishlist-author-switch {
+  border-radius: 22px !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.12) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.12) !important;
+}
+
+body.app-page[data-app-theme] .wishlist-author-switch .act-view-switch-btn {
+  border-radius: 14px !important;
+}
+
+body.app-page[data-app-theme] .wishlist-author-switch .act-view-switch-btn:not(.is-active) {
+  color: color-mix(in srgb, var(--text-primary) 62%, transparent) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.app-page[data-app-theme] .wishlist-author-switch .act-view-switch-btn.is-active {
+  color: var(--cat-color, var(--accent)) !important;
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] .empty-state:not(.empty-state--pick) {
+  border-radius: 22px !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.12) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.12) !important;
+}
+
+body.app-page[data-app-theme] .empty-state-icon {
+  border-radius: 14px !important;
+  opacity: 1 !important;
+  color: var(--cat-color, var(--accent)) !important;
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] .empty-state-cta,
+body.app-page[data-app-theme] .cat-empty-cta {
+  border-radius: 14px !important;
+  color: var(--cat-color, var(--accent)) !important;
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent) !important;
+  box-shadow: var(--neu-up-sm) !important;
+  filter: none !important;
+}
+
+body.app-page[data-app-theme] .empty-state-cta:active,
+body.app-page[data-app-theme] .cat-empty-cta:active {
+  box-shadow: var(--neu-press) !important;
+  filter: none !important;
+}
+
+@media (max-width: 639px) {
+  body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .add-modal {
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop-overlay.is-active {
+  background: var(--glass-modal-overlay);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop-overlay .add-modal--photo-crop {
+  border-radius: 22px;
+  background: var(--glass-modal-bg, var(--surface));
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+  backdrop-filter: blur(calc(var(--glass-blur, 12px) + 6px)) saturate(1.18);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur, 12px) + 6px)) saturate(1.18);
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop-overlay[data-theme] .wishlist-photo-crop-head .add-modal-title {
+  background: var(--cat-title-gradient, none);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop__viewport {
+  border-radius: 22px;
+  border: 1px solid var(--surface-border);
+  background: color-mix(in srgb, var(--bg) 88%, black);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop__letterbox,
+body.app-page[data-app-theme] .wishlist-photo-crop__window {
+  border-radius: 22px;
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop__window {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop__align-btn {
+  border-radius: 14px;
+  color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop__align-btn:active {
+  box-shadow: var(--neu-press);
+  transform: none;
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop-footer {
+  background: transparent;
+  border-top-color: transparent;
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop-footer .add-form-submit {
+  height: auto;
+  min-height: var(--btn-height-md);
+  border-radius: 20px !important;
+  filter: none !important;
+  transform: none;
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop-footer [data-crop-cancel],
+body.app-page[data-app-theme] .wishlist-photo-crop-footer [data-crop-cancel]:hover,
+body.app-page[data-app-theme] .wishlist-photo-crop-footer [data-crop-cancel]:active,
+body.app-page[data-app-theme] .wishlist-photo-crop-footer [data-crop-cancel]:focus-visible {
+  color: var(--text-primary) !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop-footer [data-crop-apply],
+body.app-page[data-app-theme] .wishlist-photo-crop-footer [data-crop-apply]:hover,
+body.app-page[data-app-theme] .wishlist-photo-crop-footer [data-crop-apply]:active,
+body.app-page[data-app-theme] .wishlist-photo-crop-footer [data-crop-apply]:focus-visible {
+  color: var(--cat-on-accent, #0c1a22) !important;
+  background: linear-gradient(135deg, var(--cat-color, var(--accent)) 0%, var(--cat-color-deep, color-mix(in srgb, var(--cat-color, var(--accent)) 75%, #000)) 100%) !important;
+  border: none !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .wishlist-photo-crop-footer .add-form-submit:active {
+  box-shadow: var(--neu-press) !important;
+}
+
+@media (max-width: 639px) {
+  body.app-page[data-app-theme] .wishlist-photo-crop-overlay .add-modal--photo-crop {
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+body.app-page[data-app-theme] .confirm-delete-overlay.is-active {
+  background: var(--glass-modal-overlay);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+body.app-page[data-app-theme] .confirm-delete-dialog {
+  border-radius: 22px;
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] .confirm-delete-icon {
+  border-radius: 14px;
+  color: #ff8a8a;
+  background: color-mix(in srgb, #ff6b6b 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, #ff6b6b 28%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] .confirm-delete-title {
+  font-weight: 600;
+}
+
+body.app-page[data-app-theme] .confirm-delete-item {
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg) 88%, black);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] .confirm-delete-btn {
+  border-radius: 20px;
+}
+
+body.app-page[data-app-theme] .confirm-delete-btn--cancel,
+body.app-page[data-app-theme] .confirm-delete-btn--cancel:hover,
+body.app-page[data-app-theme] .confirm-delete-btn--cancel:active {
+  color: var(--text-primary);
+  background: var(--glass-panel-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] .confirm-delete-btn--confirm,
+body.app-page[data-app-theme] .confirm-delete-btn--confirm:hover,
+body.app-page[data-app-theme] .confirm-delete-btn--confirm:active {
+  color: #ff8a8a;
+  background: color-mix(in srgb, #ff6b6b 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, #ff6b6b 28%, transparent);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] .confirm-delete-btn--cancel:active,
+body.app-page[data-app-theme] .confirm-delete-btn--confirm:active {
+  box-shadow: var(--neu-press);
+  transform: none;
+}
+
+body.app-page[data-app-theme] .map-pin-move-bar {
+  border-radius: 22px;
+  background: var(--glass-modal-bg, var(--surface));
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+  backdrop-filter: blur(calc(var(--glass-blur, 12px) + 6px)) saturate(1.18);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur, 12px) + 6px)) saturate(1.18);
+}
+
+body.app-page[data-app-theme] .map-pin-move-btn {
+  border-radius: 20px;
+}
+
+body.app-page[data-app-theme] .map-pin-move-btn--cancel,
+body.app-page[data-app-theme] .map-pin-move-btn--cancel:hover,
+body.app-page[data-app-theme] .map-pin-move-btn--cancel:active {
+  color: var(--text-primary);
+  background: var(--glass-panel-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] .map-pin-move-btn--confirm,
+body.app-page[data-app-theme] .map-pin-move-btn--confirm:hover,
+body.app-page[data-app-theme] .map-pin-move-btn--confirm:active {
+  color: var(--cat-on-accent, #0c1a22);
+  background: linear-gradient(135deg, var(--cat-color, var(--accent)) 0%, var(--cat-color-deep, color-mix(in srgb, var(--cat-color, var(--accent)) 75%, #000)) 100%);
+  border: none;
+  box-shadow: var(--neu-up-sm);
+  filter: none;
+}
+
+body.app-page[data-app-theme] .map-pin-move-btn--cancel:active,
+body.app-page[data-app-theme] .map-pin-move-btn--confirm:active {
+  box-shadow: var(--neu-press);
+  transform: none;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .add-modal.filter-modal {
+  border-radius: 22px;
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .add-modal-title {
+  background: var(--cat-title-gradient, none);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .add-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 14px;
+  color: var(--cat-color, var(--accent)) !important;
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg)) !important;
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent) !important;
+  box-shadow: var(--neu-in) !important;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .add-modal-close:active {
+  color: var(--cat-color, var(--accent)) !important;
+  box-shadow: var(--neu-press) !important;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-section--collapsible {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--glass-panel-bg);
+  border: 1px solid var(--surface-border);
+  box-shadow: none;
+  filter: drop-shadow(3px 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-section--collapsible .filter-section-toggle {
+  border-radius: 22px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-section--collapsible .filter-check-list-wrap,
+body.app-page[data-app-theme] .filter-modal-overlay .filter-section--collapsible .filter-check-list-inner {
+  border-radius: inherit;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-section--collapsible .filter-check-list-wrap,
+body.app-page[data-app-theme] .filter-modal-overlay .filter-section--collapsible .filter-check-list-inner {
+  overflow: hidden;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-section--collapsible:not(.is-expanded) .filter-check-list {
+  padding-block: 0;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-check-item {
+  border-radius: 14px;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+  box-shadow: none;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-check-item.is-active,
+body.app-page[data-app-theme] .filter-modal-overlay .filter-check-item.is-active .filter-check-label {
+  color: var(--cat-color, var(--accent));
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-check-item.is-active {
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg));
+  border-color: color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-check-box {
+  border-radius: 8px;
+  color: transparent;
+  background: color-mix(in srgb, var(--text-primary) 12%, var(--bg));
+  border: 1.5px solid color-mix(in srgb, var(--text-primary) 38%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-check-item.is-active .filter-check-box {
+  color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg));
+  border-color: color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-modal-actions {
+  background: transparent;
+  border-top-color: transparent;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-reset-btn,
+body.app-page[data-app-theme] .filter-modal-overlay .filter-apply-btn {
+  border-radius: 20px !important;
+  filter: none !important;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-reset-btn,
+body.app-page[data-app-theme] .filter-modal-overlay .filter-reset-btn:hover,
+body.app-page[data-app-theme] .filter-modal-overlay .filter-reset-btn:active {
+  color: var(--text-primary) !important;
+  background: var(--glass-panel-bg) !important;
+  border: 1px solid var(--surface-border) !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-apply-btn,
+body.app-page[data-app-theme] .filter-modal-overlay .filter-apply-btn:hover,
+body.app-page[data-app-theme] .filter-modal-overlay .filter-apply-btn:active {
+  color: var(--cat-on-accent, #0c1a22) !important;
+  background: linear-gradient(135deg, var(--cat-color, var(--accent)) 0%, var(--cat-color-deep, color-mix(in srgb, var(--cat-color, var(--accent)) 75%, #000)) 100%) !important;
+  border: none !important;
+  box-shadow: var(--neu-up-sm) !important;
+}
+
+body.app-page[data-app-theme] .filter-modal-overlay .filter-reset-btn:active,
+body.app-page[data-app-theme] .filter-modal-overlay .filter-apply-btn:active {
+  box-shadow: var(--neu-press) !important;
+  transform: none;
+}
+
+@media (max-width: 639px) {
+  body.app-page[data-app-theme] .filter-modal-overlay .add-modal.filter-modal {
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+body.app-page[data-app-theme] #add-modal-overlay .form-select-add-btn {
+  border-radius: 14px;
+  color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent);
+  box-shadow: var(--neu-in);
+}
+
+body.app-page[data-app-theme] #add-modal-overlay .form-select-add-btn:active {
+  box-shadow: var(--neu-press);
+}
+
+body.app-page[data-app-theme] #add-modal-overlay .form-select-add-btn:focus-visible {
+  outline: 2px solid var(--cat-color, var(--accent));
+  outline-offset: 2px;
+}

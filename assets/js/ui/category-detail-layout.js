@@ -45,8 +45,12 @@ function renderDetailMediaStage({
 } = {}) {
   const stageClasses = [
     'act-detail-media-stage',
+    'act-detail-media-stage--shimmer',
     photoVisible && photoUrl ? 'act-detail-media-stage--photo-visible' : '',
     isLoading ? 'act-detail-media-stage--loading' : '',
+    !isLoading && !(photoVisible && photoUrl) && fallbackIconHtml
+      ? 'act-detail-media-stage--icon-only'
+      : '',
   ].filter(Boolean).join(' ');
 
   const layers = [];
@@ -86,7 +90,7 @@ export function revealDetailPlacePhoto(mediaWrapEl, photoUrl) {
   }
 
   const reveal = () => {
-    stage.classList.remove('act-detail-media-stage--loading');
+    stage.classList.remove('act-detail-media-stage--loading', 'act-detail-media-stage--icon-only');
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         stage.classList.add('act-detail-media-stage--photo-visible');
@@ -101,8 +105,23 @@ export function revealDetailPlacePhoto(mediaWrapEl, photoUrl) {
 
   img?.addEventListener('load', reveal, { once: true });
   img?.addEventListener('error', () => {
-    stage.classList.remove('act-detail-media-stage--loading');
+    showDetailMediaIconFallback(stage);
   }, { once: true });
+}
+
+export function showDetailMediaIconFallback(stage) {
+  if (!stage) return;
+
+  const wasLoading = stage.classList.contains('act-detail-media-stage--loading');
+  stage.classList.remove(
+    'act-detail-media-stage--loading',
+    'act-detail-media-stage--photo-visible',
+  );
+  stage.querySelector('.act-detail-media-image')?.remove();
+
+  if (wasLoading || stage.classList.contains('act-detail-media-stage--icon-only')) return;
+
+  stage.classList.add('act-detail-media-stage--icon-only');
 }
 
 export function renderDetailGooglePlaceIcon({
@@ -139,7 +158,7 @@ export function renderDetailPlaceMedia(media, {
       fallbackIconHtml,
       photoUrl,
       googleIcon,
-      photoVisible: photoVisible || Boolean(photoUrl),
+      photoVisible,
       isLoading,
     });
   }

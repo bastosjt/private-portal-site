@@ -56,10 +56,18 @@
   transition: none;
 }
 
+/* L’explorateur reste opaque : le verre est déjà flou au premier pixel visible. */
+#page-root.is-page-entering-glass {
+  opacity: 1;
+  transform: translate3d(0, 12px, 0);
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #page-root,
   #page-root.is-page-leaving,
-  #page-root.is-page-entering {
+  #page-root.is-page-entering,
+  #page-root.is-page-entering-glass {
     transition: none !important;
     transform: none !important;
     filter: none !important;
@@ -462,23 +470,21 @@ body.modal-open {
 }
 
 .page-header {
-  position: fixed;
-  top: 0;
-  left: var(--sidebar-width);
-  right: 0;
-  z-index: 170;
+  position: relative;
+  z-index: 2;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: var(--page-header-offset);
-  margin: 0;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 var(--page-inset-x);
   padding:
-    calc(var(--chrome-bar-pad-y) + env(safe-area-inset-top, 0px))
+    calc(var(--page-inset-x) + env(safe-area-inset-top, 0px))
     var(--page-inset-x)
-    var(--chrome-bar-pad-y);
-  background: var(--surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+    0;
+  background: transparent;
+  border-bottom: none;
+  box-shadow: none;
   pointer-events: auto;
 }
 
@@ -507,19 +513,24 @@ body.modal-open {
   display: none !important;
 }
 
-.page-header-content {
-  min-width: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.page-header:not(:has(.page-header-back:not([hidden]))) {
+  display: block;
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--page-inset-x)) 0 0;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.page-header:not(:has(.page-header-back:not([hidden]))) > * {
+  display: none;
 }
 
 .page-header-mobile-group {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
 }
 
 .page-header-mobile-group .page-header-mobile-icon {
@@ -541,6 +552,7 @@ body.modal-open {
 
 .page-header-back:active {
   transform: scale(0.94);
+  box-shadow: var(--neu-press);
 }
 
 .page-header.is-swapping .page-header-back:active {
@@ -549,30 +561,57 @@ body.modal-open {
 
 .page-header-mobile-icon {
   display: flex;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: var(--bg);
-  box-shadow: var(--neu-up-sm);
-  color: var(--accent);
+  border-radius: 14px;
+  color: var(--cat-color, var(--accent));
+  background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 28%, transparent);
+  box-shadow: var(--neu-in);
 }
 
 .page-header-mobile-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 .page-header-title {
-  font-size: 1.35rem;
+  font-size: 2rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: var(--text-primary);
 }
 
-[data-theme] .page-header-title,
+.page-header .page-header-title {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--text-primary);
+}
+
+.page-header-mobile-group .page-header-title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.page-header[data-theme] .page-header-mobile-group .page-header-title {
+  background: var(--cat-title-gradient, none);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
 [data-theme] .section-head h2 {
   background: var(--cat-title-gradient);
   -webkit-background-clip: text;
@@ -581,14 +620,16 @@ body.modal-open {
 }
 
 .page-header-sub {
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+  margin-top: 4px;
+  font-size: 0.95rem;
+  font-weight: 450;
+  color: var(--text-muted);
   line-height: 1.3;
 }
 
-[data-theme] .page-header-sub {
-  color: var(--cat-header-sub, var(--cat-color));
-  font-weight: 500;
+.page-header .page-header-sub {
+  color: var(--text-muted);
+  font-weight: 450;
 }
 
 [data-theme] .section-head p {
@@ -601,8 +642,7 @@ body.modal-open {
 }
 
 .page-header-mobile-icon[data-theme] {
-  color: var(--cat-color);
-  box-shadow: var(--neu-up-sm), 0 0 16px color-mix(in srgb, var(--cat-color) 20%, transparent);
+  color: var(--cat-color, var(--accent));
 }
 
 .btn-menu {
@@ -635,6 +675,15 @@ body.modal-open {
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  #page-header-root,
+  #page-root {
+    width: 100%;
+  }
+
   .sidebar {
     width: 100vw;
     height: 100dvh;
@@ -721,9 +770,17 @@ body.modal-open {
     --page-inset-top: 20px;
     --page-inset-bottom: 48px;
     padding:
-      calc(var(--page-header-offset) + var(--page-inset-x))
+      0
       var(--page-inset-x)
       var(--page-inset-x);
+  }
+
+  #page-header-root {
+    --page-inset-x: 18px;
+  }
+
+  .page-header {
+    left: auto;
   }
 
   .btn-menu {
@@ -752,6 +809,43 @@ body.modal-open {
 @media (min-width: 901px) {
   .page-intro {
     margin-bottom: var(--section-gap);
+  }
+
+  .page-intro-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 0 12px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.15s ease;
+  }
+
+  .page-intro-back-icon {
+    display: flex;
+    width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .page-intro-back-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .page-intro-back:hover {
+    color: var(--text-primary);
+  }
+
+  [data-theme] .page-intro-back:hover {
+    color: var(--cat-color, var(--text-primary));
   }
 
   .page-intro-title {

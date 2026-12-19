@@ -18,15 +18,32 @@ export function routeHref(routeId) {
   return `#${routeId}`;
 }
 
-export function mapPlaceHref(categoryId, itemId, { move = false } = {}) {
+function parsePlaceParam(place) {
+  if (!place) return null;
+  const sep = place.indexOf(':');
+  if (sep === -1) return null;
+  const categoryId = place.slice(0, sep);
+  const itemId = place.slice(sep + 1);
+  if (!categoryId || !itemId) return null;
+  return { categoryId, itemId };
+}
+
+export function mapPlaceHref(categoryId, itemId, { move = false, from = '' } = {}) {
   const params = new URLSearchParams();
   params.set('place', `${categoryId}:${itemId}`);
   if (move) params.set('move', '1');
+  if (from && VALID_ROUTES.has(from) && from !== 'carte') params.set('from', from);
   return `#carte?${params.toString()}`;
 }
 
-export function mapPlaceMoveHref(categoryId, itemId) {
-  return mapPlaceHref(categoryId, itemId, { move: true });
+export function mapPlaceMoveHref(categoryId, itemId, { from = '' } = {}) {
+  return mapPlaceHref(categoryId, itemId, { move: true, from });
+}
+
+export function placeReturnHref(route, categoryId, itemId) {
+  const params = new URLSearchParams();
+  params.set('place', `${categoryId}:${itemId}`);
+  return `#${route}?${params.toString()}`;
 }
 
 export function getMapPlaceFromHash() {
@@ -35,21 +52,37 @@ export function getMapPlaceFromHash() {
   if (route !== 'carte' || !query) return null;
 
   const params = new URLSearchParams(query);
-  const place = params.get('place');
-  if (!place) return null;
+  const parsed = parsePlaceParam(params.get('place'));
+  if (!parsed) return null;
 
-  const sep = place.indexOf(':');
-  if (sep === -1) return null;
-
-  const categoryId = place.slice(0, sep);
-  const itemId = place.slice(sep + 1);
-  if (!categoryId || !itemId) return null;
+  const from = params.get('from') || '';
 
   return {
-    categoryId,
-    itemId,
+    ...parsed,
     move: params.get('move') === '1',
+    from: VALID_ROUTES.has(from) && from !== 'carte' ? from : '',
   };
+}
+
+export function getPlaceFromHash() {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [route, query] = raw.split('?');
+  if (!query || !VALID_ROUTES.has(route) || route === 'carte') return null;
+
+  const parsed = parsePlaceParam(new URLSearchParams(query).get('place'));
+  if (!parsed) return null;
+
+  return { route, ...parsed };
+}
+
+export function clearPlaceHash() {
+  const place = getPlaceFromHash();
+  if (!place) return;
+  window.history.replaceState(
+    {},
+    '',
+    `${window.location.pathname}${window.location.search}#${place.route}`,
+  );
 }
 
 export function clearMapPlaceHash() {

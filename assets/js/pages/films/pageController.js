@@ -34,7 +34,7 @@ const { init, destroy, refresh } = createListPageController({
   filterFieldKeys: ['type', 'genre'],
   sortOptions: SORT_OPTIONS,
   statusFilterOptions: STATUS_FILTER_OPTIONS,
-  filterDefaults: { type: [], genre: [], status: 'all' },
+  filterDefaults: { type: [], genre: [], status: 'todo' },
   getFilterSections: createListFilterSections({
     statusOptions: STATUS_FILTER_OPTIONS,
     sortOptions: SORT_OPTIONS,

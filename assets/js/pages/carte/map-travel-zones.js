@@ -1,5 +1,5 @@
-import { findCachedItemById } from '../../data/appDataCache.js';
-import { getPlaceBoundary, resetPlaceBoundaryCache } from '../../lib/place-boundary.js';
+import { findCachedItemById, getCachedItems } from '../../data/appDataCache.js';
+import { getPlaceBoundary, prefetchPlaceBoundaries } from '../../lib/place-boundary.js';
 
 const TRAVEL_ZONE_COLOR = '#0ea5e9';
 const TRAVEL_ZONE_FILL_OPACITY = ['case', ['==', ['get', 'done'], 1], 0.1, 0.2];
@@ -11,7 +11,7 @@ let syncTravelZonesGeneration = 0;
 
 function getTravelLabel(marker) {
   const item = findCachedItemById('travels', marker.id);
-  return item?.localisation?.trim() || marker.title;
+  return item?.localisation?.trim() || item?.pays?.trim() || marker.title;
 }
 
 function syncTravelZonePaint(map) {
@@ -116,6 +116,7 @@ export async function syncTravelZones(map, { markers = [], visible = true } = {}
       label: getTravelLabel(marker),
       lat,
       lng,
+      travelId: marker.id,
     });
 
     if (!geometry) continue;
@@ -141,7 +142,21 @@ export async function syncTravelZones(map, { markers = [], visible = true } = {}
   map.triggerRepaint?.();
 }
 
+export function warmupTravelBoundaries() {
+  const travels = getCachedItems('travels') ?? [];
+  prefetchPlaceBoundaries(travels.flatMap((travel) => {
+    const lat = Number(travel.latitude);
+    const lng = Number(travel.longitude);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return [];
+    return [{
+      label: travel.localisation?.trim() || travel.pays?.trim() || travel.nom,
+      lat,
+      lng,
+      travelId: travel.id,
+    }];
+  }));
+}
+
 export function resetTravelZonesState() {
   syncTravelZonesGeneration = 0;
-  resetPlaceBoundaryCache();
 }

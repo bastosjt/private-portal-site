@@ -1,9 +1,9 @@
 import { BASE_THEME, COUPLE_START_DATE, MAP_THEME, getCategoryById, getUserDisplayName } from '../../config.js';
 import {
   ensurePrefetch,
+  findCachedItemById,
   getNearestMapPlacesFromCache,
   countGeolocatedPlacesFromCache,
-  getCachedItems,
 } from '../../data/appDataCache.js';
 import { getUserLocationLngLat, onUserLocationChange } from '../../lib/user-location.js';
 import { MAP_FALLBACK_CENTER } from '../carte/map-markers.js';
@@ -11,28 +11,45 @@ import { initCustomOptions, getFieldOptionLabel } from '../../lib/custom-types.j
 import { animateCount, animateCountElements } from '../../lib/animate-count.js';
 import { escapeHtml } from '../../lib/escape-html.js';
 import { renderNavIcon } from '../../lib/lucide-icon.js';
-import { mapPlaceHref, mapPlaceMoveHref } from '../../navigation/router.js';
+import {
+  mapPlaceHref,
+  mapPlaceMoveHref,
+  getRouteFromHash,
+  getPlaceFromHash,
+  clearPlaceHash,
+} from '../../navigation/router.js';
 import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js';
 import { initAddItem } from '../../ui/add-item.js';
 import { sidebarIcon } from '../../ui/sidebar.js';
 import { warmMapForApp } from '../carte/map-warmup.js';
-import { destroyHomeMapPreview, initHomeMapPreview } from './home-map-preview.js';
+import {
+  destroyHomeMapPreview,
+  initHomeMapPreview,
+  isHomeMapPreviewActive,
+  syncHomeMapPreview,
+} from './home-map-preview.js';
 import { destroyDaysStoryLoveHearts, initDaysStoryLoveHearts } from './days-story-love.js';
 import { renderExplorerSection } from '../../ui/explorer-section.js';
 import { setPageHeaderSub, setPageHeaderTitle } from '../../ui/page-header.js';
 import { renderActivityTypeIcon } from '../activites/IconsType.js';
+import {
+  renderActivityListTypeIcon,
+  renderTravelListTypeIcon,
+} from '../activites/scheduleDisplay.js';
 import { renderRestaurantTypeIcon } from '../restaurants/IconsType.js';
 import { renderTravelTypeIcon } from '../voyages/IconsType.js';
-import { isTravelLinkedItem } from '../../lib/travel-link.js';
+import { renderTaggedListTypeIcon } from '../../lib/item-tags.js';
 import { getDisplayNameForUid, getPartnerUid } from '../../lib/user-profile.js';
 
-const HOME_DETAIL_CATEGORIES = ['activities', 'restaurants', 'movies', 'travels', 'wishlist'];
+const HOME_DETAIL_CATEGORIES = ['activities', 'restaurants', 'movies', 'travels', 'wishlist', 'decorations'];
 const HOME_COUNT_ANIM = { stagger: 48, duration: 980 };
 
 let currentUserName = '';
 let currentUserUid = '';
 let addItemModal = null;
 let stopNearbyLocationListener = null;
+let reunionTimer = null;
+const REUNION_AT = new Date(2026, 11, 30, 9, 43, 0);
 let detailModals = {};
 
 function getItemTitle(item, titleKey) {
@@ -88,46 +105,6 @@ function refreshHomeHeader() {
   void setPageHeaderSub(buildHomeHeaderSubtitle(), { animate: false });
 }
 
-const SHORTCUT_CATEGORIES = [
-  { categoryId: 'activities', getLabel: () => 'On fait quoi aujourd\'hui ?' },
-  { categoryId: 'restaurants', getLabel: getMealCtaLabel },
-  { categoryId: 'movies', getLabel: getMovieCtaLabel },
-  { categoryId: 'travels', getLabel: () => 'Où on part ensuite ?' },
-  { categoryId: 'wishlist', getLabel: () => 'Qu\'est-ce qu\'on rêve d\'avoir ?' },
-];
-
-function getMealCtaLabel() {
-  const hour = new Date().getHours();
-  if (hour >= 22) return 'On mange quoi demain ?';
-  if (hour >= 14) return 'On mange quoi ce soir ?';
-  if (hour >= 6) return 'On mange quoi ce midi ?';
-  return 'On mange quoi à midi ?';
-}
-
-function getMovieCtaLabel() {
-  const hour = new Date().getHours();
-  if (hour >= 22) return 'On regarde quoi demain ?';
-  return 'On regarde quoi ce soir ?';
-}
-
-const TRAVEL_LINKED_LIST_COLLECTIONS = new Set(['activities', 'restaurants']);
-
-function countTodoItems(categoryId) {
-  const excludeTravelLinked = TRAVEL_LINKED_LIST_COLLECTIONS.has(categoryId);
-  return (getCachedItems(categoryId) ?? []).filter((item) => {
-    if (item.done) return false;
-    if (excludeTravelLinked && isTravelLinkedItem(item)) return false;
-    return true;
-  }).length;
-}
-
-function buildShortcutsSubtitle() {
-  const total = SHORTCUT_CATEGORIES.reduce((sum, { categoryId }) => sum + countTodoItems(categoryId), 0);
-  if (total === 0) return 'Ajoutez vos premières idées';
-  if (total === 1) return '1 idée à explorer';
-  return `${total} idées à explorer`;
-}
-
 function renderNearbySkeleton() {
   return `
     <div class="home-nearby-map skel-block skel-shimmer" aria-hidden="true"></div>
@@ -151,14 +128,27 @@ function getNearbyOriginLngLat() {
 
 function renderNearbyPlaceIcon(categoryId, item) {
   const iconOpts = { strokeWidth: 2, width: 16, height: 16 };
+  const theme = getCategoryById(categoryId)?.theme;
 
   switch (categoryId) {
     case 'activities':
-      return renderActivityTypeIcon(item?.categorie, iconOpts);
+      return renderActivityListTypeIcon(item, (value) => renderActivityTypeIcon(value, iconOpts), {
+        getDisponibiliteLabel: (value) => getFieldOptionLabel('activities', 'disponibilite', value),
+        escapeHtml,
+        showPeriod: false,
+        theme: theme || 'cyan',
+      });
     case 'restaurants':
-      return renderRestaurantTypeIcon(item?.type, iconOpts);
+      return renderTaggedListTypeIcon(item, (value) => renderRestaurantTypeIcon(value, iconOpts), {
+        categoryId: 'restaurants',
+        escapeHtml,
+        theme: theme || 'rose',
+      });
     case 'travels':
-      return renderTravelTypeIcon(item?.type, iconOpts);
+      return renderTravelListTypeIcon(item, (value) => renderTravelTypeIcon(value, iconOpts), {
+        escapeHtml,
+        theme: theme || 'blue',
+      });
     default:
       return sidebarIcon(getCategoryById(categoryId)?.icon || 'activity');
   }
@@ -215,14 +205,28 @@ function renderNearbyMapPreview() {
   `;
 }
 
+function updateNearbyPlacesHost(inner, placesHtml) {
+  let placesHost = inner.parentElement?.querySelector(':scope > .home-nearby-places');
+  if (!placesHtml) {
+    placesHost?.remove();
+    return;
+  }
+  if (!placesHost && inner.parentElement) {
+    placesHost = document.createElement('div');
+    placesHost.className = 'home-nearby-places';
+    placesHost.setAttribute('role', 'list');
+    inner.parentElement.appendChild(placesHost);
+  }
+  if (placesHost) placesHost.innerHTML = placesHtml;
+}
+
 function renderNearbySection() {
   const inner = document.getElementById('home-nearby-inner');
   const subEl = document.getElementById('home-nearby-sub');
   if (!inner) return;
 
-  destroyHomeMapPreview();
-
   if (inner.classList.contains('is-loading')) {
+    destroyHomeMapPreview();
     inner.innerHTML = renderNearbySkeleton();
     return;
   }
@@ -234,27 +238,6 @@ function renderNearbySection() {
 
   if (subEl) {
     subEl.textContent = buildNearbySubtitle(places.length);
-  }
-
-  const mapPreview = totalPlaces > 0
-    ? renderNearbyMapPreview()
-    : `
-      <div class="home-nearby-map">
-        <div class="act-map-placeholder home-nearby-map-placeholder">
-          <span class="act-map-placeholder-icon" aria-hidden="true">
-            ${renderNavIcon('map', { strokeWidth: 1.75, width: 24, height: 24 })}
-          </span>
-          <p class="act-map-placeholder-title">Aucun lieu géolocalisé</p>
-          <p class="act-map-placeholder-text">Ajoutez un lieu à vos activités, restaurants ou voyages pour les voir sur la carte.</p>
-        </div>
-      </div>
-    `;
-
-  if (!places.length) {
-    inner.innerHTML = mapPreview;
-    if (totalPlaces > 0) initHomeMapPreview();
-    else destroyHomeMapPreview();
-    return;
   }
 
   const placesHtml = places.map(({ categoryId, item, title, distanceLabel }) => {
@@ -284,54 +267,44 @@ function renderNearbySection() {
     `;
   }).join('');
 
+  const liveCanvas = document.getElementById('home-nearby-map-canvas');
+  if (liveCanvas && inner.contains(liveCanvas) && isHomeMapPreviewActive() && totalPlaces > 0) {
+    updateNearbyPlacesHost(inner, placesHtml);
+    syncHomeMapPreview();
+    return;
+  }
+
+  const mapPreview = totalPlaces > 0
+    ? renderNearbyMapPreview()
+    : `
+      <div class="home-nearby-map">
+        <div class="act-map-placeholder home-nearby-map-placeholder">
+          <span class="act-map-placeholder-icon" aria-hidden="true">
+            ${renderNavIcon('map', { strokeWidth: 1.75, width: 24, height: 24 })}
+          </span>
+          <p class="act-map-placeholder-title">Aucun lieu géolocalisé</p>
+          <p class="act-map-placeholder-text">Ajoutez un lieu à vos activités, restaurants ou voyages pour les voir sur la carte.</p>
+        </div>
+      </div>
+    `;
+
+  if (!places.length) {
+    updateNearbyPlacesHost(inner, '');
+    inner.innerHTML = mapPreview;
+    if (totalPlaces > 0) initHomeMapPreview();
+    else destroyHomeMapPreview();
+    return;
+  }
+
   inner.innerHTML = `
     <div class="home-nearby-map">
       ${mapPreview}
     </div>
-    <div class="home-nearby-places" role="list">
-      ${placesHtml}
-    </div>
   `;
+  updateNearbyPlacesHost(inner, placesHtml);
 
   if (totalPlaces > 0) initHomeMapPreview();
   else destroyHomeMapPreview();
-}
-
-function renderShortcutsSection() {
-  const shortcutsEl = document.getElementById('home-shortcuts');
-  const subEl = document.getElementById('home-shortcuts-sub');
-  if (!shortcutsEl) return;
-
-  if (subEl) {
-    subEl.textContent = buildShortcutsSubtitle();
-  }
-
-  shortcutsEl.innerHTML = SHORTCUT_CATEGORIES.map(({ categoryId, getLabel }) => {
-    const cat = getCategoryById(categoryId);
-    if (!cat) return '';
-
-    const todoCount = countTodoItems(categoryId);
-    const countLabel = todoCount === 1
-      ? '1 idée'
-      : todoCount > 1
-        ? `${todoCount} idées`
-        : 'Aucune idée';
-
-    return `
-      <a href="${cat.href}" class="home-shortcut" data-theme="${cat.theme}">
-        <span class="home-shortcut-icon" aria-hidden="true">${sidebarIcon(cat.icon)}</span>
-        <span class="home-shortcut-copy">
-          <span class="home-shortcut-label">${escapeHtml(getLabel())}</span>
-          <span class="home-shortcut-meta">${escapeHtml(countLabel)}</span>
-        </span>
-        <span class="home-shortcut-arrow" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m9 18 6-6-6-6"/>
-          </svg>
-        </span>
-      </a>
-    `;
-  }).join('');
 }
 
 function initDetailModals() {
@@ -340,7 +313,9 @@ function initDetailModals() {
     onChanged: () => loadHomeData(),
     onMovePin: async (categoryId, item) => {
       await detailModals[categoryId]?.close?.();
-      window.location.hash = mapPlaceMoveHref(categoryId, item.id).slice(1);
+      window.location.hash = mapPlaceMoveHref(categoryId, item.id, {
+        from: getRouteFromHash(),
+      }).slice(1);
     },
   });
 }
@@ -350,9 +325,159 @@ function destroyDetailModals() {
   detailModals = {};
 }
 
+function reunionParts(now = Date.now()) {
+  const remaining = REUNION_AT.getTime() - now;
+  if (remaining <= 0) return null;
+  const totalSeconds = Math.floor(remaining / 1000);
+  return {
+    days: Math.floor(totalSeconds / 86400),
+    hours: Math.floor((totalSeconds % 86400) / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function ensureReunionDigitSlots(valueEl, length) {
+  const slots = [...valueEl.querySelectorAll('.reunion-digit-slot')];
+  if (slots.length === length) return slots;
+
+  valueEl.replaceChildren(
+    ...Array.from({ length }, () => {
+      const slot = document.createElement('span');
+      slot.className = 'reunion-digit-slot';
+      slot.setAttribute('aria-hidden', 'true');
+      const face = document.createElement('span');
+      face.className = 'reunion-digit-face is-current';
+      face.textContent = '–';
+      slot.append(face);
+      return slot;
+    }),
+  );
+
+  return [...valueEl.querySelectorAll('.reunion-digit-slot')];
+}
+
+function settleReunionDigit(slot, nextChar) {
+  window.clearTimeout(slot._flipTimer);
+  slot.replaceChildren();
+  const face = document.createElement('span');
+  face.className = 'reunion-digit-face is-current';
+  face.textContent = nextChar;
+  slot.append(face);
+}
+
+function flipReunionDigit(slot, nextChar, { animate }) {
+  const current = slot.querySelector('.reunion-digit-face.is-current');
+  if (current?.textContent === nextChar && !slot.querySelector('.reunion-digit-face.is-incoming')) {
+    return;
+  }
+
+  if (!animate || prefersReducedMotion()) {
+    settleReunionDigit(slot, nextChar);
+    return;
+  }
+
+  if (!current) {
+    settleReunionDigit(slot, nextChar);
+    return;
+  }
+
+  window.clearTimeout(slot._flipTimer);
+  slot.querySelectorAll('.reunion-digit-face:not(.is-current)').forEach((face) => face.remove());
+
+  const outgoing = current;
+  outgoing.classList.remove('is-current');
+  outgoing.classList.add('is-outgoing');
+
+  const incoming = document.createElement('span');
+  incoming.className = 'reunion-digit-face is-incoming';
+  incoming.textContent = nextChar;
+  slot.append(incoming);
+
+  const finish = () => {
+    if (!incoming.isConnected) return;
+    settleReunionDigit(slot, nextChar);
+  };
+
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      outgoing.classList.add('is-leaving');
+      incoming.classList.add('is-settled');
+    });
+  });
+
+  incoming.addEventListener('transitionend', (event) => {
+    if (event.target !== incoming || event.propertyName !== 'transform') return;
+    finish();
+  }, { once: true });
+
+  slot._flipTimer = window.setTimeout(finish, 580);
+}
+
+function setReunionValue(valueEl, text, { animate }) {
+  if (!valueEl) return;
+  valueEl.dataset.value = text;
+  const slots = ensureReunionDigitSlots(valueEl, text.length);
+  [...text].forEach((char, index) => {
+    flipReunionDigit(slots[index], char, { animate });
+  });
+}
+
+function renderReunionCountdown({ animate = true } = {}) {
+  const root = document.getElementById('reunion-countdown');
+  if (!root) return;
+
+  const parts = reunionParts();
+  const label = root.querySelector('.reunion-countdown-label');
+  if (!parts) {
+    root.classList.add('is-now');
+    if (label) label.textContent = 'C’est maintenant';
+    root.setAttribute('aria-label', 'C’est maintenant');
+    return;
+  }
+
+  root.classList.remove('is-now');
+  const units = [
+    ['days', parts.days, parts.days > 1 ? 'jours' : 'jour'],
+    ['hours', parts.hours, parts.hours > 1 ? 'heures' : 'heure'],
+    ['minutes', parts.minutes, 'min'],
+    ['seconds', parts.seconds, 'sec'],
+  ];
+  const shouldAnimate = animate && root.dataset.reunionReady === 'true';
+  for (const [key, value, unit] of units) {
+    const valueEl = root.querySelector(`[data-reunion="${key}"]`);
+    const labelEl = root.querySelector(`[data-reunion-label="${key}"]`);
+    const text = key === 'days' ? String(value) : String(value).padStart(2, '0');
+    setReunionValue(valueEl, text, { animate: shouldAnimate });
+    if (labelEl && labelEl.textContent !== unit) labelEl.textContent = unit;
+  }
+  root.dataset.reunionReady = 'true';
+  if (label && label.textContent !== 'On se revoit dans') label.textContent = 'On se revoit dans';
+  root.setAttribute(
+    'aria-label',
+    `On se revoit dans ${parts.days} ${parts.days > 1 ? 'jours' : 'jour'}, ${parts.hours} ${parts.hours > 1 ? 'heures' : 'heure'}, ${parts.minutes} min et ${parts.seconds} sec`,
+  );
+}
+
+function startReunionCountdown() {
+  stopReunionCountdown();
+  renderReunionCountdown({ animate: false });
+  reunionTimer = window.setInterval(() => renderReunionCountdown({ animate: true }), 1000);
+}
+
+function stopReunionCountdown() {
+  if (reunionTimer) window.clearInterval(reunionTimer);
+  reunionTimer = null;
+}
+
 export function destroyHomePage() {
   stopNearbyLocationListener?.();
   stopNearbyLocationListener = null;
+  stopReunionCountdown();
   destroyHomeMapPreview();
   destroyDaysStoryLoveHearts();
   destroyDetailModals();
@@ -368,6 +493,7 @@ export async function initHomePage(user, { addItemModal: sharedModal } = {}) {
   initDetailModals();
   refreshHomeHeader();
   renderDaysCounter();
+  startReunionCountdown();
   initDaysStoryLoveHearts();
 
   const nearbyInner = document.getElementById('home-nearby-inner');
@@ -415,7 +541,6 @@ async function loadHomeData({ animateExplorerCounts = false } = {}) {
   nearbyInner?.classList.remove('is-loading');
 
   renderNearbySection();
-  renderShortcutsSection();
   if (window.matchMedia('(min-width: 640px)').matches) {
     const explorerRoot = document.getElementById('home-explorer');
     renderExplorerSection(explorerRoot, { animateCounts: animateExplorerCounts });
@@ -424,6 +549,15 @@ async function loadHomeData({ animateExplorerCounts = false } = {}) {
     }
   }
   void warmMapForApp();
+  openPlaceFromHash();
+}
+
+function openPlaceFromHash() {
+  const place = getPlaceFromHash();
+  if (!place || place.route !== 'accueil') return;
+  const item = findCachedItemById(place.categoryId, place.itemId);
+  if (item) detailModals[place.categoryId]?.open(item);
+  clearPlaceHash();
 }
 
 export function refreshHomePage() {

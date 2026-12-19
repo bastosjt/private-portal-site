@@ -1,7 +1,6 @@
 .settings-page {
   display: flex;
   flex-direction: column;
-  gap: 36px;
   padding-top: 0;
   padding-bottom: 0;
   margin-top: 0;
@@ -11,6 +10,15 @@
   transition:
     opacity var(--duration-page) var(--ease-out-expo),
     transform var(--duration-page) var(--ease-out-expo);
+}
+
+@media (max-width: 639px) {
+  body.app-page #page-root.app-main:has(.settings-page) {
+    padding:
+      0
+      var(--page-inset-x)
+      calc(var(--bottom-nav-bottom-gap) + 74px + 44px) !important;
+  }
 }
 
 .settings-page.is-view-leaving {
@@ -46,55 +54,6 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
-}
-
-/* Desktop only — mobile utilise le bouton retour du page-header */
-.settings-detail-back {
-  display: none;
-  align-self: flex-start;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 -8px;
-  padding: 8px 12px 8px 8px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  box-shadow: var(--neu-up-sm);
-  color: var(--text-secondary);
-  font-size: 0.84rem;
-  font-weight: 500;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-
-.settings-detail-back-icon {
-  display: flex;
-  width: 18px;
-  height: 18px;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-primary);
-}
-
-.settings-detail-back-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.settings-detail-back:hover {
-  color: var(--text-primary);
-}
-
-.settings-detail-back:active {
-  transform: scale(0.96);
-  box-shadow: var(--neu-press);
-}
-
-@media (min-width: 901px) {
-  .settings-detail-back {
-    display: inline-flex;
-  }
 }
 
 .settings-panel-view {
@@ -161,7 +120,7 @@
 .settings-menu {
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-md);
+  border-radius: 22px;
   background: linear-gradient(160deg, var(--cat-bg) 0%, var(--surface) 55%);
   border: 1px solid var(--cat-border);
   box-shadow: var(--neu-up-sm);
@@ -207,10 +166,10 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border-radius: 11px;
+  border-radius: 14px;
   color: var(--accent);
-  background: var(--bg);
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   box-shadow: var(--neu-in);
 }
 
@@ -334,10 +293,6 @@
   gap: 12px;
 }
 
-.settings-section--profile .section-head {
-  margin-bottom: 8px;
-}
-
 .settings-section--love {
   display: flex;
   flex-direction: column;
@@ -360,7 +315,7 @@
 .settings-panel-inner {
   position: relative;
   padding: 22px;
-  border-radius: var(--radius-md);
+  border-radius: 22px;
   background: linear-gradient(160deg, var(--cat-bg) 0%, var(--surface) 55%);
   border: 1px solid var(--cat-border);
   box-shadow: var(--neu-up-sm);
@@ -473,7 +428,7 @@
   gap: 14px;
   width: 100%;
   padding: 16px 18px;
-  border-radius: var(--radius-md);
+  border-radius: 22px;
   background: linear-gradient(160deg, var(--cat-bg) 0%, var(--surface) 55%);
   border: 1px solid var(--cat-border);
   box-shadow: var(--neu-up-sm);
@@ -499,11 +454,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: 14px;
   flex-shrink: 0;
-  color: var(--accent-deep);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 22%, transparent) 0%, var(--bg) 100%);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   box-shadow: var(--neu-in);
   font-size: 0.82rem;
   font-weight: 700;
@@ -595,16 +550,16 @@
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  box-shadow: var(--neu-in);
-  border: 1px solid transparent;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: var(--neu-up-sm);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .settings-member.is-you {
-  border-color: color-mix(in srgb, var(--cat-color) 35%, transparent);
-  box-shadow: var(--neu-in), 0 0 14px var(--cat-glow);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: var(--neu-up-sm);
 }
 
 .settings-member.is-partner {
@@ -821,11 +776,11 @@
   width: 36px;
   height: 36px;
   flex-shrink: 0;
-  border-radius: 10px;
-  color: var(--cat-color);
-  background: var(--cat-icon-bg);
-  border: 1px solid var(--cat-border);
-  box-shadow: 0 0 10px var(--cat-glow);
+  border-radius: 14px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  box-shadow: var(--neu-in);
 }
 
 .settings-row-leading svg {
@@ -896,8 +851,9 @@
   width: 100%;
   min-height: 46px;
   padding: 0 18px;
-  border-radius: var(--radius-sm);
-  background: var(--bg);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
   color: var(--text-primary);
   font-size: 0.84rem;
   font-weight: 600;
@@ -1002,7 +958,7 @@
   width: 100%;
   padding: 14px 16px;
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-md);
+  border-radius: 22px;
   background: var(--surface);
   box-shadow: var(--neu-up-sm);
   color: inherit;
@@ -1204,10 +1160,8 @@
   flex-direction: column;
   gap: 16px;
   padding: 16px 16px 14px;
-  background:
-    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 42%),
-    linear-gradient(155deg, var(--cat-bg, var(--surface)) 0%, var(--surface) 58%);
-  border-color: var(--cat-border, var(--surface-border));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-color: color-mix(in srgb, var(--text-primary) 10%, transparent);
 }
 
 .settings-api-dashboard-head {
@@ -1225,9 +1179,9 @@
   justify-content: center;
   border-radius: 14px;
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
   box-shadow: var(--neu-in);
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .settings-api-dashboard-copy {
@@ -1265,10 +1219,10 @@
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--bg) 88%, var(--surface));
-  box-shadow: var(--neu-in);
-  border: 1px solid color-mix(in srgb, var(--cat-border, transparent) 45%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: var(--neu-up-sm);
+  border: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent);
   transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -1303,9 +1257,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  color: var(--cat-color, var(--accent));
-  background: color-mix(in srgb, var(--cat-soft, var(--accent-soft)) 65%, var(--bg));
+  border-radius: 14px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  box-shadow: var(--neu-in);
 }
 
 .settings-api-compact-body {
@@ -1457,8 +1413,8 @@
 }
 
 .settings-api-panel .settings-panel-inner {
-  background: linear-gradient(155deg, var(--cat-bg) 0%, var(--surface) 55%);
-  border-color: var(--cat-border);
+  background: var(--glass-panel-bg, color-mix(in srgb, var(--surface) 88%, transparent));
+  border-color: var(--surface-border);
 }
 
 .settings-api-panel-head .settings-row-label {

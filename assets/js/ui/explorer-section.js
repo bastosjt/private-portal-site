@@ -1,9 +1,11 @@
 import { HOME_CATEGORIES, MAP_THEME } from '../config.js';
 import {
   countGeolocatedPlacesFromCache,
+  getCachedItems,
   getCollectionCountFromCache,
 } from '../data/appDataCache.js';
 import { escapeHtml } from '../lib/escape-html.js';
+import { isTravelLinkedItem } from '../lib/travel-link.js';
 import { renderNavIcon } from '../lib/lucide-icon.js';
 import { sidebarIcon } from './sidebar.js';
 
@@ -50,17 +52,38 @@ export const EXPLORER_SECTION_HTML = `
 `;
 
 export const EXPLORER_PAGE_SECTION_HTML = `
-    <section class="home-explorer-section" aria-labelledby="home-explorer-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="home-explorer-heading">Explorer</h2>
-          <p>Parcourir par catégorie</p>
-        </div>
-      </div>
+    <section class="home-shortcuts-section" aria-label="Accès rapide">
       ${EXPLORER_SEARCH_HTML}
-      <nav class="home-explorer" id="home-explorer" aria-label="Catégories"></nav>
+      <div class="home-shortcuts" id="home-shortcuts"></div>
     </section>
 `;
+
+const SHORTCUT_CATEGORIES = ['activities', 'restaurants', 'movies', 'travels', 'wishlist', 'decorations'];
+
+export function renderQuickAccess(root = document.getElementById('home-shortcuts')) {
+  if (!root) return;
+
+  root.innerHTML = SHORTCUT_CATEGORIES.map((categoryId) => {
+    const cat = HOME_CATEGORIES.find((item) => item.id === categoryId);
+    if (!cat) return '';
+    const excludeTravelLinked = EXCLUDE_TRAVEL_LINKED_COUNTS.has(categoryId);
+    const todoCount = (getCachedItems(categoryId) ?? []).filter((item) => {
+      if (item.done) return false;
+      if (excludeTravelLinked && isTravelLinkedItem(item)) return false;
+      return true;
+    }).length;
+
+    return `
+      <a href="${cat.href}" class="home-shortcut" data-theme="${cat.theme}">
+        <span class="home-shortcut-top">
+          <span class="home-shortcut-icon" aria-hidden="true">${sidebarIcon(cat.icon)}</span>
+          <span class="home-shortcut-count">${todoCount}</span>
+        </span>
+        <span class="home-shortcut-label">${escapeHtml(cat.label)}</span>
+      </a>
+    `;
+  }).join('');
+}
 
 function renderStatCard({
   href,

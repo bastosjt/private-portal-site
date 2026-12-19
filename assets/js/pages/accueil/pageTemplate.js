@@ -19,13 +19,12 @@ export const HOME_VIEW_HTML = `
                   </p>
                 </div>
               </div>
-            </div>
-
-            <div class="days-story-since">
-              <div class="days-story-since-copy">
-                <span class="days-story-since-label">Depuis le</span>
-                <span class="days-story-since-date" id="days-since">-</span>
-              </div>
+              <p class="days-story-since">
+                <span class="days-story-since-copy">
+                  <span class="days-story-since-label">Depuis le</span>
+                  <time class="days-story-since-date" id="days-since">-</time>
+                </span>
+              </p>
             </div>
 
             <div class="hero-scene">
@@ -43,11 +42,29 @@ export const HOME_VIEW_HTML = `
                     <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                   </svg>
                 </button>
-                <div class="scene-orb scene-orb--1"></div>
-                <div class="scene-orb scene-orb--2"></div>
-                <div class="scene-orb scene-orb--3"></div>
               </div>
             </div>
+            <p class="reunion-countdown" id="reunion-countdown">
+              <span class="reunion-countdown-label">On se revoit dans</span>
+              <span class="reunion-countdown-units">
+                <span class="reunion-unit">
+                  <span class="reunion-value" data-reunion="days">–</span>
+                  <span class="reunion-unit-label" data-reunion-label="days">jours</span>
+                </span>
+                <span class="reunion-unit">
+                  <span class="reunion-value" data-reunion="hours">–</span>
+                  <span class="reunion-unit-label" data-reunion-label="hours">heures</span>
+                </span>
+                <span class="reunion-unit">
+                  <span class="reunion-value" data-reunion="minutes">–</span>
+                  <span class="reunion-unit-label" data-reunion-label="minutes">min</span>
+                </span>
+                <span class="reunion-unit">
+                  <span class="reunion-value" data-reunion="seconds">–</span>
+                  <span class="reunion-unit-label" data-reunion-label="seconds">sec</span>
+                </span>
+              </span>
+            </p>
           </div>
           <div class="days-card-glow" aria-hidden="true"></div>
         </div>
@@ -55,25 +72,15 @@ export const HOME_VIEW_HTML = `
     </section>
 
     <section class="home-nearby-section" aria-labelledby="home-nearby-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="home-nearby-heading">Autour de nous</h2>
-          <p id="home-nearby-sub">Plus proches depuis vous</p>
-        </div>
-      </div>
       <article class="home-nearby-card" data-theme="${BASE_THEME}">
         <div class="home-nearby-inner is-loading" id="home-nearby-inner"></div>
-      </article>
-    </section>
-
-    <section class="home-shortcuts-section" aria-labelledby="home-shortcuts-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="home-shortcuts-heading">Accès rapide</h2>
-          <p id="home-shortcuts-sub">Trouver une idée</p>
+        <div class="section-head home-nearby-caption">
+          <div>
+            <h2 id="home-nearby-heading">Autour de nous</h2>
+            <p id="home-nearby-sub">Plus proches depuis vous</p>
+          </div>
         </div>
-      </div>
-      <div class="home-shortcuts" id="home-shortcuts"></div>
+      </article>
     </section>
 
     ${EXPLORER_SECTION_HTML}

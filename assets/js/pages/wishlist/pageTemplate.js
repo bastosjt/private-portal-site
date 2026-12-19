@@ -16,13 +16,15 @@ export const WISHLIST_VIEW_HTML = renderCategoryListPageView({
   listSectionHtml: renderListSection({
     listHeading: 'Toutes vos envies',
     listSub: 'Votre liste complète',
-    body: `
+    leadingHtml: `
       <div
         class="act-view-switch wishlist-author-switch"
         id="${dom.viewSwitchId}"
         role="radiogroup"
         aria-label="Filtrer par personne"
       ></div>
+    `,
+    body: `
       ${renderAuthorListViewBlock({
         prefix: 'wishlist',
         panels: [

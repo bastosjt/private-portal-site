@@ -46,7 +46,7 @@ export function initProfilePartnerNicknamePicker({ user, onChange, signal } = {}
   overlay.className = 'add-modal-overlay hidden';
   overlay.id = 'profile-partner-nickname-overlay';
   overlay.innerHTML = `
-    <div class="add-modal" role="dialog" aria-modal="true" aria-labelledby="profile-partner-nickname-title">
+    <div class="add-modal" data-theme="${SETTINGS_THEME}" role="dialog" aria-modal="true" aria-labelledby="profile-partner-nickname-title">
       ${MODAL_DRAG_HANDLE_HTML}
       <div class="add-modal-head">
         <button type="button" class="add-modal-back hidden" tabindex="-1" aria-hidden="true"></button>

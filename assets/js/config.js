@@ -26,7 +26,7 @@ export const COUPLE_START_DATE = '2026-06-27';
 /** Nom de l'espace et version */
 export const APP_NAME = 'Our Space';
 export const APP_TAGLINE = 'À nous deux';
-export const APP_VERSION = '2.7.0';
+export const APP_VERSION = '2.8.0';
 
 /** Durée minimale du splash (ms). 0 = comportement normal. */
 export const SPLASH_MIN_DURATION_MS = 0;
@@ -187,6 +187,13 @@ export const NAV_ITEMS = [
     icon: 'wishlist',
     theme: 'pink',
   },
+  {
+    id: 'decorations',
+    label: 'Décorations',
+    href: '#decorations',
+    icon: 'plant-pot',
+    theme: 'nature',
+  },
 ];
 
 export const SETTINGS_ITEM = {
@@ -299,6 +306,25 @@ export const HOME_CATEGORIES = [
         { value: 'moyenne', label: 'Moyenne' },
         { value: 'haute', label: 'Élevée' },
       ], default: 'moyenne' },
+    ],
+  },
+  {
+    id: 'decorations',
+    label: 'Décorations',
+    href: '#decorations',
+    icon: 'plant-pot',
+    titleKey: 'nom',
+    theme: 'nature',
+    addLabel: 'Ajouter une décoration',
+    modalTitle: 'Nouvelle décoration',
+    fields: [
+      { name: 'nom', label: 'Nom', type: 'text', required: true, placeholder: 'Ex. Vase en grès' },
+      { name: 'type', label: 'Type', type: 'select', allowCustom: true },
+      { name: 'piece', label: 'Pièce', type: 'select', allowCustom: true, optional: true, addPlaceholder: 'Nouvelle pièce…' },
+      { name: 'prix', label: 'Prix', type: 'text', optional: true, placeholder: 'Ex. 45 €' },
+      { name: 'lien', label: 'Lien', type: 'url', optional: true, placeholder: 'https://…' },
+      { name: 'imageUrl', label: 'Photo', type: 'wishlistPhoto', optional: true },
+      { name: 'notes', label: 'Notes', type: 'textarea', optional: true, placeholder: 'Matière, idée…' },
     ],
   },
 ];

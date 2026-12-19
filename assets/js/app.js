@@ -1,4 +1,5 @@
 import { auth } from './firebase/config.js';
+import { loadApiKeysFromFirestore, clearApiKeys } from './firebase/apiKeys.js';
 import { devWarn, devError } from './lib/dev-log.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
 import { login, logout } from './auth/login.js';
@@ -29,6 +30,7 @@ import { init as initActivites, destroy as destroyActivites, refresh as refreshA
 import { init as initRestaurants, destroy as destroyRestaurants, refresh as refreshRestaurants, RESTAURANTS_VIEW_HTML } from './pages/restaurants/index.js';
 import { init as initFilms, destroy as destroyFilms, refresh as refreshFilms, FILMS_VIEW_HTML } from './pages/films/index.js';
 import { init as initWishlist, destroy as destroyWishlist, refresh as refreshWishlist, WISHLIST_VIEW_HTML } from './pages/wishlist/index.js';
+import { init as initDecorations, destroy as destroyDecorations, refresh as refreshDecorations, DECORATIONS_VIEW_HTML } from './pages/decorations/index.js';
 import { init as initVoyages, destroy as destroyVoyages, refresh as refreshVoyages, VOYAGES_VIEW_HTML } from './pages/voyages/index.js';
 import { init as initCarte, destroy as destroyCarte, refresh as refreshCarte, MAP_VIEW_HTML } from './pages/carte/index.js';
 import { init as initParametres, destroy as destroyParametres, refresh as refreshParametres, SETTINGS_VIEW_HTML } from './pages/parametres/index.js';
@@ -45,6 +47,7 @@ const PAGE_TITLES = {
   films: 'Films & Séries',
   voyages: 'Voyages',
   wishlist: 'Wishlist',
+  decorations: 'Décorations',
   parametres: 'Profil',
 };
 
@@ -91,6 +94,7 @@ function destroyCurrentView() {
   destroyRestaurants();
   destroyFilms();
   destroyWishlist();
+  destroyDecorations();
   destroyVoyages();
   destroyParametres();
   destroyExplorer();
@@ -103,6 +107,7 @@ function refreshCurrentViewNow() {
   if (currentRoute === 'restaurants') return refreshRestaurants();
   if (currentRoute === 'films') return refreshFilms();
   if (currentRoute === 'wishlist') return refreshWishlist();
+  if (currentRoute === 'decorations') return refreshDecorations();
   if (currentRoute === 'voyages') return refreshVoyages();
   if (currentRoute === 'parametres') return refreshParametres();
   if (currentRoute === EXPLORER_ROUTE) return refreshExplorer();
@@ -217,6 +222,11 @@ async function mountRoute(routeId) {
       pageRoot.classList.remove('is-page-leaving', 'is-page-entering');
       return;
     }
+    if (routeId === 'explorer') {
+      pageRoot.classList.remove('is-page-leaving', 'is-page-entering', 'is-page-entering-glass');
+      revealPageHeader(headerSwapToken);
+      return;
+    }
     pageRoot.classList.remove('is-page-leaving');
     pageRoot.classList.add('is-page-entering');
     await nextFrame();
@@ -273,6 +283,14 @@ async function mountRoute(routeId) {
     return;
   }
 
+  if (routeId === 'decorations') {
+    pageRoot.innerHTML = DECORATIONS_VIEW_HTML;
+    await finishPageEnter();
+    if (token !== pageTransitionToken) return;
+    await initDecorations(currentUser, { addItemModal: sharedModal });
+    return;
+  }
+
   if (routeId === 'voyages') {
     pageRoot.innerHTML = VOYAGES_VIEW_HTML;
     await finishPageEnter();
@@ -298,8 +316,18 @@ async function mountRoute(routeId) {
   }
 
   if (routeId === EXPLORER_ROUTE) {
+    if (hasContent) {
+      pageRoot.classList.add('is-page-entering-glass');
+      pageRoot.classList.remove('is-page-leaving', 'is-page-entering');
+    }
     pageRoot.innerHTML = EXPLORER_VIEW_HTML;
-    await finishPageEnter();
+    revealPageHeader(headerSwapToken);
+    if (hasContent) {
+      await nextFrame();
+      await nextFrame();
+      if (token !== pageTransitionToken) return;
+      pageRoot.classList.remove('is-page-entering-glass');
+    }
     if (token !== pageTransitionToken) return;
     await initExplorer();
     return;
@@ -333,6 +361,7 @@ function showAuthView({ reveal = true } = {}) {
   document.body.classList.add('auth-page');
   document.body.classList.remove('app-page', 'route-no-fab');
   applyAuthTheme();
+  clearApiKeys();
   appView?.classList.add('hidden');
 
   if (reveal) {
@@ -344,6 +373,7 @@ function showAuthView({ reveal = true } = {}) {
 }
 
 async function showAppView(user, { reveal = true, awaitData = false } = {}) {
+  await loadApiKeysFromFirestore();
   const prefetch = prefetchAppData();
   await Promise.all([
     initCustomOptions(),

@@ -1,6 +1,6 @@
 import { MAP_ACCENT } from '../../config.js';
 import { getLngLatDeltaForRadiusKm } from '../../lib/geo-utils.js';
-import { getMapLibre, MAP_TILE_FADE_MS, revealMapCanvasWhenIdle, waitForContainerSize } from '../../lib/map-bootstrap.js';
+import { getMapLibre, revealMapCanvasWhenIdle, waitForContainerSize } from '../../lib/map-bootstrap.js';
 import { getOurSpaceMapStyle } from '../carte/map-style.js';
 import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js';
 import {
@@ -8,7 +8,7 @@ import {
   destroyMapUserLocationLayer,
   syncMapUserLocationLayer,
 } from '../carte/map-user-location.js';
-import { warmMapForApp, ensureMapTilesPrewarmed, isMapTilesPrewarmed } from '../carte/map-warmup.js';
+import { warmMapForApp, ensureMapTilesPrewarmed } from '../carte/map-warmup.js';
 import {
   MAP_FALLBACK_CENTER,
   MAP_LOCAL_RADIUS_KM,
@@ -29,6 +29,7 @@ let resizeObserver = null;
 let stopLocationListener = null;
 let cancelMapReveal = null;
 let initToken = 0;
+let mountStarted = false;
 
 function getPreviewCenter() {
   return getUserLocationLngLat() || MAP_FALLBACK_CENTER;
@@ -63,8 +64,13 @@ function syncPreviewUserLocation(map) {
   clearMapUserLocationLayer(map);
 }
 
+export function isHomeMapPreviewActive() {
+  return Boolean(previewMap) || mountStarted;
+}
+
 export function destroyHomeMapPreview() {
   initToken += 1;
+  mountStarted = false;
   cancelMapReveal?.();
   cancelMapReveal = null;
   stopLocationListener?.();
@@ -88,20 +94,15 @@ async function mountHomeMapPreview(token) {
   if (!maplibregl) return;
 
   const previewRoot = container.closest('.home-nearby-map-preview');
+  mountStarted = true;
   await waitForContainerSize(container);
   if (token !== initToken || !document.getElementById('home-nearby-map-canvas')) return;
 
   await ensureMapTilesPrewarmed();
   if (token !== initToken || !document.getElementById('home-nearby-map-canvas')) return;
 
-  const tilesReady = isMapTilesPrewarmed();
-  if (tilesReady) {
-    previewRoot?.classList.remove('is-map-loading');
-    previewRoot?.classList.add('is-map-ready');
-  } else {
-    previewRoot?.classList.remove('is-map-ready');
-    previewRoot?.classList.add('is-map-loading');
-  }
+  previewRoot?.classList.remove('is-map-ready');
+  previewRoot?.classList.add('is-map-loading');
 
   previewMap = new maplibregl.Map({
     container,
@@ -110,7 +111,7 @@ async function mountHomeMapPreview(token) {
     zoom: PREVIEW_ZOOM,
     minZoom: 3,
     maxZoom: 16,
-    fadeDuration: tilesReady ? 0 : MAP_TILE_FADE_MS,
+    fadeDuration: 0,
     interactive: false,
     attributionControl: false,
     pitch: 0,
@@ -134,19 +135,11 @@ async function mountHomeMapPreview(token) {
     setIncludeTravelLinkedMarkers(previewMap, true);
     refreshMapMarkers(previewMap, {
       onUpdated: () => syncPreviewUserLocation(previewMap),
+      travelZones: false,
     });
     cancelMapReveal?.();
-    cancelMapReveal = revealMapCanvasWhenIdle(previewMap, previewRoot, {
-      skipLoadingVeil: tilesReady,
-    });
+    cancelMapReveal = revealMapCanvasWhenIdle(previewMap, previewRoot);
   void warmMapForApp();
-  });
-
-  previewMap.once('idle', () => {
-    if (token !== initToken) return;
-    previewMap?.resize();
-    fitPreviewMap(previewMap);
-    syncPreviewUserLocation(previewMap);
   });
 
   resizeObserver = new ResizeObserver(() => {
@@ -156,8 +149,21 @@ async function mountHomeMapPreview(token) {
 
   stopLocationListener = onUserLocationChange(() => {
     if (!previewMap?.isStyleLoaded()) return;
-    fitPreviewMap(previewMap, { duration: 600 });
+    const revealed = previewRoot?.classList.contains('is-map-ready');
+    fitPreviewMap(previewMap, { duration: revealed ? 600 : 0 });
     syncPreviewUserLocation(previewMap);
+  });
+}
+
+export function syncHomeMapPreview() {
+  if (!previewMap) return;
+  previewMap.resize();
+  if (!previewMap.isStyleLoaded()) return;
+  fitPreviewMap(previewMap);
+  syncPreviewUserLocation(previewMap);
+  refreshMapMarkers(previewMap, {
+    onUpdated: () => syncPreviewUserLocation(previewMap),
+    travelZones: false,
   });
 }
 

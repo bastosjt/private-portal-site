@@ -1,7 +1,8 @@
 import { getCachedItems, findCachedItemById } from '../../data/appDataCache.js';
 import { getTravelLinkId } from '../../lib/travel-link.js';
 import { getFieldOptionLabel } from '../../lib/custom-types.js';
-import { formatListItemPrice, hasListItemPrice } from '../../lib/price-format.js';
+import { cuisineLabelForRestaurantType } from '../../lib/options-labels.js';
+import { formatListItemPrice } from '../../lib/price-format.js';
 import { getCategoryStatusLabels } from '../../lib/category-status-labels.js';
 import { renderActivityTypeIcon } from '../activites/IconsType.js';
 import {
@@ -93,9 +94,7 @@ function getLinkedItemsForTravel(travelId) {
   return { activities, restaurants };
 }
 
-export function renderTravelListGroups(travels, { activeFilters }) {
-  if (activeFilters.status !== 'all') return null;
-
+export function renderTravelListGroups(travels) {
   return travels.map((travel) => {
     const { activities, restaurants } = getLinkedItemsForTravel(travel.id);
     const linkedItems = [
@@ -185,13 +184,16 @@ function renderTravelGroupActivityItem(activity, index, { animate, escapeHtml })
 }
 
 function renderTravelGroupRestaurantItem(restaurant, index, { animate, escapeHtml }) {
-  const type = restaurant.type
-    ? escapeHtml(getFieldOptionLabel('restaurants', 'type', restaurant.type))
+  const typeLabel = restaurant.type
+    ? getFieldOptionLabel('restaurants', 'type', restaurant.type)
     : 'Restaurant';
-  const cuisine = restaurant.cuisine
-    ? escapeHtml(getFieldOptionLabel('restaurants', 'cuisine', restaurant.cuisine))
+  const cuisineLabel = restaurant.cuisine
+    ? getFieldOptionLabel('restaurants', 'cuisine', restaurant.cuisine)
     : '';
-  const price = hasListItemPrice(restaurant) ? escapeHtml(formatListItemPrice(restaurant)) : '';
+  const cuisine = cuisineLabel
+    ? cuisineLabelForRestaurantType(restaurant.type, typeLabel, cuisineLabel)
+    : '';
+  const metaLine = cuisine ? `${typeLabel} · ${cuisine}` : typeLabel;
 
   return `
     <li class="act-list-item${restaurant.done ? ' act-list-item--done' : ''}"${animate ? ` style="animation-delay: ${index * 40}ms"` : ''}>
@@ -201,15 +203,7 @@ function renderTravelGroupRestaurantItem(restaurant, index, { animate, escapeHtm
           <span class="cat-panel-icon url-import-preview__price-badge">${renderTaggedListTypeIcon(restaurant, renderRestaurantTypeIcon, { categoryId: 'restaurants', escapeHtml, theme: RESTAURANT_THEME })}</span>
           <div class="act-list-item-body">
             <h3>${escapeHtml(restaurant.nom)}</h3>
-            <div class="act-list-meta act-list-meta--restaurant">
-              <span class="act-list-meta-type">${type}</span>
-              ${cuisine || price ? `
-                <span class="act-list-meta-sub">
-                  ${cuisine ? `<span class="act-list-meta-cuisine">${cuisine}</span>` : ''}
-                  ${price ? `<span class="act-list-meta-price">${price}</span>` : ''}
-                </span>
-              ` : ''}
-            </div>
+            <p class="act-list-meta">${escapeHtml(metaLine)}</p>
           </div>
           ${renderStatusBadge(restaurant.done, RESTAURANT_STATUS_BADGE)}
         </div>

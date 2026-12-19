@@ -26,6 +26,7 @@ import {
   renderDetailMetaRow,
   renderDetailPlaceMedia,
   revealDetailPlacePhoto,
+  showDetailMediaIconFallback,
 } from './category-detail-layout.js';
 
 const COLLECTION = 'wishlist';
@@ -75,7 +76,13 @@ function renderWishlistImageBlock(item, category, {
     isLoading: isMediaLoading,
   });
 
-  return renderDetailMediaBlock(media, { slotHtml: priorityBadge });
+  const cornerIcon = `
+    <span class="cat-panel-icon url-import-preview__price-badge act-detail-media-type-icon" aria-hidden="true">
+      ${renderWishlistPriorityIcon(item.priorite, { width: 24, height: 24 })}
+    </span>
+  `;
+
+  return renderDetailMediaBlock(media, { slotHtml: priorityBadge, cornerSlotHtml: cornerIcon });
 }
 
 function renderWishlistLinkBadge(item) {
@@ -164,7 +171,7 @@ export function initWishlistDetail({ onChanged, onEdit, theme = 'pink' } = {}) {
         revealDetailPlacePhoto(bodyEl.querySelector('.act-detail-media-wrap'), placeMedia.url);
       },
       onSettled: () => {
-        bodyEl.querySelector('.act-detail-media-stage')?.classList.remove('act-detail-media-stage--loading');
+        showDetailMediaIconFallback(bodyEl.querySelector('.act-detail-media-stage'));
       },
     });
   }

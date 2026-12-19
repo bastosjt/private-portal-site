@@ -8,7 +8,7 @@ import { isGoogleMapsUrl } from '../lib/google-maps-url-parse.js';
 import { renderPlaceTypeIconHtml } from '../lib/form-name-field.js';
 import { getItemLocationLabel } from '../lib/item-location.js';
 import { formatItemPrice, hasItemPrice } from '../lib/price-format.js';
-import { mountUrlImportProgress } from './url-import-progress.js';
+import { mountUrlImportProgress, replaceUrlImportContent } from './url-import-progress.js';
 
 const MAPS_IMPORT_STEPS = ['Analyse du lien…', 'Résolution du lieu…', 'Import…'];
 const importStepControllers = new WeakMap();
@@ -121,11 +121,10 @@ function renderPlacePreview(fieldWrap, inputWrap, metadata, { notifyDraft = true
 
   setInlineStatus(fieldWrap, { message: '' });
   setFieldState(fieldWrap, inputWrap, 'success');
-  feedbackEl.dataset.state = 'success';
   feedbackEl.setAttribute('aria-hidden', 'false');
   setPreviewMeta(feedbackEl, metadata);
 
-  feedbackEl.innerHTML = `
+  replaceUrlImportContent(feedbackEl, `
     <span class="url-import-preview__kicker">Lieu importé</span>
     <div class="url-import-preview__inner url-import-preview__inner--success">
       <div class="${previewIconClass}" aria-hidden="true">${previewIcon}</div>
@@ -142,7 +141,8 @@ function renderPlacePreview(fieldWrap, inputWrap, metadata, { notifyDraft = true
         <p class="url-import-preview__title" title="${escapeHtml(title)}">${escapeHtml(title)}</p>
       </div>
     </div>
-  `;
+  `);
+  feedbackEl.dataset.state = 'success';
   feedbackEl.classList.add('is-visible');
   if (notifyDraft) notifyFormDraft(fieldWrap.closest('form'));
 }

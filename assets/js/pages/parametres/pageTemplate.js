@@ -2,7 +2,6 @@ import { SETTINGS_THEME } from '../../config.js';
 import { renderNavIcon } from '../../lib/lucide-icon.js';
 
 const CHEVRON = renderNavIcon('chevron-right', { strokeWidth: 2, width: 18, height: 18 });
-const CHEVRON_LEFT = renderNavIcon('chevron-left', { strokeWidth: 2, width: 18, height: 18 });
 
 function renderMenuLink({ id, icon, label, valueId, badgeId, disabled = false, soon = false }) {
   const tag = disabled ? 'div' : 'button';
@@ -42,14 +41,7 @@ export const SETTINGS_VIEW_HTML = `
         <p class="settings-hero-email" id="settings-email"></p>
       </section>
 
-      <section class="settings-section settings-section--love couple-ui" aria-labelledby="settings-space-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="settings-space-heading">Notre espace</h2>
-            <p><strong id="settings-app-name"></strong> · <span id="settings-app-tagline"></span></p>
-          </div>
-        </div>
-
+      <section class="settings-section settings-section--love couple-ui" aria-label="Notre espace">
         <article class="settings-panel settings-panel--space">
           <div class="settings-panel-inner">
             <span class="cat-panel-accent" aria-hidden="true"></span>
@@ -90,18 +82,7 @@ export const SETTINGS_VIEW_HTML = `
     </div>
 
     <div class="settings-detail" id="settings-detail" hidden>
-      <button type="button" class="settings-detail-back" id="settings-detail-back" aria-label="Retour aux réglages">
-        <span class="settings-detail-back-icon" aria-hidden="true">${CHEVRON_LEFT}</span>
-        <span>Retour</span>
-      </button>
-      <section class="settings-panel-view settings-section--profile" data-panel="profile" hidden aria-labelledby="settings-profile-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="settings-profile-heading">Mon profil</h2>
-            <p>Pseudo et photo de profil</p>
-          </div>
-        </div>
-
+      <section class="settings-panel-view settings-section--profile" data-panel="profile" hidden aria-label="Mon profil">
         <button type="button" class="settings-profile-side-card" id="settings-avatar-change">
           <span class="settings-profile-side-card-icon" id="settings-avatar-change-icon" aria-hidden="true"></span>
           <span class="settings-profile-side-card-text">
@@ -119,14 +100,7 @@ export const SETTINGS_VIEW_HTML = `
         </button>
       </section>
 
-      <section class="settings-panel-view" data-panel="couple" hidden aria-labelledby="settings-couple-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="settings-couple-heading">Notre couple</h2>
-            <p>Surnom et nom de votre espace</p>
-          </div>
-        </div>
-
+      <section class="settings-panel-view" data-panel="couple" hidden aria-label="Notre couple">
         <button type="button" class="settings-profile-side-card settings-profile-side-card--love" id="settings-partner-nickname-change">
           <span class="settings-profile-side-card-icon" aria-hidden="true">${renderNavIcon('user-pen', { strokeWidth: 2, width: 20, height: 20 })}</span>
           <span class="settings-profile-side-card-text">
@@ -144,14 +118,7 @@ export const SETTINGS_VIEW_HTML = `
         </button>
       </section>
 
-      <section class="settings-panel-view" data-panel="data" hidden aria-labelledby="settings-data-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="settings-data-heading">Données</h2>
-            <p>Synchronisation avec Firestore et cache local.</p>
-          </div>
-        </div>
-
+      <section class="settings-panel-view" data-panel="data" hidden aria-label="Données">
         <article class="settings-panel">
           <div class="settings-panel-inner settings-panel-inner--rows">
             <span class="cat-panel-accent" aria-hidden="true"></span>
@@ -201,25 +168,11 @@ export const SETTINGS_VIEW_HTML = `
         </article>
       </section>
 
-      <section class="settings-panel-view" data-panel="theme" hidden aria-labelledby="settings-theme-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="settings-theme-heading">Ton thème</h2>
-            <p>Apparence personnelle — chaque membre a son propre thème.</p>
-          </div>
-        </div>
-
+      <section class="settings-panel-view" data-panel="theme" hidden aria-label="Ton thème">
         <div class="settings-theme-grid" id="settings-theme-grid" role="radiogroup" aria-label="Ton thème"></div>
       </section>
 
-      <section class="settings-panel-view" data-panel="app" hidden aria-labelledby="settings-app-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="settings-app-heading">Application</h2>
-            <p>Version et services connectés.</p>
-          </div>
-        </div>
-
+      <section class="settings-panel-view" data-panel="app" hidden aria-label="Application">
         <article class="settings-panel">
           <div class="settings-panel-inner settings-panel-inner--rows">
             <span class="cat-panel-accent" aria-hidden="true"></span>

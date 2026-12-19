@@ -1,6 +1,5 @@
 import { escapeHtml } from '../../lib/escape-html.js';
 import {
-  APP_NAME,
   APP_VERSION,
   getSelectableAppThemes,
   BASE_THEME,
@@ -186,8 +185,6 @@ function renderSpace(user) {
   setText('settings-days-count', String(days));
   setText('settings-days-label', days <= 1 ? 'jour ensemble' : 'jours ensemble');
   setText('settings-since-date', `Depuis le ${formatStartDate(COUPLE_START_DATE)}`);
-  setText('settings-app-name', APP_NAME);
-  setText('settings-app-tagline', spaceTagline);
   setText('settings-space-tagline-sub', spaceTagline);
 
   const nicknameSubEl = document.getElementById('settings-partner-nickname-sub');
@@ -612,6 +609,7 @@ async function showPanel(panelId, { animate = true } = {}) {
       ...meta,
       theme: SETTINGS_THEME,
       showBack: true,
+      backLabel: 'Réglages',
     },
     { animate, scrollTop: 0 },
   );
@@ -688,10 +686,6 @@ export function initSettingsPage(user, { onLogout: logoutHandler, onDataSynced: 
     if (!link || link.classList.contains('is-disabled')) return;
     const panelId = link.dataset.settingsPanel;
     if (panelId) void showPanel(panelId);
-  }, { signal });
-
-  document.getElementById('settings-detail-back')?.addEventListener('click', () => {
-    void showHub({ animate: true });
   }, { signal });
 
   document.getElementById('settings-space-tagline-change')?.addEventListener('click', openSpaceTaglinePicker, { signal });

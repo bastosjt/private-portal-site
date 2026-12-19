@@ -128,7 +128,7 @@ export function renderSelectField(field, categoryId) {
             type="text"
             id="${id}-add-input"
             class="form-input form-select-add-input"
-            placeholder="Nouveau type…"
+            placeholder="${escapeHtml(field.addPlaceholder || 'Nouveau type…')}"
             maxlength="40"
             autocomplete="off"
           >

@@ -23,6 +23,7 @@ const CATEGORY_META = {
   films: { icon: 'film', theme: 'violet' },
   voyages: { icon: 'travel', theme: 'blue' },
   wishlist: { icon: 'wishlist', theme: 'pink' },
+  decorations: { icon: 'plant-pot', theme: 'nature' },
 };
 
 const SUMMARY_SERVICE_FILTER = {
@@ -131,6 +132,13 @@ export function getCategoryApiSources() {
     {
       id: 'wishlist',
       label: 'Wishlist',
+      apis: [
+        apiEntry('Firebase Firestore', 'Stockage (saisie manuelle)', localStatus('Actif')),
+      ],
+    },
+    {
+      id: 'decorations',
+      label: 'Décorations',
       apis: [
         apiEntry('Firebase Firestore', 'Stockage (saisie manuelle)', localStatus('Actif')),
       ],

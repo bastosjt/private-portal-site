@@ -1,4 +1,4 @@
-import { clearMapPlaceHash, getMapPlaceFromHash } from '../../navigation/router.js';
+import { clearMapPlaceHash, getMapPlaceFromHash, placeReturnHref } from '../../navigation/router.js';
 import { devWarn } from '../../lib/dev-log.js';
 import {
   ensureMapDataReady,
@@ -22,6 +22,7 @@ import {
 import { ensureMapTilesPrewarmed } from './map-warmup.js';
 import { destroyMapFilters, initMapFilters, onMapLayerToggled, updateMapFilterBadge } from './map-filters.js';
 import { destroyMapSearch, initMapSearch } from './map-search.js';
+import { nextFrame } from '../../lib/transitions.js';
 import { setPageHeaderSub } from '../../ui/page-header.js';
 import {
   clearSelectedMapMarker,
@@ -45,6 +46,11 @@ let addItemModal = null;
 let detailModals = {};
 let mapReadyHandled = false;
 let travelModeControls = null;
+let travelFocusChipToken = 0;
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 function formatPlacesCount(count) {
   if (count <= 0) return '';
@@ -97,8 +103,10 @@ function syncMapTravelFocusChip() {
   const labelEl = document.getElementById('map-travel-focus-chip-label');
   if (!chip) return;
 
+  const token = ++travelFocusChipToken;
+
   if (!isTravelModeActive()) {
-    chip.classList.add('hidden');
+    chip.classList.remove('is-visible');
     chip.setAttribute('aria-hidden', 'true');
     return;
   }
@@ -106,8 +114,19 @@ function syncMapTravelFocusChip() {
   const travel = findCachedItemById('travels', getSelectedTravelId());
   const label = travel?.localisation?.trim() || travel?.pays?.trim() || 'Voyage';
   if (labelEl) labelEl.textContent = label;
-  chip.classList.remove('hidden');
   chip.removeAttribute('aria-hidden');
+
+  if (chip.classList.contains('is-visible')) return;
+
+  if (prefersReducedMotion()) {
+    chip.classList.add('is-visible');
+    return;
+  }
+
+  void nextFrame().then(() => {
+    if (token !== travelFocusChipToken) return;
+    chip.classList.add('is-visible');
+  });
 }
 
 function handleMapDataChanged() {
@@ -146,9 +165,16 @@ function openMapItemDetail(categoryId, itemId, { flyTo = true } = {}) {
   return true;
 }
 
-function createMapPinMoveHandlers(categoryId, itemId) {
+function createMapPinMoveHandlers(categoryId, itemId, { from = '' } = {}) {
+  const returnToOrigin = () => {
+    if (!from) return false;
+    window.location.hash = placeReturnHref(from, categoryId, itemId).slice(1);
+    return true;
+  };
+
   return {
     onCancel: () => {
+      if (returnToOrigin()) return;
       const item = findCachedItemById(categoryId, itemId);
       const map = getInteractiveMap();
       if (map && item?.longitude != null && item?.latitude != null) {
@@ -162,6 +188,7 @@ function createMapPinMoveHandlers(categoryId, itemId) {
       openMapItemDetail(categoryId, itemId, { flyTo: false });
     },
     onSaved: ({ categoryId: catId, itemId: id, latitude, longitude }) => {
+      if (returnToOrigin()) return;
       handleMapDataChanged();
       const map = getInteractiveMap();
       setSelectedMapMarker(map, { categoryId: catId, itemId: id });
@@ -232,7 +259,7 @@ function openMapFocusFromHash(map) {
   if (focus.move) {
     const item = findCachedItemById(focus.categoryId, focus.itemId);
     if (item) {
-      const handlers = createMapPinMoveHandlers(focus.categoryId, focus.itemId);
+      const handlers = createMapPinMoveHandlers(focus.categoryId, focus.itemId, { from: focus.from });
       void startMapPinMove({
         map,
         categoryId: focus.categoryId,
@@ -358,6 +385,7 @@ export function destroyMapPage() {
   pageAbort = null;
   mapReadyHandled = false;
   travelModeControls = null;
+  travelFocusChipToken += 1;
   stopMapPinMove({ restore: false });
   setMapMarkerSelectionPrunedHandler(null);
   destroyMapFilters();

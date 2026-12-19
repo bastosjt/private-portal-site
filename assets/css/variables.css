@@ -46,8 +46,8 @@
   --fab-inset-bottom: 18px;
 
   /* Header / chrome barres */
-  --chrome-bar-pad-y: 15px;
-  --page-header-bar-height: calc(var(--chrome-bar-pad-y) * 2 + 46px);
+  --chrome-bar-pad-y: 12px;
+  --page-header-bar-height: calc(var(--chrome-bar-pad-y) * 2 + 36px);
   --page-header-offset: calc(var(--page-header-bar-height) + env(safe-area-inset-top, 0px));
 
   /* Bottom navigation (mobile) */

@@ -6,11 +6,12 @@ function buildOptionsSignature(options) {
 
 export function initWishlistControls({
   signal,
+  segmentsId = 'wishlist-status-segments',
   getSegmentOptions = () => [],
   getFilterState,
   setAuthor,
 } = {}) {
-  const segmentsEl = document.getElementById('wishlist-status-segments');
+  const segmentsEl = document.getElementById(segmentsId);
 
   if (!segmentsEl) return { sync: () => {} };
 

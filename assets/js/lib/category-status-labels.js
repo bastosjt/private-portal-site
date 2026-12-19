@@ -32,6 +32,14 @@ export const CATEGORY_STATUS_LABELS = {
     doneHint: 'C\'est dans la poche',
     todoHint: 'Cocher une fois le visionnage terminé',
   },
+  decorations: {
+    todo: 'À trouver',
+    done: 'Trouvée',
+    todoDetail: 'Décoration à trouver',
+    doneDetail: 'Décoration trouvée',
+    doneHint: 'C\'est dans la poche',
+    todoHint: 'Cocher une fois la décoration trouvée',
+  },
   wishlist: {
     todo: 'À obtenir',
     done: 'Obtenu',

@@ -234,15 +234,92 @@ export function initListFilters({
     }, 0);
   }
 
+  function animateTriggerWidth(btn, mutate) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || triggerButtonId !== 'act-filter-btn') {
+      mutate();
+      return;
+    }
+
+    const from = btn.getBoundingClientRect().width;
+    btn.style.transition = 'none';
+    btn.style.width = `${from}px`;
+    mutate();
+    btn.style.width = 'auto';
+    const to = btn.getBoundingClientRect().width;
+    btn.style.width = `${from}px`;
+    btn.getBoundingClientRect();
+    btn.style.transition = '';
+
+    if (Math.abs(to - from) < 0.5) {
+      btn.style.width = '';
+      btn.classList.remove('is-width-animating');
+      return;
+    }
+
+    const token = (btn._widthToken || 0) + 1;
+    btn._widthToken = token;
+    btn.classList.add('is-width-animating');
+
+    window.requestAnimationFrame(() => {
+      if (btn._widthToken !== token) return;
+      btn.style.width = `${to}px`;
+    });
+
+    window.clearTimeout(btn._widthTimer);
+    btn._widthTimer = window.setTimeout(() => {
+      if (btn._widthToken !== token) return;
+      btn.style.width = '';
+      btn.classList.remove('is-width-animating');
+    }, 320);
+  }
+
   function updateTriggerBadge() {
     const btn = document.getElementById(triggerButtonId);
     const badge = btn?.querySelector('.act-filter-badge');
     if (!btn || !badge) return;
 
     const count = countActiveFilters(getState());
-    badge.textContent = String(count);
-    badge.classList.toggle('hidden', count === 0);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wasHidden = badge.classList.contains('hidden');
     btn.classList.toggle('is-active', count > 0);
+
+    window.clearTimeout(badge._hideTimer);
+
+    if (count > 0) {
+      animateTriggerWidth(btn, () => {
+        badge.textContent = String(count);
+        badge.classList.remove('hidden', 'is-leaving');
+        if (wasHidden && !reduceMotion) badge.classList.add('is-entering');
+      });
+      if (wasHidden && !reduceMotion) {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            badge.classList.remove('is-entering');
+          });
+        });
+      }
+      return;
+    }
+
+    badge.textContent = String(count);
+
+    if (wasHidden || reduceMotion) {
+      animateTriggerWidth(btn, () => {
+        badge.classList.remove('is-entering', 'is-leaving');
+        badge.classList.add('hidden');
+      });
+      return;
+    }
+
+    badge.classList.add('is-leaving');
+    badge._hideTimer = window.setTimeout(() => {
+      if (!badge.classList.contains('is-leaving')) return;
+      animateTriggerWidth(btn, () => {
+        badge.classList.add('hidden');
+        badge.classList.remove('is-leaving');
+      });
+    }, 240);
   }
 
   async function open() {

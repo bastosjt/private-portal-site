@@ -6,9 +6,7 @@ import { devError } from '../../lib/dev-log.js';
 import { clearHiddenMapMarker, setHiddenMapMarker } from './map-markers.js';
 import { getMarkerPinColor } from './map-marker-images.js';
 
-/** Même path que les pins GeoJSON (tête + pic bas). */
-const PIN_PATH = 'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0';
-const MARKER_FILL = '#1f2229';
+const MARKER_FILL = '#2a3140';
 
 let activeSession = null;
 
@@ -24,15 +22,7 @@ function buildPinEl(categoryId) {
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `
     <svg class="map-pin-move-marker-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-      <path
-        d="${PIN_PATH}"
-        fill="${MARKER_FILL}"
-        stroke="${color}"
-        stroke-width="1.1"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-      <circle cx="12" cy="10" r="3.2" fill="${color}" />
+      <circle cx="12" cy="12" r="8.4" fill="${MARKER_FILL}" stroke="${color}" stroke-width="1.15" />
     </svg>
   `;
   return el;

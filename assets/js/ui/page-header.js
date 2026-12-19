@@ -74,6 +74,7 @@ let currentState = {
   icon: '',
   theme: BASE_THEME,
   showBack: false,
+  backLabel: 'Retour',
 };
 
 function menuIconHtml() {
@@ -131,9 +132,14 @@ function applyStatic(next) {
     icon: next.icon ?? currentState.icon,
     theme: next.theme ?? currentState.theme,
     showBack: typeof next.showBack === 'boolean' ? next.showBack : currentState.showBack,
+    backLabel: next.backLabel ?? currentState.backLabel ?? 'Retour',
   };
 
-  syncPageIntro(currentState.title, currentState.sub);
+  syncPageIntro(currentState.title, currentState.sub, {
+    showBack: currentState.showBack,
+    backLabel: currentState.backLabel,
+    onBack: onBackClick,
+  });
 }
 
 async function swapContent(patch, { animate = true } = {}) {
@@ -145,6 +151,7 @@ async function swapContent(patch, { animate = true } = {}) {
     icon: patch.icon ?? currentState.icon,
     theme: patch.theme ?? currentState.theme,
     showBack: typeof patch.showBack === 'boolean' ? patch.showBack : currentState.showBack,
+    backLabel: patch.backLabel ?? currentState.backLabel ?? 'Retour',
   };
 
   const changed = (
@@ -153,6 +160,7 @@ async function swapContent(patch, { animate = true } = {}) {
     || next.icon !== currentState.icon
     || next.theme !== currentState.theme
     || next.showBack !== currentState.showBack
+    || next.backLabel !== currentState.backLabel
   );
 
   if (!changed) return;
@@ -222,13 +230,7 @@ export function renderPageHeader(root = document.getElementById('page-header-roo
         >
           ${backIconHtml()}
         </button>
-        <div class="page-header-mobile-icon" id="page-header-icon" data-theme="${BASE_THEME}" aria-hidden="true">
-          ${renderNavIcon('home', { strokeWidth: 1.75 })}
-        </div>
-      </div>
-      <div class="page-header-content">
-        <h1 class="page-header-title" id="page-header-title">Our Space</h1>
-        <p class="page-header-sub" id="page-header-sub"></p>
+        <h1 class="page-header-title" id="page-header-title"></h1>
       </div>
     </header>
   `;

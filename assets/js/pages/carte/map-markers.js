@@ -2,7 +2,8 @@ import { getMapMarkersFromCache } from '../../data/appDataCache.js';
 import { getPinTagValue, getTagBadgeImageId } from '../../lib/item-tags.js';
 import { getTravelLinkId, isTravelLinkedItem } from '../../lib/travel-link.js';
 import { devWarn } from '../../lib/dev-log.js';
-import { getLngLatDeltaForRadiusKm } from '../../lib/geo-utils.js';
+import { getLngLatDeltaForRadiusKm, getStraightLineDistanceKm } from '../../lib/geo-utils.js';
+import { getUserLocationLngLat } from '../../lib/user-location.js';
 import {
   ensureMapMarkerImages,
   getMarkerIconImageId,
@@ -15,10 +16,11 @@ import {
   resetTravelZonesState,
   syncTravelZoneVisibility,
   syncTravelZones,
+  warmupTravelBoundaries,
 } from './map-travel-zones.js';
 
 const MAP_FALLBACK_CENTER = [2.3522, 48.8566]; // Paris
-const MAP_LOCAL_RADIUS_KM = 3;
+const MAP_LOCAL_RADIUS_KM = 2;
 
 export { MAP_FALLBACK_CENTER, MAP_LOCAL_RADIUS_KM };
 
@@ -89,11 +91,15 @@ const PIN_FADE_CATEGORIES = new Set(['activities', 'restaurants', 'travels']);
 const PIN_FADE_MS = 340;
 const PIN_ENTRANCE_STAGGER_MS = 32;
 const PIN_ENTRANCE_MAX = 48;
+const PIN_LOCAL_STAGGER_MS = 36;
+const PIN_LOCAL_STAGGER_CAP = 10;
+const PIN_REST_GAP_MS = 280;
 const PIN_FADE_EASE = (t) => 1 - ((1 - t) ** 3);
 
 let renderedPinEntries = new Map();
 let pinAnimToken = 0;
 let markersEverSynced = false;
+let interactivePinEntrancePending = false;
 let scheduledSyncMap = null;
 let scheduledSyncAnimate = false;
 let scheduledSyncRaf = 0;
@@ -426,6 +432,96 @@ function runPinFadeTransition(map, nextEntries, fadeInKeys, fadeOutEntries, { fa
   requestAnimationFrame(step);
 }
 
+function isInteractiveMap(map) {
+  return map?.getContainer?.()?.id === 'interactive-map';
+}
+
+function getPinOrigin(map) {
+  const user = getUserLocationLngLat();
+  if (user) return user;
+  const center = map?.getCenter?.();
+  if (center && Number.isFinite(center.lng) && Number.isFinite(center.lat)) {
+    return [center.lng, center.lat];
+  }
+  return MAP_FALLBACK_CENTER;
+}
+
+function holdPinsHidden(map, nextEntries) {
+  renderedPinEntries = new Map(
+    [...nextEntries.entries()].map(([key, entry]) => [
+      key,
+      { marker: entry.marker, fade: 0 },
+    ]),
+  );
+  pushMarkerFeatures(map);
+  syncLayerVisibility(map);
+}
+
+function buildLocalThenRestDelays(nextEntries, origin) {
+  const ranked = [...nextEntries.entries()]
+    .map(([key, entry]) => ({
+      key,
+      distance: getStraightLineDistanceKm(origin, entry.marker.coordinates),
+    }))
+    .sort((a, b) => a.distance - b.distance);
+
+  let near = ranked.filter((item) => item.distance <= MAP_LOCAL_RADIUS_KM);
+  let far = ranked.filter((item) => item.distance > MAP_LOCAL_RADIUS_KM);
+
+  if (!near.length && ranked.length) {
+    const pocket = ranked[0].distance + MAP_LOCAL_RADIUS_KM;
+    near = ranked.filter((item) => item.distance <= pocket);
+    far = ranked.filter((item) => item.distance > pocket);
+  }
+
+  const fadeInKeys = new Set();
+  const fadeInDelays = new Map();
+
+  near.forEach((item, index) => {
+    fadeInKeys.add(item.key);
+    fadeInDelays.set(item.key, Math.min(index, PIN_LOCAL_STAGGER_CAP) * PIN_LOCAL_STAGGER_MS);
+  });
+
+  const restAt = near.length
+    ? Math.min(near.length - 1, PIN_LOCAL_STAGGER_CAP) * PIN_LOCAL_STAGGER_MS + PIN_REST_GAP_MS
+    : 0;
+
+  for (const item of far) {
+    fadeInKeys.add(item.key);
+    fadeInDelays.set(item.key, restAt);
+  }
+
+  return { fadeInKeys, fadeInDelays };
+}
+
+function runLocalThenRestPinEntrance(map, nextEntries) {
+  const { fadeInKeys, fadeInDelays } = buildLocalThenRestDelays(nextEntries, getPinOrigin(map));
+  if (!fadeInKeys.size) {
+    commitRenderEntries(nextEntries);
+    pushMarkerFeatures(map);
+    syncLayerVisibility(map);
+    return;
+  }
+  runPinFadeTransition(map, nextEntries, fadeInKeys, new Map(), { fadeInDelays });
+}
+
+export function releaseInteractivePinEntrance(map) {
+  if (!interactivePinEntrancePending || !isInteractiveMap(map)) return;
+  interactivePinEntrancePending = false;
+  if (!map.getSource?.('map-markers')) return;
+
+  const nextEntries = buildNextRenderEntries(
+    [...renderedPinEntries.values()].map((entry) => entry.marker),
+  );
+  if (!nextEntries.size || prefersReducedPinMotion()) {
+    commitRenderEntries(nextEntries);
+    pushMarkerFeatures(map);
+    syncLayerVisibility(map);
+    return;
+  }
+  runLocalThenRestPinEntrance(map, nextEntries);
+}
+
 function runPinEntranceStagger(map, nextEntries) {
   const fadeInKeys = new Set();
   const fadeInDelays = new Map();
@@ -456,7 +552,29 @@ function syncMarkerSourceNow(map, { animate = false } = {}) {
   const nextEntries = buildNextRenderEntries(nextMarkers);
   const isFirstSync = !markersEverSynced;
 
+  if (interactivePinEntrancePending && isInteractiveMap(map)) {
+    holdPinsHidden(map, nextEntries);
+    if (selectionCleared) onSelectionPruned?.();
+    return;
+  }
+
   if (isFirstSync && !prefersReducedPinMotion() && nextEntries.size > 0) {
+    if (isInteractiveMap(map) && !map.getContainer().classList.contains('is-map-ready')) {
+      cancelPinFadeAnimation();
+      holdPinsHidden(map, nextEntries);
+      markersEverSynced = true;
+      interactivePinEntrancePending = true;
+      if (selectionCleared) onSelectionPruned?.();
+      return;
+    }
+    if (isInteractiveMap(map)) {
+      cancelPinFadeAnimation();
+      runLocalThenRestPinEntrance(map, nextEntries);
+      markersEverSynced = true;
+      syncLayerVisibility(map);
+      if (selectionCleared) onSelectionPruned?.();
+      return;
+    }
     cancelPinFadeAnimation();
     runPinEntranceStagger(map, nextEntries);
     markersEverSynced = true;
@@ -558,6 +676,9 @@ function getTravelMarkersForZones() {
 
 async function syncTravelMapZones(map) {
   ensureTravelZoneLayers(map);
+  if (isMapLayerVisible('travels')) {
+    warmupTravelBoundaries();
+  }
   await syncTravelZones(map, {
     markers: getTravelMarkersForZones(),
     visible: isMapLayerVisible('travels'),
@@ -709,7 +830,7 @@ function ensureMarkersSymbolLayer(map) {
     layout: {
       'icon-image': ['get', 'iconImage'],
       'icon-size': MARKER_ICON_SIZE,
-      'icon-anchor': 'bottom',
+      'icon-anchor': 'center',
       'icon-allow-overlap': true,
       'icon-ignore-placement': true,
       'symbol-sort-key': MARKER_SORT_KEY,
@@ -739,7 +860,7 @@ function ensureDoneBadgeLayer(map) {
     layout: {
       'icon-image': MAP_MARKER_DONE_BADGE_ID,
       'icon-size': MARKER_ICON_SIZE,
-      'icon-anchor': 'bottom',
+      'icon-anchor': 'center',
       'icon-allow-overlap': true,
       'icon-ignore-placement': true,
       'symbol-sort-key': MARKER_SORT_KEY,
@@ -769,7 +890,7 @@ function ensureLimitedBadgeLayer(map) {
     layout: {
       'icon-image': MAP_MARKER_LIMITED_BADGE_ID,
       'icon-size': MARKER_ICON_SIZE,
-      'icon-anchor': 'bottom',
+      'icon-anchor': 'center',
       'icon-allow-overlap': true,
       'icon-ignore-placement': true,
       'symbol-sort-key': MARKER_SORT_KEY,
@@ -799,7 +920,7 @@ function ensureTagBadgeLayer(map) {
     layout: {
       'icon-image': ['get', 'tagBadgeImage'],
       'icon-size': MARKER_ICON_SIZE,
-      'icon-anchor': 'bottom',
+      'icon-anchor': 'center',
       'icon-allow-overlap': true,
       'icon-ignore-placement': true,
       'symbol-sort-key': MARKER_SORT_KEY,
@@ -843,7 +964,7 @@ function ensureSelectedMarkerLayer(map) {
     layout: {
       'icon-image': ['get', 'iconImage'],
       'icon-size': SELECTED_MARKER_ICON_SIZE,
-      'icon-anchor': 'bottom',
+      'icon-anchor': 'center',
       'icon-allow-overlap': true,
       'icon-ignore-placement': true,
       'symbol-sort-key': MARKER_SORT_KEY,
@@ -919,7 +1040,7 @@ export async function ensureMapMarkerLayers(map) {
   return markersLayersPromise;
 }
 
-export function refreshMapMarkers(map, { onUpdated } = {}) {
+export function refreshMapMarkers(map, { onUpdated, travelZones = true } = {}) {
   if (!map) return;
 
   const runRefresh = () => {
@@ -932,6 +1053,7 @@ export function refreshMapMarkers(map, { onUpdated } = {}) {
         await ensureMapMarkerImages(map, getMapMarkersFromCache());
         syncMarkerSource(map);
         onUpdated?.();
+        if (!travelZones) return;
         void syncTravelMapZones(map).catch((err) => {
           devWarn('syncTravelMapZones:', err.message);
         });
@@ -1027,6 +1149,7 @@ export function resetMapMarkersState() {
   scheduledSyncAnimate = false;
   renderedPinEntries = new Map();
   markersEverSynced = false;
+  interactivePinEntrancePending = false;
   markersSourceReady = false;
   markerInteractionsBound = false;
   markersLayersPromise = null;

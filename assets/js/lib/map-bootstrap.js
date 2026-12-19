@@ -8,7 +8,7 @@ function prefersReducedMapMotion() {
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export function revealMapCanvasWhenIdle(map, root, { skipLoadingVeil = false } = {}) {
+export function revealMapCanvasWhenIdle(map, root, { skipLoadingVeil = false, onReveal } = {}) {
   if (!map || !root) return () => {};
 
   let cancelled = false;
@@ -25,17 +25,23 @@ export function revealMapCanvasWhenIdle(map, root, { skipLoadingVeil = false } =
     if (cancelled) return;
     root.classList.remove('is-map-loading');
     root.classList.add('is-map-ready');
+    onReveal?.();
   };
 
   const waitIdle = () => {
     if (cancelled) return;
 
-    if (prefersReducedMapMotion() || skipLoadingVeil) {
+    if (skipLoadingVeil) {
       reveal();
       return;
     }
 
     const finish = () => {
+      if (cancelled) return;
+      if (prefersReducedMapMotion()) {
+        reveal();
+        return;
+      }
       requestAnimationFrame(() => {
         if (!cancelled) reveal();
       });

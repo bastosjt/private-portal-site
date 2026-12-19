@@ -23,10 +23,6 @@ export function renderListPageHeader({ theme, menuIconHtml, mobileIconHtml, page
         ${mobileIconHtml}
       </div>
     </div>
-    <div class="page-header-content">
-      <h1 class="page-header-title" id="page-title">${pageTitle}</h1>
-      <p class="page-header-sub" id="page-header-sub">-</p>
-    </div>
   </header>
   `;
 }
@@ -57,9 +53,16 @@ export function renderPickSection(theme) {
   `;
 }
 
-export function renderListSection({ listHeading, listSub, body, stickyToolbarMeta = true }) {
+export function renderListSection({
+  listHeading,
+  listSub,
+  body,
+  stickyToolbarMeta = true,
+  leadingHtml = '',
+}) {
   return `
     <section class="act-list-section${stickyToolbarMeta ? ' act-list-section--sticky-toolbar' : ''}" aria-labelledby="list-heading">
+      ${leadingHtml}
       <div class="section-head">
         <div>
           <h2 id="list-heading">${listHeading}</h2>

@@ -12,6 +12,7 @@ import {
 } from '../shared/listPageBoilerplate.js';
 import { renderPinLocation, renderGlobeLocation } from '../shared/listLocation.js';
 import { createMapTabOptions } from '../shared/listMapSection.js';
+import { createGeoListPageDom } from '../shared/listPageDom.js';
 import {
   renderTravelListTypeIcon,
 } from '../activites/scheduleDisplay.js';
@@ -70,19 +71,12 @@ const { init, destroy, refresh } = createListPageController({
   theme: getCategoryById('travels')?.theme || 'blue',
   titleKey: 'localisation',
   enablePick: false,
-  dom: {
-    listId: 'voyages-list',
-    listPanelId: 'voyages-list-panel',
-    mapPanelId: 'voyages-map-panel',
-    viewSwitchId: 'voyages-view-switch',
-    viewListBtnId: 'voyages-view-list',
-    viewMapBtnId: 'voyages-view-map',
-  },
+  dom: createGeoListPageDom('voyages'),
   itemIdAttr: 'data-travel-id',
   filterFieldKeys: ['type'],
   sortOptions: SORT_OPTIONS,
   statusFilterOptions: STATUS_FILTER_OPTIONS,
-  filterDefaults: { type: [], status: 'all' },
+  filterDefaults: { type: [], status: 'todo' },
   getFilterSections: createListFilterSections({
     statusOptions: STATUS_FILTER_OPTIONS,
     sortOptions: SORT_OPTIONS,
@@ -120,7 +114,7 @@ const { init, destroy, refresh } = createListPageController({
     prefix: 'voyages',
     emptyHint: 'Ajoutez une adresse à vos voyages pour les voir ici.',
     mapListFilters: (state) => ({
-      status: state.status,
+      status: 'all',
       travelType: state.type || [],
     }),
   }),

@@ -28,6 +28,7 @@ import {
   renderDetailPlaceMedia,
   renderDetailMetaRow,
   revealDetailPlacePhoto,
+  showDetailMediaIconFallback,
 } from './category-detail-layout.js';
 
 const COLLECTION = 'travels';
@@ -153,7 +154,7 @@ export function initTravelDetail({ onChanged, onEdit, onMovePin, onClose, theme 
         revealDetailPlacePhoto(bodyEl.querySelector('.act-detail-media-wrap'), placeMedia.url);
       },
       onSettled: () => {
-        bodyEl.querySelector('.act-detail-media-stage')?.classList.remove('act-detail-media-stage--loading');
+        showDetailMediaIconFallback(bodyEl.querySelector('.act-detail-media-stage'));
       },
     });
   }
@@ -223,7 +224,7 @@ export function initTravelDetail({ onChanged, onEdit, onMovePin, onClose, theme 
     await initCustomOptions();
     currentItem = item;
     isBusy = false;
-    renderContent(item, { placeMedia: getPlacePhotoMediaFromItem(item) });
+    renderContent(item);
     setSelectedItem(item.id);
     loadPlaceMedia(item);
     overlay.classList.remove('hidden');

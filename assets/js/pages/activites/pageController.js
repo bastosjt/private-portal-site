@@ -13,8 +13,7 @@ import {
   createListFilterSections,
   createListPageLabels,
 } from '../shared/listPageBoilerplate.js';
-import { createMapTabOptions } from '../shared/listMapSection.js';
-import { createGeoListPageDom } from '../shared/listPageDom.js';
+import { createListOnlyPageDom } from '../shared/listPageDom.js';
 import { createDotJoinedListMetaRenderer } from '../shared/listMetaRenderers.js';
 import { createTodoListPageStatus } from '../shared/todoListPageSetup.js';
 
@@ -42,12 +41,12 @@ const { init, destroy, refresh } = createListPageController({
   collection: 'activities',
   pickScope: 'activities',
   theme: getCategoryById('activities')?.theme || 'cyan',
-  dom: createGeoListPageDom('activities'),
+  dom: createListOnlyPageDom('activities'),
   itemIdAttr: 'data-activity-id',
   filterFieldKeys: ['categorie'],
   sortOptions: DEFAULT_SORT_OPTIONS,
   statusFilterOptions: STATUS_FILTER_OPTIONS,
-  filterDefaults: { categorie: [], status: 'all' },
+  filterDefaults: { categorie: [], status: 'todo' },
   getFilterSections: createListFilterSections({
     statusOptions: STATUS_FILTER_OPTIONS,
     sortOptions: DEFAULT_SORT_OPTIONS,
@@ -79,14 +78,6 @@ const { init, destroy, refresh } = createListPageController({
   renderLocation: () => '',
   getItemRowClasses: (item) => (hasActivitySchedule(item) ? ' act-list-item--scheduled' : ''),
   getPickLocation: (item) => item.localisation || '',
-  mapTab: createMapTabOptions({
-    prefix: 'activities',
-    emptyHint: 'Ajoutez une adresse à vos activités pour les voir ici.',
-    mapListFilters: (state) => ({
-      status: state.status,
-      activityType: state.categorie || [],
-    }),
-  }),
 });
 
 export const initActivitiesPage = init;

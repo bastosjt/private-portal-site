@@ -18,7 +18,8 @@ const LAYOUT_GRID_ICON = `
   </svg>
 `;
 
-export function renderListToolbarHtml({ filterAriaLabel, escapeHtml }) {
+export function renderListToolbarHtml({ filterAriaLabel, quickFilterLabel, escapeHtml }) {
+  const doneLabel = quickFilterLabel || 'Terminés';
   return `
     <button type="button" class="act-filter-btn" id="act-filter-btn" aria-label="${escapeHtml(filterAriaLabel)}">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -26,6 +27,12 @@ export function renderListToolbarHtml({ filterAriaLabel, escapeHtml }) {
       </svg>
       <span>Filtres</span>
       <span class="act-filter-badge hidden" aria-hidden="true">0</span>
+    </button>
+    <button type="button" class="act-filter-btn act-quick-filter-btn" id="act-quick-filter-btn" aria-pressed="false" aria-label="${escapeHtml(`Afficher : ${doneLabel}`)}">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"/>
+      </svg>
+      <span>${escapeHtml(doneLabel)}</span>
     </button>
     <div class="act-layout-switch act-view-switch" role="group" aria-label="Mode d'affichage">
       <button type="button" class="act-view-switch-btn act-layout-btn is-active" id="act-layout-list-btn" aria-label="Vue liste" aria-pressed="true">
