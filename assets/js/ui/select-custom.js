@@ -1,5 +1,5 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { devWarn, devError } from '../lib/dev-log.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { devWarn, devError } from '../lib/dev-log.js?v=159';
 import {
   ADD_OPTION_VALUE,
   addCustomOption,
@@ -8,9 +8,9 @@ import {
   initCustomOptions,
   makeUniqueValue,
   slugifyLabel,
-} from '../lib/custom-types.js';
-import { formatOptionLabel, sortOptionsByLabel } from '../lib/options-labels.js';
-import { ensureItems, getCachedItems } from '../data/appDataCache.js';
+} from '../lib/custom-types.js?v=159';
+import { formatOptionLabel, sortOptionsByLabel } from '../lib/options-labels.js?v=159';
+import { ensureItems, getCachedItems } from '../data/appDataCache.js?v=159';
 
 export const PLACEHOLDER_OPTION_VALUE = '';
 

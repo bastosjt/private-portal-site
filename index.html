@@ -15,7 +15,7 @@
     base-uri 'self';
     form-action 'self';
   ">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="Our Space — your private space for two. Ideas, activities, restaurants and more.">
   <meta name="theme-color" content="#0a3268">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -32,25 +32,23 @@
   <meta name="apple-mobile-web-app-title" content="Our Space">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="modulepreload" href="https://unpkg.com/three@0.170.0/build/three.module.js" />
-  <link rel="stylesheet" href="assets/css/variables.css?v=37">
+  <link rel="stylesheet" href="assets/css/variables.css?v=38">
   <link rel="stylesheet" href="assets/css/base.css?v=21">
   <link rel="stylesheet" href="assets/css/love-hearts.css?v=3">
   <link rel="stylesheet" href="assets/css/splash.css?v=27">
-  <link rel="stylesheet" href="assets/css/auth.css?v=9">
-  <link rel="stylesheet" href="assets/css/layout.css?v=40">
-  <link rel="stylesheet" href="assets/css/home.css?v=102">
-  <link rel="stylesheet" href="assets/css/activities.css?v=127">
-  <link rel="stylesheet" href="assets/css/maplibre-gl.css?v=1">
-  <link rel="stylesheet" href="assets/css/map.css?v=39">
-  <link rel="stylesheet" href="assets/css/item-author.css?v=8">
-  <link rel="stylesheet" href="assets/css/add-item.css?v=80">
-  <link rel="stylesheet" href="assets/css/settings.css?v=27">
-  <link rel="stylesheet" href="assets/css/bottom-nav.css?v=43">
-  <link rel="stylesheet" href="assets/css/app-glass-theme.css?v=41">
+  <link rel="stylesheet" href="assets/css/auth.css?v=10">
+  <link rel="stylesheet" href="assets/css/layout.css?v=46">
+  <link rel="preload" href="assets/css/home.css?v=102" as="style">
+  <link rel="preload" href="assets/css/activities.css?v=131" as="style">
+  <link rel="preload" href="assets/css/item-author.css?v=8" as="style">
+  <link rel="preload" href="assets/css/add-item.css?v=80" as="style">
+  <link rel="preload" href="assets/css/settings.css?v=28" as="style">
+  <link rel="preload" href="assets/css/bottom-nav.css?v=45" as="style">
+  <link rel="stylesheet" href="assets/css/app-glass-theme.css?v=46">
   <link rel="stylesheet" href="assets/css/app-glass-common.css?v=7">
 </head>
 <body class="splash-page">
+  <div class="status-bar-scrim" aria-hidden="true"></div>
   <script src="assets/js/splash-theme-hint.js?v=5"></script>
   <svg class="page-bg-grain-def" aria-hidden="true" focusable="false" width="0" height="0">
     <defs>
@@ -173,8 +171,6 @@
     <div id="bottom-nav-root"></div>
   </div>
 
-  <script src="assets/js/vendor/maplibre-gl.js?v=1"></script>
-  <script type="module" src="assets/js/page-bg-gradient.js?v=3"></script>
-  <script type="module" src="assets/js/app.js?v=151"></script>
+  <script type="module" src="assets/js/app.js?v=161"></script>
 </body>
 </html>

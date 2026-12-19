@@ -1,4 +1,4 @@
-import { nextFrame, waitForTransition } from '../lib/transitions.js';
+import { nextFrame, waitForTransition } from '../lib/transitions.js?v=159';
 
 export const VIEW_CROSSFADE_MS = 380;
 export const VIEW_HEIGHT_RELEASE_MS = 480;

@@ -1,7 +1,7 @@
-import { updateItem } from '../firebase/firestore.js';
-import { findCachedItemById, patchCachedItem } from '../data/appDataCache.js';
-import { devWarn } from './dev-log.js';
-import { trackApiRequest } from './api-usage-tracker.js';
+import { updateItem } from '../firebase/firestore.js?v=159';
+import { findCachedItemById, patchCachedItem } from '../data/appDataCache.js?v=159';
+import { devWarn } from './dev-log.js?v=159';
+import { trackApiRequest } from './api-usage-tracker.js?v=159';
 
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 const NOMINATIM_REVERSE_URL = 'https://nominatim.openstreetmap.org/reverse';
@@ -173,20 +173,33 @@ async function fetchBoundaryFromSearch(label, signal) {
   return geometryFromNominatimResult(Array.isArray(results) ? results[0] : null);
 }
 
+function parseStoredGeometry(value) {
+  if (!value) return null;
+  if (typeof value === 'string') {
+    try {
+      return normalizeGeometry(JSON.parse(value));
+    } catch {
+      return null;
+    }
+  }
+  return normalizeGeometry(value);
+}
+
 function readStoredGeometry(travelId, key) {
   if (!travelId) return null;
   const travel = findCachedItemById('travels', travelId);
   if (!travel?.placeBoundary) return null;
   if (travel.placeBoundaryKey && travel.placeBoundaryKey !== key) return null;
-  return normalizeGeometry(travel.placeBoundary);
+  return parseStoredGeometry(travel.placeBoundary);
 }
 
 function persistPlaceBoundary(travelId, key, geometry) {
   if (!travelId || !geometry) return;
 
+  // Firestore refuse les tableaux imbriqués : le GeoJSON part en texte.
   const payload = {
     placeBoundaryKey: key,
-    placeBoundary: geometry,
+    placeBoundary: JSON.stringify(geometry),
   };
 
   void updateItem('travels', travelId, payload)

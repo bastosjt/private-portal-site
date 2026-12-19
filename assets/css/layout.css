@@ -1,3 +1,7 @@
+.status-bar-scrim {
+  display: none;
+}
+
 /* ── App shell ── */
 .app-page {
   min-height: 100vh;
@@ -52,8 +56,40 @@
 
 #page-root.is-page-entering {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: scale(0.978);
+  transform-origin: 50% 12%;
   transition: none;
+}
+
+/* Toutes les pages : le contenu se pose, sans glisser. */
+#page-root.is-home-settle {
+  transition:
+    opacity 0.42s var(--ease-premium),
+    transform 0.42s var(--ease-premium);
+}
+
+#page-root.is-page-entering-home {
+  opacity: 0;
+  transform: scale(0.978);
+  transform-origin: 50% 12%;
+  transition: none;
+}
+
+#page-header-root.is-home-fade .page-header-title,
+#page-header-root.is-home-fade .page-header-sub,
+#page-header-root.is-home-fade #page-header-icon,
+#page-header-root.is-home-fade .page-header-back {
+  transform-origin: left center;
+  transition:
+    opacity 0.42s var(--ease-premium),
+    transform 0.42s var(--ease-premium);
+}
+
+#page-header-root.is-home-fade .page-header.is-swapping .page-header-title,
+#page-header-root.is-home-fade .page-header.is-swapping .page-header-sub,
+#page-header-root.is-home-fade .page-header.is-swapping #page-header-icon,
+#page-header-root.is-home-fade .page-header.is-swapping .page-header-back {
+  transform: scale(0.985);
 }
 
 /* L’explorateur reste opaque : le verre est déjà flou au premier pixel visible. */
@@ -67,6 +103,8 @@
   #page-root,
   #page-root.is-page-leaving,
   #page-root.is-page-entering,
+  #page-root.is-page-entering-home,
+  #page-root.is-home-settle,
   #page-root.is-page-entering-glass {
     transition: none !important;
     transform: none !important;
@@ -74,8 +112,16 @@
   }
 
   #page-root.is-page-leaving,
-  #page-root.is-page-entering {
+  #page-root.is-page-entering,
+  #page-root.is-page-entering-home {
     opacity: 0;
+  }
+
+  #page-header-root.is-home-fade .page-header.is-swapping .page-header-title,
+  #page-header-root.is-home-fade .page-header.is-swapping .page-header-sub,
+  #page-header-root.is-home-fade .page-header.is-swapping #page-header-icon,
+  #page-header-root.is-home-fade .page-header.is-swapping .page-header-back {
+    transform: none;
   }
 
   .nav-icon-loader svg {
@@ -479,7 +525,7 @@ body.modal-open {
   width: 100%;
   margin: 0 0 var(--page-inset-x);
   padding:
-    calc(var(--page-inset-x) + env(safe-area-inset-top, 0px))
+    calc(var(--page-inset-x) + var(--safe-area-top))
     var(--page-inset-x)
     0;
   background: transparent;
@@ -516,7 +562,7 @@ body.modal-open {
 .page-header:not(:has(.page-header-back:not([hidden]))) {
   display: block;
   margin: 0;
-  padding: calc(env(safe-area-inset-top, 0px) + var(--page-inset-x)) 0 0;
+  padding: calc(var(--safe-area-top) + var(--page-inset-x)) 0 0;
   min-height: 0;
   pointer-events: none;
 }
@@ -777,6 +823,32 @@ body.modal-open {
 
   #page-header-root {
     --page-inset-x: 18px;
+  }
+
+  /* Couvre l’heure / la barre d’état : le header n’est plus fixe, le contenu défile dessous. */
+  body.app-page #page-header-root {
+    z-index: 198;
+  }
+
+  body.app-page .status-bar-scrim {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 195;
+    height: var(--safe-area-top);
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--chrome-bg) 90%, transparent) 0%,
+      color-mix(in srgb, var(--chrome-bg) 58%, transparent) 58%,
+      transparent 100%
+    );
+    backdrop-filter: blur(18px) saturate(1.18);
+    -webkit-backdrop-filter: blur(18px) saturate(1.18);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
   }
 
   .page-header {

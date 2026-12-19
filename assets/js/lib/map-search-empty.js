@@ -1,4 +1,4 @@
-import { escapeHtml } from './escape-html.js';
+import { escapeHtml } from './escape-html.js?v=159';
 
 export function renderMapSearchEmptyHtml(query) {
   const trimmed = String(query || '').trim();

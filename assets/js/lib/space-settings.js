@@ -1,10 +1,10 @@
-import { APP_TAGLINE } from '../config.js';
-import { devWarn } from '../lib/dev-log.js';
+import { APP_TAGLINE } from '../config.js?v=159';
+import { devWarn } from '../lib/dev-log.js?v=159';
 import {
   fetchSpaceSettings,
   upsertActiveTravelId,
   upsertSpaceTagline,
-} from '../firebase/spaceSettings.js';
+} from '../firebase/spaceSettings.js?v=159';
 
 let cachedTagline = '';
 let cachedActiveTravelId = '';

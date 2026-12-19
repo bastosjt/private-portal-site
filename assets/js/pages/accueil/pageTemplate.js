@@ -1,5 +1,5 @@
-import { BASE_THEME } from '../../config.js';
-import { EXPLORER_SECTION_HTML } from '../../ui/explorer-section.js';
+import { BASE_THEME } from '../../config.js?v=159';
+import { EXPLORER_SECTION_HTML } from '../../ui/explorer-section.js?v=159';
 
 export const HOME_VIEW_HTML = `
   <main class="page-content home-page" data-theme="${BASE_THEME}">

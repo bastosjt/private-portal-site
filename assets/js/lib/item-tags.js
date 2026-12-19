@@ -1,9 +1,9 @@
 /**
  * Tags partagés activités / restos + badge pin (priorité).
  */
-import { Binoculars, Cat, Tag } from '../vendor/lucide.mjs';
-import { getFieldOptionLabel } from './custom-types.js';
-import { renderLucideIcon } from './lucide-icon.js';
+import { Binoculars, Cat, Tag } from '../vendor/lucide-subset.mjs?v=159';
+import { getFieldOptionLabel } from './custom-types.js?v=159';
+import { renderLucideIcon } from './lucide-icon.js?v=159';
 
 /** Tags avec icône pin dédiée (ordre = priorité d’affichage). Couleur = thème catégorie. */
 export const PIN_TAG_BADGE_DEFS = [

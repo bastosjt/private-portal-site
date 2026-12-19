@@ -1,8 +1,8 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { isDataImageUrl, sanitizeImageUrl } from '../lib/safe-url.js';
-import { MODAL_DRAG_HANDLE_HTML } from '../lib/modal-drag-close.js';
-import { renderLucideIcon } from '../lib/lucide-icon.js';
-import { AlignCenterHorizontal, AlignCenterVertical } from '../vendor/lucide.mjs';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { isDataImageUrl, sanitizeImageUrl } from '../lib/safe-url.js?v=159';
+import { MODAL_DRAG_HANDLE_HTML } from '../lib/modal-drag-close.js?v=159';
+import { renderLucideIcon } from '../lib/lucide-icon.js?v=159';
+import { AlignCenterHorizontal, AlignCenterVertical } from '../vendor/lucide-subset.mjs?v=159';
 
 const OUTPUT_SIZE = 512;
 const MAX_FILE_BYTES = 12 * 1024 * 1024;

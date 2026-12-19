@@ -4,10 +4,10 @@ import {
   NAV_ITEMS,
   SETTINGS_ITEM,
   SETTINGS_THEME,
-} from '../config.js';
-import { EXPLORER_ROUTE, navigate } from '../navigation/router.js';
-import { renderNavIcon } from '../lib/lucide-icon.js';
-import { syncPageIntro } from './page-intro.js';
+} from '../config.js?v=159';
+import { EXPLORER_ROUTE, navigate } from '../navigation/router.js?v=159';
+import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
+import { syncPageIntro } from './page-intro.js?v=159';
 
 const HEADER_SWAP_MS = 220; // aligné sur --duration-page-leave
 

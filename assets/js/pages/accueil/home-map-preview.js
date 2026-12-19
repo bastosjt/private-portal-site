@@ -1,25 +1,25 @@
-import { MAP_ACCENT } from '../../config.js';
-import { getLngLatDeltaForRadiusKm } from '../../lib/geo-utils.js';
-import { getMapLibre, revealMapCanvasWhenIdle, waitForContainerSize } from '../../lib/map-bootstrap.js';
-import { getOurSpaceMapStyle } from '../carte/map-style.js';
-import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js';
+import { MAP_ACCENT } from '../../config.js?v=159';
+import { getLngLatDeltaForRadiusKm } from '../../lib/geo-utils.js?v=159';
+import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle, waitForContainerSize } from '../../lib/map-bootstrap.js?v=159';
+import { getOurSpaceMapStyle } from '../carte/map-style.js?v=159';
+import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js?v=159';
 import {
   clearMapUserLocationLayer,
   destroyMapUserLocationLayer,
   syncMapUserLocationLayer,
-} from '../carte/map-user-location.js';
-import { warmMapForApp, ensureMapTilesPrewarmed } from '../carte/map-warmup.js';
+} from '../carte/map-user-location.js?v=159';
+import { warmMapForApp, ensureMapTilesPrewarmed } from '../carte/map-warmup.js?v=159';
 import {
   MAP_FALLBACK_CENTER,
   MAP_LOCAL_RADIUS_KM,
   refreshMapMarkers,
   setIncludeTravelLinkedMarkers,
-} from '../carte/map-markers.js';
+} from '../carte/map-markers.js?v=159';
 import {
   getUserLocationLngLat,
   isUserLocationEnabled,
   onUserLocationChange,
-} from '../../lib/user-location.js';
+} from '../../lib/user-location.js?v=159';
 
 const PREVIEW_ZOOM = 14;
 const PREVIEW_PADDING = { top: 14, bottom: 42, left: 14, right: 14 };
@@ -90,8 +90,8 @@ async function mountHomeMapPreview(token) {
   const container = document.getElementById('home-nearby-map-canvas');
   if (!container || token !== initToken) return;
 
-  const maplibregl = getMapLibre();
-  if (!maplibregl) return;
+  const maplibregl = await ensureMapLibre();
+  if (!maplibregl || token !== initToken || !document.getElementById('home-nearby-map-canvas')) return;
 
   const previewRoot = container.closest('.home-nearby-map-preview');
   mountStarted = true;

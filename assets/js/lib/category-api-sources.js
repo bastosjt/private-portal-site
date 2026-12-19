@@ -1,19 +1,19 @@
-import { escapeHtml } from './escape-html.js';
-import { isGooglePlacesConfigured } from './google-places-config.js';
-import { isTmdbConfigured } from './tmdb-config.js';
-import { isExabaseConfigured } from './exabase-config.js';
-import { renderNavIcon } from './lucide-icon.js';
+import { escapeHtml } from './escape-html.js?v=159';
+import { isGooglePlacesConfigured } from './google-places-config.js?v=159';
+import { isTmdbConfigured } from './tmdb-config.js?v=159';
+import { isExabaseConfigured } from './exabase-config.js?v=159';
+import { renderNavIcon } from './lucide-icon.js?v=159';
 import {
   getApiUsage,
   getApiUsageServiceIdForName,
   getApiUsageSummary,
   onApiUsageChange,
-} from './api-usage-tracker.js';
+} from './api-usage-tracker.js?v=159';
 import {
   animateApiUsageEntrance,
   mountApiUsageDashboard,
   refreshApiUsageDashboard,
-} from './api-usage-ui.js';
+} from './api-usage-ui.js?v=159';
 
 const CATEGORY_META = {
   accueil: { icon: 'home', theme: 'base' },

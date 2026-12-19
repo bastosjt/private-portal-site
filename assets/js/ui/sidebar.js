@@ -1,9 +1,9 @@
-import { NAV_ITEMS, APP_NAME, SETTINGS_ITEM } from '../config.js';
-import { getSpaceTagline } from '../lib/space-settings.js';
-import { getRouteFromHash } from '../navigation/router.js';
-import { lockScroll, unlockScroll } from '../lib/scroll-lock.js';
-import { renderNavIcon } from '../lib/lucide-icon.js';
-import { renderNavIconLoaderHtml } from '../navigation/nav-refresh-indicator.js';
+import { NAV_ITEMS, APP_NAME, SETTINGS_ITEM } from '../config.js?v=159';
+import { getSpaceTagline } from '../lib/space-settings.js?v=159';
+import { getRouteFromHash } from '../navigation/router.js?v=159';
+import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
+import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
+import { renderNavIconLoaderHtml } from '../navigation/nav-refresh-indicator.js?v=159';
 
 const CLOSE_ICON = renderNavIcon('close', { strokeWidth: 2, width: 24, height: 24 });
 
@@ -79,7 +79,13 @@ export function updateSidebarActive(activeId = getActiveId()) {
   });
 }
 
+let sidebarAbort = null;
+
 export function initSidebar({ onNavigate } = {}) {
+  sidebarAbort?.abort();
+  sidebarAbort = new AbortController();
+  const { signal } = sidebarAbort;
+
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('sidebar-overlay');
   const toggle = document.getElementById('menu-toggle');
@@ -134,12 +140,12 @@ export function initSidebar({ onNavigate } = {}) {
     }, SIDEBAR_MS);
   };
 
-  toggle?.addEventListener('click', open);
+  toggle?.addEventListener('click', open, { signal });
   document.addEventListener('click', (event) => {
     if (event.target.closest('#menu-toggle')) open();
-  });
-  closeBtn?.addEventListener('click', close);
-  overlay?.addEventListener('click', close);
+  }, { signal });
+  closeBtn?.addEventListener('click', close, { signal });
+  overlay?.addEventListener('click', close, { signal });
 
   document.querySelectorAll('.sidebar-link').forEach((link) => {
     link.addEventListener('click', (event) => {
@@ -149,12 +155,12 @@ export function initSidebar({ onNavigate } = {}) {
         onNavigate(routeId);
       }
       if (window.matchMedia('(max-width: 900px)').matches) close();
-    });
+    }, { signal });
   });
 
   window.addEventListener('resize', () => {
     if (window.matchMedia('(min-width: 901px)').matches) close();
-  });
+  }, { signal });
 }
 
 export { icon as sidebarIcon };

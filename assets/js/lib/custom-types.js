@@ -1,7 +1,7 @@
-import { formatOptionLabel, formatCuisineLabel } from './options-labels.js';
-import { DEFAULT_FIELD_OPTIONS } from './field-options-defaults.js';
-import { HOME_CATEGORIES } from '../config.js';
-import { fetchAllCustomOptions, persistCustomOptions } from '../firebase/firestore.js';
+import { formatOptionLabel, formatCuisineLabel } from './options-labels.js?v=159';
+import { DEFAULT_FIELD_OPTIONS } from './field-options-defaults.js?v=159';
+import { HOME_CATEGORIES } from '../config.js?v=159';
+import { fetchAllCustomOptions, persistCustomOptions } from '../firebase/firestore.js?v=159';
 
 /** Ancienne clé localStorage — migrée vers Firestore au premier chargement. */
 const LEGACY_STORAGE_KEY = 'portal-custom-options';

@@ -1,15 +1,15 @@
-import { getCategoryById } from '../config.js';
-import { devError } from '../lib/dev-log.js';
-import { getMoviePosterUrl } from '../lib/tmdb-poster.js';
-import { createDetailImageMediaLoader } from './place-detail-media-loader.js';
-import { updateItem, deleteItem } from '../firebase/firestore.js';
-import { syncCachedItemWrite } from '../data/appDataCache.js';
-import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js';
-import { renderMovieTypeIcon } from '../pages/films/IconsType.js';
-import { waitForTransition, nextFrame } from '../lib/transitions.js';
-import { lockScroll, unlockScroll } from '../lib/scroll-lock.js';
-import { escapeHtml } from '../lib/escape-html.js';
-import { getCategoryDoneToggleLabels } from '../lib/category-status-labels.js';
+import { getCategoryById } from '../config.js?v=159';
+import { devError } from '../lib/dev-log.js?v=159';
+import { getMoviePosterUrl } from '../lib/tmdb-poster.js?v=159';
+import { createDetailImageMediaLoader } from './place-detail-media-loader.js?v=159';
+import { updateItem, deleteItem } from '../firebase/firestore.js?v=159';
+import { syncCachedItemWrite } from '../data/appDataCache.js?v=159';
+import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js?v=159';
+import { renderMovieTypeIcon } from '../pages/films/IconsType.js?v=159';
+import { waitForTransition, nextFrame } from '../lib/transitions.js?v=159';
+import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { getCategoryDoneToggleLabels } from '../lib/category-status-labels.js?v=159';
 import {
   createDetailModalOverlay,
   DETAIL_MODAL_MS,
@@ -18,7 +18,7 @@ import {
   wireModalDragClose,
   wrapDetailContentHtml,
   confirmItemDeletion,
-} from './item-detail-shared.js';
+} from './item-detail-shared.js?v=159';
 import {
   createDetailListSelection,
   renderDetailBadge,
@@ -26,7 +26,7 @@ import {
   renderDetailPlaceMedia,
   renderDetailMetaRow,
   revealDetailPlacePhoto,
-} from './category-detail-layout.js';
+} from './category-detail-layout.js?v=159';
 
 const COLLECTION = 'movies';
 const ITEM_ID_ATTR = 'data-movie-id';

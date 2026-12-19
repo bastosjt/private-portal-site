@@ -1,14 +1,14 @@
-import { getCategoryById } from '../config.js';
-import { devError } from '../lib/dev-log.js';
-import { updateItem, deleteItem } from '../firebase/firestore.js';
-import { syncCachedItemWrite } from '../data/appDataCache.js';
-import { formatItemPrice, formatPrice, hasItemPrice } from '../lib/price-format.js';
-import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js';
-import { waitForTransition, nextFrame } from '../lib/transitions.js';
-import { lockScroll, unlockScroll } from '../lib/scroll-lock.js';
-import { sanitizeHttpsUrl, sanitizeImageUrl } from '../lib/safe-url.js';
-import { escapeHtml } from '../lib/escape-html.js';
-import { getCategoryDoneToggleLabels } from '../lib/category-status-labels.js';
+import { getCategoryById } from '../config.js?v=159';
+import { devError } from '../lib/dev-log.js?v=159';
+import { updateItem, deleteItem } from '../firebase/firestore.js?v=159';
+import { syncCachedItemWrite } from '../data/appDataCache.js?v=159';
+import { formatItemPrice, formatPrice, hasItemPrice } from '../lib/price-format.js?v=159';
+import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js?v=159';
+import { waitForTransition, nextFrame } from '../lib/transitions.js?v=159';
+import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
+import { sanitizeHttpsUrl, sanitizeImageUrl } from '../lib/safe-url.js?v=159';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { getCategoryDoneToggleLabels } from '../lib/category-status-labels.js?v=159';
 import {
   createDetailModalOverlay,
   DETAIL_MODAL_MS,
@@ -17,9 +17,9 @@ import {
   wireModalDragClose,
   wrapDetailContentHtml,
   confirmItemDeletion,
-} from './item-detail-shared.js';
-import { renderWishlistPriorityIcon } from '../pages/wishlist/IconsType.js';
-import { createDetailImageMediaLoader } from './place-detail-media-loader.js';
+} from './item-detail-shared.js?v=159';
+import { renderWishlistPriorityIcon } from '../pages/wishlist/IconsType.js?v=159';
+import { createDetailImageMediaLoader } from './place-detail-media-loader.js?v=159';
 import {
   createDetailListSelection,
   renderDetailMediaBlock,
@@ -27,7 +27,7 @@ import {
   renderDetailPlaceMedia,
   revealDetailPlacePhoto,
   showDetailMediaIconFallback,
-} from './category-detail-layout.js';
+} from './category-detail-layout.js?v=159';
 
 const COLLECTION = 'wishlist';
 const DONE_LABELS = getCategoryDoneToggleLabels('wishlist');

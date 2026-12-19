@@ -1,4 +1,4 @@
-import { cuisineLabelForRestaurantType } from '../../lib/options-labels.js';
+import { cuisineLabelForRestaurantType } from '../../lib/options-labels.js?v=159';
 
 function metaPartLabel(part) {
   if (!part) return '';

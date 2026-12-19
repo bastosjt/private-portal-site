@@ -1,21 +1,21 @@
-import { getCategoryById } from '../../config.js';
-import { escapeHtml } from '../../lib/escape-html.js';
-import { getFieldOptionLabel } from '../../lib/custom-types.js';
-import { renderActivityTypeIcon } from './IconsType.js';
-import { initActivityDetail } from '../../ui/activity-detail.js';
+import { getCategoryById } from '../../config.js?v=159';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
+import { getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
+import { renderActivityTypeIcon } from './IconsType.js?v=159';
+import { initActivityDetail } from '../../ui/activity-detail.js?v=159';
 import {
   getActivityListMetaParts,
   hasActivitySchedule,
   renderActivityListTypeIcon,
-} from './scheduleDisplay.js';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js';
+} from './scheduleDisplay.js?v=159';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
 import {
   createListFilterSections,
   createListPageLabels,
-} from '../shared/listPageBoilerplate.js';
-import { createListOnlyPageDom } from '../shared/listPageDom.js';
-import { createDotJoinedListMetaRenderer } from '../shared/listMetaRenderers.js';
-import { createTodoListPageStatus } from '../shared/todoListPageSetup.js';
+} from '../shared/listPageBoilerplate.js?v=159';
+import { createListOnlyPageDom } from '../shared/listPageDom.js?v=159';
+import { createDotJoinedListMetaRenderer } from '../shared/listMetaRenderers.js?v=159';
+import { createTodoListPageStatus } from '../shared/todoListPageSetup.js?v=159';
 
 const { statusLabels: ACTIVITY_STATUS, statusFilterOptions: STATUS_FILTER_OPTIONS } =
   createTodoListPageStatus('activities');

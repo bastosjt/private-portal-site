@@ -1,7 +1,7 @@
-import { Heart } from '../../vendor/lucide.mjs';
-import { renderLucideIcon } from '../../lib/lucide-icon.js';
-import { sanitizeImageUrl } from '../../lib/safe-url.js';
-import { escapeHtml } from '../../lib/escape-html.js';
+import { Heart } from '../../vendor/lucide-subset.mjs?v=159';
+import { renderLucideIcon } from '../../lib/lucide-icon.js?v=159';
+import { sanitizeImageUrl } from '../../lib/safe-url.js?v=159';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
 
 const PRIORITY_ICON_CLASS = {
   haute: 'wishlist-priority-icon--high',

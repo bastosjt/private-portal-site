@@ -1,9 +1,9 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { devWarn } from '../lib/dev-log.js';
-import { isTmdbConfigured } from '../lib/tmdb-config.js';
-import { peekMovieSearchCache, searchMoviesAndSeries, retrieveMediaDetails } from '../lib/tmdb-search.js';
-import { applyMovieToForm } from '../lib/apply-movie-to-form.js';
-import { renderMovieTypeIcon } from '../pages/films/IconsType.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { devWarn } from '../lib/dev-log.js?v=159';
+import { isTmdbConfigured } from '../lib/tmdb-config.js?v=159';
+import { peekMovieSearchCache, searchMoviesAndSeries, retrieveMediaDetails } from '../lib/tmdb-search.js?v=159';
+import { applyMovieToForm } from '../lib/apply-movie-to-form.js?v=159';
+import { renderMovieTypeIcon } from '../pages/films/IconsType.js?v=159';
 import {
   clearMovieTitleImported,
   hideMovieImportPreviewForInput,
@@ -13,7 +13,7 @@ import {
   showMovieImportPreviewForInput,
   advanceMovieImportStep,
   unregisterMovieTitleImportReset,
-} from './movie-title-import.js';
+} from './movie-title-import.js?v=159';
 
 const SEARCH_DEBOUNCE_MS = 120;
 const MIN_QUERY_LENGTH = 2;

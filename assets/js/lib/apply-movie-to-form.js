@@ -1,7 +1,7 @@
-import { resolveAppGenresFromTmdb } from './tmdb-genre-mapping.js';
-import { getFieldOptionLabel, getCategoryFieldOptions } from './custom-types.js';
-import { setSelectFieldValue } from '../ui/select-custom.js';
-import { updateMovieTitleFieldIcon } from './form-name-field.js';
+import { resolveAppGenresFromTmdb } from './tmdb-genre-mapping.js?v=159';
+import { getFieldOptionLabel, getCategoryFieldOptions } from './custom-types.js?v=159';
+import { setSelectFieldValue } from '../ui/select-custom.js?v=159';
+import { updateMovieTitleFieldIcon } from './form-name-field.js?v=159';
 
 function shouldWriteField(el, onlyEmptyFields) {
   if (!el) return false;

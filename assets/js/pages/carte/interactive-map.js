@@ -1,19 +1,19 @@
-import { MAP_ACCENT } from '../../config.js';
-import { getOurSpaceMapStyle } from './map-style.js';
-import { renderNavIcon } from '../../lib/lucide-icon.js';
+import { MAP_ACCENT } from '../../config.js?v=159';
+import { getOurSpaceMapStyle } from './map-style.js?v=159';
+import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
 import {
   getGeolocationUserMessage,
   getUserLocationLngLat,
   isUserLocationEnabled,
   onUserLocationChange,
   requestUserLocationUpdate,
-} from '../../lib/user-location.js';
-import { bindMapMarkerImageFallback } from './map-marker-images.js';
+} from '../../lib/user-location.js?v=159';
+import { bindMapMarkerImageFallback } from './map-marker-images.js?v=159';
 import {
   clearMapUserLocationLayer,
   destroyMapUserLocationLayer,
   syncMapUserLocationLayer,
-} from './map-user-location.js';
+} from './map-user-location.js?v=159';
 import {
   fitMapToLocalArea,
   fitMapToVisibleMarkers,
@@ -25,10 +25,10 @@ import {
   resetMapMarkersState,
   setMapLayerVisible,
   setMapMarkerClickHandler,
-} from './map-markers.js';
-import { getMapLibre, revealMapCanvasWhenIdle } from '../../lib/map-bootstrap.js';
+} from './map-markers.js?v=159';
+import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle } from '../../lib/map-bootstrap.js?v=159';
 
-export { refreshTravelMapZones } from './map-markers.js';
+export { refreshTravelMapZones } from './map-markers.js?v=159';
 
 const DEFAULT_CENTER = MAP_FALLBACK_CENTER;
 const DEFAULT_ZOOM = 10;
@@ -425,7 +425,7 @@ function bindControlButtons(map, root, signal, { onTravelModeToggle } = {}) {
   });
 }
 
-export function initInteractiveMap({
+export async function initInteractiveMap({
   signal,
   onLayerToggled: layerToggledHandler,
   onMarkerClick,
@@ -441,7 +441,8 @@ export function initInteractiveMap({
   const controlsRoot = document.getElementById('map-controls');
   if (!container || !controlsRoot) return null;
 
-  const maplibregl = getMapLibre();
+  const maplibregl = await ensureMapLibre();
+  if (signal?.aborted || !document.getElementById('interactive-map')) return null;
   if (!maplibregl) throw new Error('MapLibre GL is not loaded');
 
   container.classList.remove('is-map-ready');

@@ -1,42 +1,125 @@
-import { auth } from './firebase/config.js';
-import { loadApiKeysFromFirestore, clearApiKeys } from './firebase/apiKeys.js';
-import { devWarn, devError } from './lib/dev-log.js';
+import { auth } from './firebase/config.js?v=159';
+import { loadApiKeysFromFirestore, clearApiKeys } from './firebase/apiKeys.js?v=159';
+import { devWarn, devError } from './lib/dev-log.js?v=159';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
-import { login, logout } from './auth/login.js';
-import { isAllowedUser } from './auth/session.js';
-import { NAV_ITEMS, APP_NAME, APP_VERSION, SETTINGS_ITEM, renderVersionBadgeHtml } from './config.js';
-import { initRouter } from './navigation/router.js';
-import { resolveNavAction, navigateToRoute } from './navigation/nav-request.js';
-import { withNavRefreshIndicator } from './navigation/nav-refresh-indicator.js';
-import { renderSidebar, initSidebar, updateSidebarActive } from './ui/sidebar.js';
-import { renderPageHeader, beginPageHeaderSwap, commitPageHeaderForRoute, revealPageHeader, setPageHeaderForRoute } from './ui/page-header.js';
-import { renderBottomNav, initBottomNav, updateBottomNavActive } from './bottom-nav.js';
-import { initAddItem } from './ui/add-item.js';
-import { waitForTransition, nextFrame } from './lib/transitions.js';
-import { initSplash, dismissSplash, setSplashProgress } from './ui/splash.js';
-import { prefetchAppData, clearAppDataCache, scheduleBackgroundRefreshIfNeeded, onSecondaryPrefetchDone, onPrefetchProgress } from './data/appDataCache.js';
-import { backfillMissingPlaceMapsLinks } from './lib/place-maps-link-backfill.js';
-import { warmMapForApp, startMapWarmupBackground, resetMapWarmup } from './pages/carte/map-warmup.js';
-import { initUserProfiles, clearUserProfilesCache } from './lib/user-profile.js';
-import { clearSpaceSettingsCache } from './lib/space-settings.js';
-import { initAppTheme, restoreSplashThemeHint, applyAuthTheme } from './lib/app-theme.js';
-import { initUserLocationAtLaunch, clearUserLocationState } from './lib/user-location.js';
-import { debounce } from './lib/debounce.js';
-import { releaseStalePageScrollLock } from './lib/scroll-lock.js';
-import { init as initAccueil, destroy as destroyAccueil, refresh as refreshAccueil, HOME_VIEW_HTML } from './pages/accueil/index.js';
-import { initCustomOptions } from './lib/custom-types.js';
-import { startDailyPickMidnightReset } from './firebase/dailyPicks.js';
-import { init as initActivites, destroy as destroyActivites, refresh as refreshActivites, ACTIVITIES_VIEW_HTML } from './pages/activites/index.js';
-import { init as initRestaurants, destroy as destroyRestaurants, refresh as refreshRestaurants, RESTAURANTS_VIEW_HTML } from './pages/restaurants/index.js';
-import { init as initFilms, destroy as destroyFilms, refresh as refreshFilms, FILMS_VIEW_HTML } from './pages/films/index.js';
-import { init as initWishlist, destroy as destroyWishlist, refresh as refreshWishlist, WISHLIST_VIEW_HTML } from './pages/wishlist/index.js';
-import { init as initDecorations, destroy as destroyDecorations, refresh as refreshDecorations, DECORATIONS_VIEW_HTML } from './pages/decorations/index.js';
-import { init as initVoyages, destroy as destroyVoyages, refresh as refreshVoyages, VOYAGES_VIEW_HTML } from './pages/voyages/index.js';
-import { init as initCarte, destroy as destroyCarte, refresh as refreshCarte, MAP_VIEW_HTML } from './pages/carte/index.js';
-import { init as initParametres, destroy as destroyParametres, refresh as refreshParametres, SETTINGS_VIEW_HTML } from './pages/parametres/index.js';
-import { init as initExplorer, destroy as destroyExplorer, refresh as refreshExplorer, EXPLORER_VIEW_HTML } from './pages/explorer/index.js';
-import { getPlaceholderViewHtml } from './navigation/placeholder.js';
-import { EXPLORER_ROUTE, getRouteFromHash } from './navigation/router.js';
+import { login, logout } from './auth/login.js?v=159';
+import { isAllowedUser } from './auth/session.js?v=159';
+import { NAV_ITEMS, APP_NAME, APP_VERSION, SETTINGS_ITEM, renderVersionBadgeHtml } from './config.js?v=159';
+import { initRouter } from './navigation/router.js?v=159';
+import { resolveNavAction, navigateToRoute } from './navigation/nav-request.js?v=159';
+import { withNavRefreshIndicator } from './navigation/nav-refresh-indicator.js?v=159';
+import { renderSidebar, initSidebar, updateSidebarActive } from './ui/sidebar.js?v=159';
+import { renderPageHeader, beginPageHeaderSwap, commitPageHeaderForRoute, revealPageHeader, setPageHeaderForRoute } from './ui/page-header.js?v=159';
+import { renderBottomNav, initBottomNav, updateBottomNavActive } from './bottom-nav.js?v=159';
+import { waitForTransition, nextFrame } from './lib/transitions.js?v=159';
+import { initSplash, dismissSplash, setSplashProgress } from './ui/splash.js?v=159';
+import { prefetchAppData, clearAppDataCache, scheduleBackgroundRefreshIfNeeded, onSecondaryPrefetchDone, onPrefetchProgress } from './data/appDataCache.js?v=159';
+import { backfillMissingPlaceMapsLinks } from './lib/place-maps-link-backfill.js?v=159';
+import { ensureMapStyles } from './lib/map-bootstrap.js?v=159';
+import { ensureAppStyles } from './lib/app-styles.js?v=160';
+import { initUserProfiles, clearUserProfilesCache } from './lib/user-profile.js?v=159';
+import { clearSpaceSettingsCache } from './lib/space-settings.js?v=159';
+import { initAppTheme, restoreSplashThemeHint, applyAuthTheme } from './lib/app-theme.js?v=159';
+import { initUserLocationAtLaunch, clearUserLocationState } from './lib/user-location.js?v=159';
+import { debounce } from './lib/debounce.js?v=159';
+import { releaseStalePageScrollLock } from './lib/scroll-lock.js?v=159';
+import { initCustomOptions } from './lib/custom-types.js?v=159';
+import { startDailyPickMidnightReset } from './firebase/dailyPicks.js?v=159';
+import { getPlaceholderViewHtml } from './navigation/placeholder.js?v=159';
+import { EXPLORER_ROUTE, getRouteFromHash } from './navigation/router.js?v=159';
+
+const PAGE_LOADERS = {
+  accueil: () => import('./pages/accueil/index.js?v=159'),
+  carte: () => import('./pages/carte/index.js?v=159'),
+  activites: () => import('./pages/activites/index.js?v=159'),
+  restaurants: () => import('./pages/restaurants/index.js?v=159'),
+  films: () => import('./pages/films/index.js?v=159'),
+  wishlist: () => import('./pages/wishlist/index.js?v=159'),
+  decorations: () => import('./pages/decorations/index.js?v=159'),
+  voyages: () => import('./pages/voyages/index.js?v=159'),
+  parametres: () => import('./pages/parametres/index.js?v=159'),
+  [EXPLORER_ROUTE]: () => import('./pages/explorer/index.js?v=159'),
+};
+
+const pageModuleCache = new Map();
+let activePage = null;
+let addItemModulePromise = null;
+let mapWarmupModulePromise = null;
+
+function loadPage(routeId) {
+  const loader = PAGE_LOADERS[routeId];
+  if (!loader) return Promise.resolve(null);
+  if (!pageModuleCache.has(routeId)) {
+    const pending = loader().catch((error) => {
+      pageModuleCache.delete(routeId);
+      throw error;
+    });
+    pageModuleCache.set(routeId, pending);
+  }
+  return pageModuleCache.get(routeId);
+}
+
+function loadAddItemModule() {
+  addItemModulePromise ??= import('./ui/add-item.js?v=159');
+  return addItemModulePromise;
+}
+
+function loadMapWarmup() {
+  mapWarmupModulePromise ??= import('./pages/carte/map-warmup.js?v=159');
+  return mapWarmupModulePromise;
+}
+
+function scheduleIdle(task, timeout = 1800) {
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(() => { void task(); }, { timeout });
+    return;
+  }
+  window.setTimeout(() => { void task(); }, 500);
+}
+
+let pageBackgroundPromise = null;
+
+function loadPageBackground() {
+  pageBackgroundPromise ??= import('./page-bg-gradient.js?v=159')
+    .then(() => {
+      window.dispatchEvent(new Event('resize'));
+    })
+    .catch((error) => {
+      pageBackgroundPromise = null;
+      devWarn(error?.message || error);
+    });
+  return pageBackgroundPromise;
+}
+
+function scheduleRoutePrefetch(currentRouteId) {
+  const routes = Object.keys(PAGE_LOADERS)
+    .filter((routeId) => routeId !== currentRouteId)
+    .sort((left, right) => Number(left === 'carte') - Number(right === 'carte'));
+
+  let index = 0;
+
+  const loadNext = () => {
+    if (index >= routes.length) return;
+
+    if (document.hidden) {
+      const resume = () => {
+        if (document.hidden) return;
+        document.removeEventListener('visibilitychange', resume);
+        scheduleIdle(loadNext, 1600);
+      };
+      document.addEventListener('visibilitychange', resume);
+      return;
+    }
+
+    const routeId = routes[index];
+    index += 1;
+    void loadPage(routeId).finally(() => {
+      scheduleIdle(loadNext, 1600);
+    });
+  };
+
+  scheduleIdle(loadNext, 2800);
+}
 
 const PAGE_TITLES = {
   accueil: 'Accueil',
@@ -76,6 +159,31 @@ const pageRoot = document.getElementById('page-root');
 const sidebarRoot = document.getElementById('sidebar-root');
 const bottomNavRoot = document.getElementById('bottom-nav-root');
 
+let homeArrivalHeaderToken = null;
+
+function prepareHomeArrival() {
+  const headerRoot = document.getElementById('page-header-root');
+  headerRoot?.classList.add('is-home-fade');
+  pageRoot.classList.add('is-home-settle', 'is-page-entering-home');
+  if (!headerRoot?.querySelector('.page-header')?.classList.contains('is-swapping')) {
+    homeArrivalHeaderToken = beginPageHeaderSwap();
+  }
+}
+
+async function playHomeArrival() {
+  if (!pageRoot?.classList.contains('is-page-entering-home')) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    pageRoot.classList.remove('is-page-entering-home');
+  } else {
+    await nextFrame();
+    pageRoot.classList.remove('is-page-entering-home');
+  }
+  if (homeArrivalHeaderToken != null) {
+    revealPageHeader(homeArrivalHeaderToken);
+    homeArrivalHeaderToken = null;
+  }
+}
+
 function markBootMountDone() {
   if (bootMountResolved) return;
   bootMountResolved = true;
@@ -88,30 +196,16 @@ function setPageTitle(routeId) {
 }
 
 function destroyCurrentView() {
-  destroyAccueil();
-  destroyCarte();
-  destroyActivites();
-  destroyRestaurants();
-  destroyFilms();
-  destroyWishlist();
-  destroyDecorations();
-  destroyVoyages();
-  destroyParametres();
-  destroyExplorer();
+  try {
+    activePage?.destroy?.();
+  } catch (error) {
+    devWarn(error?.message || error);
+  }
+  activePage = null;
 }
 
 function refreshCurrentViewNow() {
-  if (currentRoute === 'accueil') return refreshAccueil();
-  if (currentRoute === 'carte') return refreshCarte();
-  if (currentRoute === 'activites') return refreshActivites();
-  if (currentRoute === 'restaurants') return refreshRestaurants();
-  if (currentRoute === 'films') return refreshFilms();
-  if (currentRoute === 'wishlist') return refreshWishlist();
-  if (currentRoute === 'decorations') return refreshDecorations();
-  if (currentRoute === 'voyages') return refreshVoyages();
-  if (currentRoute === 'parametres') return refreshParametres();
-  if (currentRoute === EXPLORER_ROUTE) return refreshExplorer();
-  return undefined;
+  return activePage?.refresh?.();
 }
 
 const refreshCurrentView = debounce(refreshCurrentViewNow, 250);
@@ -149,10 +243,14 @@ function requestRoute(routeId) {
     return;
   }
 
+  void loadPage(routeId);
   navigateToRoute(routeId);
 }
 
-function ensureSharedAddItem(user) {
+async function ensureSharedAddItem(user) {
+  if (addItemModal) return addItemModal;
+
+  const { initAddItem } = await loadAddItemModule();
   if (addItemModal) return addItemModal;
 
   addItemModal = initAddItem({
@@ -162,6 +260,22 @@ function ensureSharedAddItem(user) {
   });
 
   return addItemModal;
+}
+
+async function warmMapForApp() {
+  const { warmMapForApp: warm } = await loadMapWarmup();
+  return warm();
+}
+
+async function startMapWarmupBackground() {
+  const { startMapWarmupBackground: start } = await loadMapWarmup();
+  start();
+}
+
+async function resetMapWarmup() {
+  if (!mapWarmupModulePromise) return;
+  const { resetMapWarmup: reset } = await mapWarmupModulePromise;
+  reset();
 }
 
 function syncStaleDataIfNeeded({ hiddenDurationMs = 0 } = {}) {
@@ -191,6 +305,8 @@ async function mountRoute(routeId) {
   const token = ++pageTransitionToken;
   const hasContent = pageRoot.innerHTML.trim().length > 0;
   let headerSwapToken = null;
+  const pagePromise = loadPage(routeId);
+  const sharedModalPromise = ensureSharedAddItem(currentUser);
 
   // Chrome immédiat : la nav ne doit pas attendre la transition de contenu.
   updateSidebarActive(routeId);
@@ -198,6 +314,8 @@ async function mountRoute(routeId) {
   document.body.classList.toggle('route-no-fab', routeId === 'parametres' || routeId === 'carte');
 
   try {
+  pageRoot.classList.remove('is-home-settle');
+  document.getElementById('page-header-root')?.classList.add('is-home-fade');
   if (hasContent) {
     pageRoot.classList.add('is-page-leaving');
     headerSwapToken = beginPageHeaderSwap();
@@ -215,95 +333,67 @@ async function mountRoute(routeId) {
   document.body.classList.toggle('app-page', true);
   document.body.classList.remove('auth-page');
 
-  const sharedModal = ensureSharedAddItem(currentUser);
-
   const finishPageEnter = async () => {
     if (!hasContent) {
-      pageRoot.classList.remove('is-page-leaving', 'is-page-entering');
+      pageRoot.classList.remove('is-page-leaving', 'is-page-entering', 'is-page-entering-home');
+      prepareHomeArrival();
+      if (!splashActive) await playHomeArrival();
       return;
     }
-    if (routeId === 'explorer') {
-      pageRoot.classList.remove('is-page-leaving', 'is-page-entering', 'is-page-entering-glass');
-      revealPageHeader(headerSwapToken);
-      return;
-    }
-    pageRoot.classList.remove('is-page-leaving');
-    pageRoot.classList.add('is-page-entering');
+    const enterClass = 'is-page-entering-home';
+    document.getElementById('page-header-root')?.classList.add('is-home-fade');
+    pageRoot.classList.add('is-home-settle');
+    pageRoot.classList.remove('is-page-leaving', 'is-page-entering', 'is-page-entering-home');
+    pageRoot.classList.add(enterClass);
     await nextFrame();
     if (token !== pageTransitionToken) return;
-    pageRoot.classList.remove('is-page-entering');
+    pageRoot.classList.remove(enterClass);
     revealPageHeader(headerSwapToken);
   };
 
-  if (routeId === 'accueil') {
-    pageRoot.innerHTML = HOME_VIEW_HTML;
-    await finishPageEnter();
+  const page = await pagePromise;
+  if (token !== pageTransitionToken) return;
+
+  if (routeId === 'accueil' || routeId === 'carte') {
+    await ensureMapStyles();
     if (token !== pageTransitionToken) return;
-    await initAccueil(currentUser, { addItemModal: sharedModal });
+  }
+
+  if (!page) {
+    pageRoot.innerHTML = getPlaceholderViewHtml(routeId);
+    await finishPageEnter();
     return;
   }
 
-  if (routeId === 'carte') {
-    pageRoot.innerHTML = MAP_VIEW_HTML;
-    await finishPageEnter();
+  activePage = page;
+  pageRoot.innerHTML = page.VIEW_HTML;
+
+  if (routeId === EXPLORER_ROUTE) {
+    if (!hasContent) {
+      await finishPageEnter();
+      if (token !== pageTransitionToken) return;
+      await page.init();
+      return;
+    }
+    await page.init();
     if (token !== pageTransitionToken) return;
-    await initCarte(currentUser, { addItemModal: sharedModal });
+    await finishPageEnter();
     return;
   }
 
-  if (routeId === 'activites') {
-    pageRoot.innerHTML = ACTIVITIES_VIEW_HTML;
-    await finishPageEnter();
-    if (token !== pageTransitionToken) return;
-    await initActivites(currentUser, { addItemModal: sharedModal });
-    return;
-  }
+  await finishPageEnter();
+  if (token !== pageTransitionToken) return;
 
-  if (routeId === 'restaurants') {
-    pageRoot.innerHTML = RESTAURANTS_VIEW_HTML;
-    await finishPageEnter();
-    if (token !== pageTransitionToken) return;
-    await initRestaurants(currentUser, { addItemModal: sharedModal });
-    return;
+  let sharedModal = null;
+  try {
+    sharedModal = await sharedModalPromise;
+  } catch (error) {
+    devWarn(error?.message || error);
   }
-
-  if (routeId === 'films') {
-    pageRoot.innerHTML = FILMS_VIEW_HTML;
-    await finishPageEnter();
-    if (token !== pageTransitionToken) return;
-    await initFilms(currentUser, { addItemModal: sharedModal });
-    return;
-  }
-
-  if (routeId === 'wishlist') {
-    pageRoot.innerHTML = WISHLIST_VIEW_HTML;
-    await finishPageEnter();
-    if (token !== pageTransitionToken) return;
-    await initWishlist(currentUser, { addItemModal: sharedModal });
-    return;
-  }
-
-  if (routeId === 'decorations') {
-    pageRoot.innerHTML = DECORATIONS_VIEW_HTML;
-    await finishPageEnter();
-    if (token !== pageTransitionToken) return;
-    await initDecorations(currentUser, { addItemModal: sharedModal });
-    return;
-  }
-
-  if (routeId === 'voyages') {
-    pageRoot.innerHTML = VOYAGES_VIEW_HTML;
-    await finishPageEnter();
-    if (token !== pageTransitionToken) return;
-    await initVoyages(currentUser, { addItemModal: sharedModal });
-    return;
-  }
+  if (token !== pageTransitionToken) return;
 
   if (routeId === 'parametres') {
-    pageRoot.innerHTML = SETTINGS_VIEW_HTML;
-    await finishPageEnter();
-    if (token !== pageTransitionToken) return;
-    initParametres(currentUser, {
+    page.init(currentUser, {
       onLogout: async () => {
         await logout();
         showAuthView();
@@ -315,26 +405,15 @@ async function mountRoute(routeId) {
     return;
   }
 
-  if (routeId === EXPLORER_ROUTE) {
-    if (hasContent) {
-      pageRoot.classList.add('is-page-entering-glass');
-      pageRoot.classList.remove('is-page-leaving', 'is-page-entering');
-    }
-    pageRoot.innerHTML = EXPLORER_VIEW_HTML;
+  await page.init(currentUser, { addItemModal: sharedModal });
+  } catch (error) {
+    devWarn(error?.message || error);
+    pageRoot.classList.remove('is-page-leaving', 'is-page-entering', 'is-page-entering-home', 'is-page-entering-glass', 'is-home-settle');
     revealPageHeader(headerSwapToken);
-    if (hasContent) {
-      await nextFrame();
-      await nextFrame();
-      if (token !== pageTransitionToken) return;
-      pageRoot.classList.remove('is-page-entering-glass');
+    if (homeArrivalHeaderToken != null) {
+      revealPageHeader(homeArrivalHeaderToken);
+      homeArrivalHeaderToken = null;
     }
-    if (token !== pageTransitionToken) return;
-    await initExplorer();
-    return;
-  }
-
-  pageRoot.innerHTML = getPlaceholderViewHtml(routeId);
-  await finishPageEnter();
   } finally {
     markBootMountDone();
   }
@@ -372,7 +451,18 @@ function showAuthView({ reveal = true } = {}) {
   }
 }
 
-async function showAppView(user, { reveal = true, awaitData = false } = {}) {
+let showAppViewChain = Promise.resolve();
+
+function showAppView(user, options = {}) {
+  const run = showAppViewChain.then(() => mountAppView(user, options));
+  showAppViewChain = run.catch(() => {});
+  return run;
+}
+
+async function mountAppView(user, { reveal = true, awaitData = false } = {}) {
+  await ensureAppStyles().catch((error) => {
+    devWarn(error?.message || error);
+  });
   await loadApiKeysFromFirestore();
   const prefetch = prefetchAppData();
   await Promise.all([
@@ -381,9 +471,9 @@ async function showAppView(user, { reveal = true, awaitData = false } = {}) {
   ]);
   void prefetch.then(async () => {
     backfillMissingPlaceMapsLinks();
-    const { initApiUsageTracking } = await import('./lib/api-usage-tracker.js');
+    const { initApiUsageTracking } = await import('./lib/api-usage-tracker.js?v=159');
     await initApiUsageTracking();
-    const { updateApiUsageMetrics } = await import('./lib/category-api-sources.js');
+    const { updateApiUsageMetrics } = await import('./lib/category-api-sources.js?v=159');
     updateApiUsageMetrics({ animate: false });
   });
   if (!splashActive) initAppTheme();
@@ -410,25 +500,25 @@ async function showAppView(user, { reveal = true, awaitData = false } = {}) {
   renderPageHeader(document.getElementById('page-header-root'));
   void setPageHeaderForRoute(currentRoute || 'accueil', { animate: false });
 
-  if (!sidebarInitialized) {
-    initSidebar({
-      onNavigate: (routeId) => requestRoute(routeId),
-    });
-    sidebarInitialized = true;
-  } else {
-    updateSidebarActive();
-  }
+  initSidebar({
+    onNavigate: (routeId) => requestRoute(routeId),
+  });
+  sidebarInitialized = true;
+  updateSidebarActive();
 
-  if (!bottomNavInitialized) {
-    renderBottomNav(bottomNavRoot, { activeId: currentRoute || 'accueil' });
-    initBottomNav({
-      onNavigate: (routeId) => requestRoute(routeId),
-      onAdd: () => ensureSharedAddItem(currentUser)?.open?.(),
-    });
-    bottomNavInitialized = true;
-  } else {
-    updateBottomNavActive(currentRoute || 'accueil');
-  }
+  renderBottomNav(bottomNavRoot, { activeId: currentRoute || 'accueil' });
+  initBottomNav({
+    onNavigate: (routeId) => requestRoute(routeId),
+    onAdd: () => {
+      void ensureSharedAddItem(currentUser)
+        .then((modal) => modal?.open?.())
+        .catch((error) => {
+          devWarn(error?.message || error);
+        });
+    },
+  });
+  bottomNavInitialized = true;
+  updateBottomNavActive(currentRoute || 'accueil');
 
   if (!stopRouter) {
     stopRouter = initRouter((routeId) => {
@@ -447,16 +537,24 @@ async function finishSplashForApp() {
   document.body.classList.add('app-page');
   document.body.classList.remove('auth-page');
   initAppTheme();
+  await loadPageBackground();
+  const homeArrival = playHomeArrival();
   await dismissSplash();
+  await homeArrival;
   splashActive = false;
   void initUserLocationAtLaunch();
   void warmMapForApp();
   void startMapWarmupBackground();
+  scheduleRoutePrefetch(currentRoute || getRouteFromHash());
 }
 
 async function finishSplashForAuth() {
   setSplashProgress(0.55);
   showAuthView({ reveal: false });
+  await ensureAppStyles().catch((error) => {
+    devWarn(error?.message || error);
+  });
+  await loadPageBackground();
   await dismissSplash();
   authView?.classList.remove('hidden');
   document.title = `${APP_NAME}`;
@@ -540,9 +638,13 @@ function setupLoginForm() {
   });
 }
 
+void ensureAppStyles().catch((error) => {
+  devWarn(error?.message || error);
+});
 setupLoginForm();
 restoreSplashThemeHint();
 initSplash();
+void loadPageBackground();
 
 onPrefetchProgress((completed, total) => {
   if (!splashActive || !total) return;

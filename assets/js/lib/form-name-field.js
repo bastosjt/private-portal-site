@@ -1,6 +1,6 @@
-import { renderActivityTypeIcon } from '../pages/activites/IconsType.js';
-import { renderRestaurantTypeIcon } from '../pages/restaurants/IconsType.js';
-import { renderMovieTypeIcon } from '../pages/films/IconsType.js';
+import { renderActivityTypeIcon } from '../pages/activites/IconsType.js?v=159';
+import { renderRestaurantTypeIcon } from '../pages/restaurants/IconsType.js?v=159';
+import { renderMovieTypeIcon } from '../pages/films/IconsType.js?v=159';
 
 const NAME_FIELDS = new Set(['nom']);
 const MOVIE_TITLE_FIELDS = new Set(['titre']);

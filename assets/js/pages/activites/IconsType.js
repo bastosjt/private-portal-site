@@ -21,9 +21,9 @@ import {
   Sparkles,
   Tickets,
   Trees,
-} from '../../vendor/lucide.mjs';
-import { createTypeIconRenderer } from '../shared/createTypeIconRenderer.js';
-import { Bridge, Fountain, Monument, Place, Ruins } from './custom-type-icons.js';
+} from '../../vendor/lucide-subset.mjs?v=159';
+import { createTypeIconRenderer } from '../shared/createTypeIconRenderer.js?v=159';
+import { Bridge, Fountain, Monument, Place, Ruins } from './custom-type-icons.js?v=159';
 
 const ICON_REGISTRY = {
   landmark: Landmark,

@@ -1,8 +1,8 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { buildTmdbPosterUrl } from '../lib/tmdb-poster.js';
-import { getFieldOptionLabel } from '../lib/custom-types.js';
-import { renderMovieTypeIcon } from '../pages/films/IconsType.js';
-import { mountUrlImportProgress, replaceUrlImportContent } from './url-import-progress.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { buildTmdbPosterUrl } from '../lib/tmdb-poster.js?v=159';
+import { getFieldOptionLabel } from '../lib/custom-types.js?v=159';
+import { renderMovieTypeIcon } from '../pages/films/IconsType.js?v=159';
+import { mountUrlImportProgress, replaceUrlImportContent } from './url-import-progress.js?v=159';
 
 const MOVIE_IMPORT_STEPS = ['Recherche…', 'Métadonnées…', 'Import…'];
 const importStepControllers = new WeakMap();

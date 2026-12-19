@@ -1,24 +1,24 @@
-import { getCachedItems, findCachedItemById } from '../../data/appDataCache.js';
-import { getTravelLinkId } from '../../lib/travel-link.js';
-import { getFieldOptionLabel } from '../../lib/custom-types.js';
-import { cuisineLabelForRestaurantType } from '../../lib/options-labels.js';
-import { formatListItemPrice } from '../../lib/price-format.js';
-import { getCategoryStatusLabels } from '../../lib/category-status-labels.js';
-import { renderActivityTypeIcon } from '../activites/IconsType.js';
+import { getCachedItems, findCachedItemById } from '../../data/appDataCache.js?v=159';
+import { getTravelLinkId } from '../../lib/travel-link.js?v=159';
+import { getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
+import { cuisineLabelForRestaurantType } from '../../lib/options-labels.js?v=159';
+import { formatListItemPrice } from '../../lib/price-format.js?v=159';
+import { getCategoryStatusLabels } from '../../lib/category-status-labels.js?v=159';
+import { renderActivityTypeIcon } from '../activites/IconsType.js?v=159';
 import {
   getActivityListMetaParts,
   hasActivitySchedule,
   renderActivityListTypeIcon,
   renderTravelListTypeIcon,
-} from '../activites/scheduleDisplay.js';
-import { renderRestaurantTypeIcon } from '../restaurants/IconsType.js';
-import { renderTaggedListTypeIcon } from '../../lib/item-tags.js';
-import { renderTravelTypeIcon } from './IconsType.js';
-import { initTravelDetail } from '../../ui/travel-detail.js';
-import { initActivityDetail } from '../../ui/activity-detail.js';
-import { initRestaurantDetail } from '../../ui/restaurant-detail.js';
-import { getCategoryById } from '../../config.js';
-import { escapeHtml } from '../../lib/escape-html.js';
+} from '../activites/scheduleDisplay.js?v=159';
+import { renderRestaurantTypeIcon } from '../restaurants/IconsType.js?v=159';
+import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=159';
+import { renderTravelTypeIcon } from './IconsType.js?v=159';
+import { initTravelDetail } from '../../ui/travel-detail.js?v=159';
+import { initActivityDetail } from '../../ui/activity-detail.js?v=159';
+import { initRestaurantDetail } from '../../ui/restaurant-detail.js?v=159';
+import { getCategoryById } from '../../config.js?v=159';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
 
 const TRAVEL_STATUS = getCategoryStatusLabels('travels');
 const ACTIVITY_STATUS = getCategoryStatusLabels('activities');

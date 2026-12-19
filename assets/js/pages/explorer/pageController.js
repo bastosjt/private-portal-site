@@ -1,13 +1,13 @@
-import { ensurePrefetch, findCachedItemById } from '../../data/appDataCache.js';
+import { ensurePrefetch, findCachedItemById } from '../../data/appDataCache.js?v=159';
 import {
   mapPlaceMoveHref,
   getRouteFromHash,
   getPlaceFromHash,
   clearPlaceHash,
-} from '../../navigation/router.js';
-import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js';
-import { renderQuickAccess } from '../../ui/explorer-section.js';
-import { destroyExplorerSearch, initExplorerSearch } from './explorer-search.js';
+} from '../../navigation/router.js?v=159';
+import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js?v=159';
+import { renderQuickAccess } from '../../ui/explorer-section.js?v=159';
+import { destroyExplorerSearch, initExplorerSearch } from './explorer-search.js?v=159';
 
 const EXPLORER_DETAIL_CATEGORIES = ['activities', 'restaurants', 'movies', 'travels', 'wishlist', 'decorations'];
 

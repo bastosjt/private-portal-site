@@ -1,5 +1,5 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { SETTINGS_THEME } from '../config.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { SETTINGS_THEME } from '../config.js?v=159';
 import {
   PROFILE_ANIMALS,
   PROFILE_ANIMAL_COLORS,
@@ -8,11 +8,11 @@ import {
   getProfileAnimalEntry,
   getProfileAnimalMeta,
   setProfileAnimal,
-} from '../lib/profile-animal.js';
-import { renderNavIcon } from '../lib/lucide-icon.js';
-import { lockScroll, unlockScroll } from '../lib/scroll-lock.js';
-import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js';
-import { nextFrame, waitForTransition } from '../lib/transitions.js';
+} from '../lib/profile-animal.js?v=159';
+import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
+import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
+import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js?v=159';
+import { nextFrame, waitForTransition } from '../lib/transitions.js?v=159';
 
 const STEP_MS = 260;
 

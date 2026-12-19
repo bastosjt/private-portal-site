@@ -1,4 +1,4 @@
-import { db } from './config.js';
+import { db } from './config.js?v=159';
 import {
   doc,
   getDoc,
@@ -8,17 +8,17 @@ import {
 import {
   TMDB_READ_ACCESS_TOKEN,
   setTmdbReadAccessToken,
-} from '../lib/tmdb-config.js';
+} from '../lib/tmdb-config.js?v=159';
 import {
   GOOGLE_PLACES_API_KEY,
   setGooglePlacesApiKey,
-} from '../lib/google-places-config.js';
+} from '../lib/google-places-config.js?v=159';
 import {
   EXABASE_API_KEY,
   setExabaseApiKey,
-} from '../lib/exabase-config.js';
-import { devWarn } from '../lib/dev-log.js';
-import * as googlePlacesConfig from '../lib/google-places-config.js';
+} from '../lib/exabase-config.js?v=159';
+import { devWarn } from '../lib/dev-log.js?v=159';
+import * as googlePlacesConfig from '../lib/google-places-config.js?v=159';
 
 const API_KEYS_DOC = doc(db, 'space', 'apiKeys');
 

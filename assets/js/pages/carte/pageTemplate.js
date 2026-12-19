@@ -1,5 +1,5 @@
-import { MAP_THEME } from '../../config.js';
-import { renderNavIcon } from '../../lib/lucide-icon.js';
+import { MAP_THEME } from '../../config.js?v=159';
+import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
 
 const THEME = MAP_THEME;
 

@@ -1,4 +1,17 @@
 /* ── Page Carte interactive ── */
+/* Le geste sur la carte déplace la carte, la page reste fixe. */
+html:has(.map-page),
+body.app-page:has(.map-page) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+body.app-page:has(.map-page) .status-bar-scrim {
+  display: none;
+}
+
 .app-main:has(.map-page) {
   display: flex;
   flex-direction: column;
@@ -179,8 +192,12 @@
   background: var(--map-surface);
 }
 
-.map-page .maplibregl-canvas-container {
+.map-page .maplibregl-canvas-container,
+.map-page .maplibregl-canvas-container .maplibregl-canvas,
+.map-page .maplibregl-canvas {
   touch-action: none;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .map-page .maplibregl-canvas {
@@ -277,11 +294,18 @@
   position: absolute;
   top: -3px;
   right: -3px;
+  width: 16px;
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
   line-height: 16px;
   font-size: 0.62rem;
+  transform: none;
+}
+
+.map-search-filter .act-filter-badge.is-entering,
+.map-search-filter .act-filter-badge.is-leaving {
+  transform: scale(0.72);
 }
 
 .map-search-field {
@@ -865,6 +889,24 @@
   to { transform: rotate(360deg); }
 }
 
+@media (max-width: 900px) {
+  body.app-page:has(.map-page) #app-view.app-shell {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Le header carte est vide : la carte gère elle-même la zone sous l’heure. */
+  body.app-page:has(.map-page) #page-header-root {
+    display: none;
+  }
+}
+
 @media (max-width: 639px) {
   .app-shell:has(.map-page) {
     height: 100dvh;
@@ -878,7 +920,7 @@
     height: auto;
     min-height: 0;
     padding:
-      0
+      calc(var(--safe-area-top) + var(--page-inset-x))
       var(--page-inset-x)
       calc(var(--bottom-nav-bottom-gap) + 74px + 44px);
   }
@@ -906,7 +948,7 @@
 @media (max-width: 900px) and (min-width: 640px) {
   .app-main:has(.map-page) {
     padding:
-      0
+      calc(var(--safe-area-top) + var(--page-inset-x))
       var(--page-inset-x)
       var(--page-inset-x);
   }

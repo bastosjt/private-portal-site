@@ -1,9 +1,9 @@
-import { ensureMapDataReady, getMapMarkersFromCache } from '../../data/appDataCache.js';
-import { getMapLibre } from '../../lib/map-bootstrap.js';
-import { getUserLocationLngLat, hydrateUserLocationFromCache } from '../../lib/user-location.js';
-import { getOurSpaceMapStyle } from './map-style.js';
-import { MAP_FALLBACK_CENTER } from './map-markers.js';
-import { preloadMapMarkerImages, resetMapMarkerImages } from './map-marker-images.js';
+import { ensureMapDataReady, getMapMarkersFromCache } from '../../data/appDataCache.js?v=159';
+import { ensureMapLibre, getMapLibre } from '../../lib/map-bootstrap.js?v=159';
+import { getUserLocationLngLat, hydrateUserLocationFromCache } from '../../lib/user-location.js?v=159';
+import { getOurSpaceMapStyle } from './map-style.js?v=159';
+import { MAP_FALLBACK_CENTER } from './map-markers.js?v=159';
+import { preloadMapMarkerImages, resetMapMarkerImages } from './map-marker-images.js?v=159';
 
 const PREWARM_ZOOM = 14;
 const PREWARM_IDLE_TIMEOUT_MS = 5000;
@@ -75,7 +75,7 @@ export function prewarmMapTiles() {
   prewarmPromise = (async () => {
     await warmMapForApp();
 
-    const maplibregl = getMapLibre();
+    const maplibregl = await ensureMapLibre();
     if (!maplibregl) return;
 
     destroyPrewarmMap();
@@ -136,11 +136,11 @@ export function startMapWarmupBackground() {
   };
 
   if (typeof requestIdleCallback === 'function') {
-    requestIdleCallback(run, { timeout: 8000 });
+    requestIdleCallback(run, { timeout: 12000 });
     return;
   }
 
-  window.setTimeout(run, 1500);
+  window.setTimeout(run, 4000);
 }
 
 /** Attend le préchargement tuiles (no-op si déjà fait). */

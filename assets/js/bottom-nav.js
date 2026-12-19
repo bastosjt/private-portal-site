@@ -1,8 +1,8 @@
-import { BASE_THEME, NAV_ITEMS } from './config.js';
-import { EXPLORER_ROUTE, getRouteFromHash } from './navigation/router.js';
-import { EXPLORER_CHILD_ROUTES } from './navigation/nav-request.js';
-import { renderNavIcon } from './lib/lucide-icon.js';
-import { renderNavIconLoaderHtml } from './navigation/nav-refresh-indicator.js';
+import { BASE_THEME, NAV_ITEMS } from './config.js?v=159';
+import { EXPLORER_ROUTE, getRouteFromHash } from './navigation/router.js?v=159';
+import { EXPLORER_CHILD_ROUTES } from './navigation/nav-request.js?v=159';
+import { renderNavIcon } from './lib/lucide-icon.js?v=159';
+import { renderNavIconLoaderHtml } from './navigation/nav-refresh-indicator.js?v=159';
 
 function icon(name, strokeWidth) {
   return renderNavIcon(name, strokeWidth != null ? { strokeWidth } : {});
@@ -218,7 +218,13 @@ export function updateBottomNavActive(activeId = getActiveId()) {
   syncExplorerBadge(activeId);
 }
 
+let bottomNavAbort = null;
+
 export function initBottomNav({ onNavigate, onAdd } = {}) {
+  bottomNavAbort?.abort();
+  bottomNavAbort = new AbortController();
+  const { signal } = bottomNavAbort;
+
   const fabBtn = document.getElementById('bottom-nav-fab');
   let fabOpening = false;
 
@@ -228,7 +234,7 @@ export function initBottomNav({ onNavigate, onAdd } = {}) {
       if (!routeId || !onNavigate) return;
       event.preventDefault();
       onNavigate(routeId);
-    });
+    }, { signal });
   });
 
   fabBtn?.addEventListener('click', () => {
@@ -247,5 +253,5 @@ export function initBottomNav({ onNavigate, onAdd } = {}) {
       fabBtn.classList.remove('is-pressed');
       fabOpening = false;
     }, 420);
-  });
+  }, { signal });
 }

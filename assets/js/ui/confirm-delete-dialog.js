@@ -1,5 +1,5 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { nextFrame, waitForTransition } from '../lib/transitions.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { nextFrame, waitForTransition } from '../lib/transitions.js?v=159';
 
 const DIALOG_MS = 320;
 

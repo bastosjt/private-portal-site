@@ -1,19 +1,19 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { devWarn } from '../lib/dev-log.js';
-import { buildGoogleMapsUrl } from '../lib/google-maps-url.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { devWarn } from '../lib/dev-log.js?v=159';
+import { buildGoogleMapsUrl } from '../lib/google-maps-url.js?v=159';
 import {
   createPlaceSearchSessionToken,
   isGeographicPlace,
   retrievePlace,
   suggestPlaces,
-} from '../lib/google-places-search.js';
-import { resolvePlaceSearchContext } from '../lib/place-search-context.js';
-import { isGooglePlacesConfigured } from '../lib/google-places-config.js';
-import { applyPlaceToForm } from '../lib/apply-place-to-form.js';
+} from '../lib/google-places-search.js?v=159';
+import { resolvePlaceSearchContext } from '../lib/place-search-context.js?v=159';
+import { isGooglePlacesConfigured } from '../lib/google-places-config.js?v=159';
+import { applyPlaceToForm } from '../lib/apply-place-to-form.js?v=159';
 import {
   clearPlaceFieldSuggestions,
-} from './place-field-suggestions.js';
-import { supportsPlaceFieldSuggestions } from '../lib/place-google-type-mapping.js';
+} from './place-field-suggestions.js?v=159';
+import { supportsPlaceFieldSuggestions } from '../lib/place-google-type-mapping.js?v=159';
 
 export function initPlaceNameAutocomplete(input, {
   form,

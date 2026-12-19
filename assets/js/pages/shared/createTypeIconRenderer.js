@@ -1,4 +1,4 @@
-import { renderLucideIcon } from '../../lib/lucide-icon.js';
+import { renderLucideIcon } from '../../lib/lucide-icon.js?v=159';
 
 /**
  * Factory pour les icônes de type par catégorie (restaurants, activités, films…).

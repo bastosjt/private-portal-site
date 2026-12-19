@@ -1,10 +1,10 @@
-import { getCategoryById } from '../../config.js';
-import { renderListMapViewBlock, renderListViewBlock } from './listMapSection.js';
+import { getCategoryById } from '../../config.js?v=159';
+import { renderListMapViewBlock, renderListViewBlock } from './listMapSection.js?v=159';
 import {
   renderCategoryListPageView,
   renderListSection,
-} from './listPageTemplate.js';
-import { createGeoListPageDom, createListOnlyPageDom } from './listPageDom.js';
+} from './listPageTemplate.js?v=159';
+import { createGeoListPageDom, createListOnlyPageDom } from './listPageDom.js?v=159';
 
 export function renderMapCategoryListPageView({
   categoryId,

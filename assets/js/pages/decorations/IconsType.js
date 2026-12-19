@@ -1,6 +1,6 @@
-import { renderNavIcon } from '../../lib/lucide-icon.js';
-import { sanitizeImageUrl } from '../../lib/safe-url.js';
-import { escapeHtml } from '../../lib/escape-html.js';
+import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
+import { sanitizeImageUrl } from '../../lib/safe-url.js?v=159';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
 
 export function renderDecorationIcon({ width = 22, height = 22, strokeWidth = 2 } = {}) {
   return renderNavIcon('plant-pot', { strokeWidth, width, height });

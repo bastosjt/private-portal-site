@@ -1,17 +1,17 @@
-import { getCategoryById } from '../config.js';
-import { devError } from '../lib/dev-log.js';
-import { fetchRestaurantDetailMedia, canLoadRestaurantPlacePhoto, getPlacePhotoMediaFromItem } from '../lib/google-place-photo.js';
-import { createPlaceDetailMediaLoader } from './place-detail-media-loader.js';
-import { updateItem, deleteItem } from '../firebase/firestore.js';
-import { syncCachedItemWrite } from '../data/appDataCache.js';
-import { formatItemPrice, hasItemPrice } from '../lib/price-format.js';
-import { renderItemTagChipsHtml } from '../lib/item-tags.js';
-import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js';
-import { renderRestaurantTypeIcon } from '../pages/restaurants/IconsType.js';
-import { waitForTransition, nextFrame } from '../lib/transitions.js';
-import { lockScroll, unlockScroll } from '../lib/scroll-lock.js';
-import { escapeHtml } from '../lib/escape-html.js';
-import { getCategoryDoneToggleLabels } from '../lib/category-status-labels.js';
+import { getCategoryById } from '../config.js?v=159';
+import { devError } from '../lib/dev-log.js?v=159';
+import { fetchRestaurantDetailMedia, canLoadRestaurantPlacePhoto, getPlacePhotoMediaFromItem } from '../lib/google-place-photo.js?v=159';
+import { createPlaceDetailMediaLoader } from './place-detail-media-loader.js?v=159';
+import { updateItem, deleteItem } from '../firebase/firestore.js?v=159';
+import { syncCachedItemWrite } from '../data/appDataCache.js?v=159';
+import { formatItemPrice, hasItemPrice } from '../lib/price-format.js?v=159';
+import { renderItemTagChipsHtml } from '../lib/item-tags.js?v=159';
+import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js?v=159';
+import { renderRestaurantTypeIcon } from '../pages/restaurants/IconsType.js?v=159';
+import { waitForTransition, nextFrame } from '../lib/transitions.js?v=159';
+import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { getCategoryDoneToggleLabels } from '../lib/category-status-labels.js?v=159';
 import {
   createDetailModalOverlay,
   DETAIL_MODAL_MS,
@@ -21,7 +21,7 @@ import {
   wrapDetailContentHtml,
   itemHasMapPin,
   confirmItemDeletion,
-} from './item-detail-shared.js';
+} from './item-detail-shared.js?v=159';
 import {
   createDetailListSelection,
   renderDetailBadge,
@@ -33,7 +33,7 @@ import {
   renderDetailTravelBadge,
   revealDetailPlacePhoto,
   showDetailMediaIconFallback,
-} from './category-detail-layout.js';
+} from './category-detail-layout.js?v=159';
 
 const COLLECTION = 'restaurants';
 const ITEM_ID_ATTR = 'data-restaurant-id';

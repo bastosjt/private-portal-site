@@ -1,4 +1,4 @@
-import { escapeHtml } from '../lib/escape-html.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
 
 /**
  * Bloc vide unifié : icône + titre + description + CTA optionnel.

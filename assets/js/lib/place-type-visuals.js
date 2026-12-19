@@ -1,4 +1,4 @@
-import { renderPlaceTypeIconHtml, updatePlaceNameFieldIcon } from './form-name-field.js';
+import { renderPlaceTypeIconHtml, updatePlaceNameFieldIcon } from './form-name-field.js?v=159';
 
 function updateMapsImportPreviewTypeIcon(form, category, typeValue) {
   const hasMapsImport = category?.fields?.some((field) => field.urlImport?.provider === 'googleMaps');

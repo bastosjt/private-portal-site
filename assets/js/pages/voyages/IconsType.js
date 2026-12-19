@@ -5,8 +5,8 @@ import {
   Car,
   Palmtree,
   Plane,
-} from '../../vendor/lucide.mjs';
-import { renderLucideIcon } from '../../lib/lucide-icon.js';
+} from '../../vendor/lucide-subset.mjs?v=159';
+import { renderLucideIcon } from '../../lib/lucide-icon.js?v=159';
 
 const ICON_REGISTRY = {
   plane: Plane,

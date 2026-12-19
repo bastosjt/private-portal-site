@@ -5,7 +5,7 @@
   left: 0;
   right: 0;
   bottom: var(--bottom-nav-bottom-gap);
-  z-index: 180;
+  z-index: 210;
   pointer-events: none;
   overflow: visible;
   opacity: 1;
@@ -292,6 +292,7 @@ body.modal-open .bottom-nav-fab svg {
 @media (max-width: 639px) {
   #bottom-nav-root {
     overflow: visible;
+    z-index: 220;
   }
 
   .app-page .bottom-nav {

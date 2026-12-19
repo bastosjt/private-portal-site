@@ -1,22 +1,22 @@
-import { getCategoryById } from '../../config.js';
-import { formatPrice } from '../../lib/price-format.js';
-import { renderDecorationListIcon } from './IconsType.js';
-import { initDecorationDetail } from '../../ui/decoration-detail.js';
-import { initWishlistControls } from '../wishlist/wishlist-controls.js';
-import { DEFAULT_PARTNER_NICKNAME_LABEL } from '../../lib/user-profile.js';
+import { getCategoryById } from '../../config.js?v=159';
+import { formatPrice } from '../../lib/price-format.js?v=159';
+import { renderDecorationListIcon } from './IconsType.js?v=159';
+import { initDecorationDetail } from '../../ui/decoration-detail.js?v=159';
+import { initWishlistControls } from '../wishlist/wishlist-controls.js?v=159';
+import { DEFAULT_PARTNER_NICKNAME_LABEL } from '../../lib/user-profile.js?v=159';
 import {
   AUTHOR_FILTER_OPTIONS,
   filterWishlistByAuthor,
   getAuthorFilterOptions,
-} from '../wishlist/wishlistAuthorFilters.js';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js';
+} from '../wishlist/wishlistAuthorFilters.js?v=159';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
 import {
   createListPageLabels,
   createSortOnlyFilterSections,
-} from '../shared/listPageBoilerplate.js';
-import { createWishlistPageDom } from '../shared/listPageDom.js';
-import { createDotJoinedListMetaRenderer } from '../shared/listMetaRenderers.js';
-import { createTodoListPageStatus } from '../shared/todoListPageSetup.js';
+} from '../shared/listPageBoilerplate.js?v=159';
+import { createWishlistPageDom } from '../shared/listPageDom.js?v=159';
+import { createDotJoinedListMetaRenderer } from '../shared/listMetaRenderers.js?v=159';
+import { createTodoListPageStatus } from '../shared/todoListPageSetup.js?v=159';
 
 const { statusLabels: DECORATION_STATUS } = createTodoListPageStatus('decorations');
 

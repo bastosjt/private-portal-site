@@ -1,4 +1,4 @@
-import { escapeHtml } from '../lib/escape-html.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
 
 function progressFor(steps, activeIndex) {
   const safeSteps = steps.filter(Boolean);

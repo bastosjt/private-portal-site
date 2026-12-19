@@ -1,5 +1,5 @@
-import { NAV_ITEMS } from '../config.js';
-import { sidebarIcon } from '../ui/sidebar.js';
+import { NAV_ITEMS } from '../config.js?v=159';
+import { sidebarIcon } from '../ui/sidebar.js?v=159';
 
 export function getPlaceholderViewHtml(routeId) {
   const navItem = NAV_ITEMS.find((item) => item.id === routeId) || NAV_ITEMS[0];

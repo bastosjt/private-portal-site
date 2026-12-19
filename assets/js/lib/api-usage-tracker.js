@@ -1,8 +1,8 @@
-import { getCachedItems, isPrefetchComplete } from '../data/appDataCache.js';
-import { getCachedSpaceSettingsDoc } from './space-settings.js';
-import { fetchSpaceSettings, upsertApiUsage, upsertApiUsageSeeds } from '../firebase/spaceSettings.js';
-import { getItemPlacePhotoName } from './place-photo-store.js';
-import { devWarn } from './dev-log.js';
+import { getCachedItems, isPrefetchComplete } from '../data/appDataCache.js?v=159';
+import { getCachedSpaceSettingsDoc } from './space-settings.js?v=159';
+import { fetchSpaceSettings, upsertApiUsage, upsertApiUsageSeeds } from '../firebase/spaceSettings.js?v=159';
+import { getItemPlacePhotoName } from './place-photo-store.js?v=159';
+import { devWarn } from './dev-log.js?v=159';
 
 const STORAGE_KEY = 'ourspace.apiUsage.v2';
 const PERSIST_DEBOUNCE_MS = 2500;

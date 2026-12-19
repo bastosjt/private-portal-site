@@ -1,5 +1,5 @@
-import { SETTINGS_THEME } from '../../config.js';
-import { renderNavIcon } from '../../lib/lucide-icon.js';
+import { SETTINGS_THEME } from '../../config.js?v=159';
+import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
 
 const CHEVRON = renderNavIcon('chevron-right', { strokeWidth: 2, width: 18, height: 18 });
 

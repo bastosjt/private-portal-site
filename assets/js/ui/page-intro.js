@@ -1,5 +1,5 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { renderNavIcon } from '../lib/lucide-icon.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
 
 const DESKTOP_MQ = '(min-width: 901px)';
 

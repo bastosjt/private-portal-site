@@ -1,12 +1,12 @@
-import { getCachedItems, findCachedItemById } from '../../data/appDataCache.js';
-import { getActiveTravelId, setActiveTravelId } from '../../lib/space-settings.js';
+import { getCachedItems, findCachedItemById } from '../../data/appDataCache.js?v=159';
+import { getActiveTravelId, setActiveTravelId } from '../../lib/space-settings.js?v=159';
 import {
   fitMapToVisibleMarkers,
   isTravelModeActive,
   setTravelModeState,
-} from './map-markers.js';
-import { focusMapOnUserLocation } from './interactive-map.js';
-import { initMapTravelModePicker } from './map-travel-mode-picker.js';
+} from './map-markers.js?v=159';
+import { focusMapOnUserLocation } from './interactive-map.js?v=159';
+import { initMapTravelModePicker } from './map-travel-mode-picker.js?v=159';
 
 function getTravelLabel(travel) {
   return travel?.localisation?.trim() || travel?.pays?.trim() || 'Voyage';

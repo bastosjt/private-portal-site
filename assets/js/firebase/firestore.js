@@ -1,4 +1,4 @@
-import { db } from './config.js';
+import { db } from './config.js?v=159';
 import {
   collection,
   query,

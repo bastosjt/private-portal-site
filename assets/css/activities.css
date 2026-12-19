@@ -1194,9 +1194,10 @@
 
 .act-list-toolbar-wrap--sticky {
   position: sticky;
-  top: 8px;
+  top: calc(8px + var(--safe-area-top));
   z-index: 5;
   margin-bottom: 14px;
+  overflow: visible;
   padding: 12px 14px;
   border-radius: 22px;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
@@ -1712,10 +1713,12 @@
 }
 
 .act-filter-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   min-height: 44px;
+  overflow: visible;
   padding: 0 14px;
   border-radius: 22px;
   font-size: 0.8rem;
@@ -1735,7 +1738,7 @@
 }
 
 .act-filter-btn.is-width-animating {
-  overflow: hidden;
+  overflow: visible;
 }
 
 .act-filter-btn svg {
@@ -1760,16 +1763,24 @@
 }
 
 .act-filter-badge {
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: var(--radius-pill);
-  font-size: 0.68rem;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 26px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0.78rem;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 26px;
   text-align: center;
   color: var(--cat-on-accent, #0c1a22);
   background: var(--cat-color);
+  pointer-events: none;
+  transform: translate(25%, -25%);
   transition:
     opacity 220ms var(--ease-premium),
     transform 220ms var(--ease-premium);
@@ -1778,7 +1789,7 @@
 .act-filter-badge.is-entering,
 .act-filter-badge.is-leaving {
   opacity: 0;
-  transform: scale(0.96);
+  transform: translate(25%, -25%) scale(0.72);
 }
 
 /* Sheet filtres = même emprise que le formulaire d’ajout (hauteur max du modal).
@@ -2443,7 +2454,7 @@
 
   .act-filter-badge.is-entering,
   .act-filter-badge.is-leaving {
-    transform: none;
+    transform: translate(25%, -25%);
   }
 
   .activities-page .act-list.is-filter-motion,
@@ -3586,11 +3597,24 @@
   object-fit: cover;
 }
 
-/* Vue carte : photo plein cadre, seul le statut reste visible */
+/* Vue carte : photo plein cadre, seul le statut reste visible.
+   Le ratio est porté par l’intérieur : iOS ne étire pas un item de grille
+   dont la largeur est déduite d’une hauteur fixe + aspect-ratio. */
 .wishlist-page .act-list--grid .act-list-item,
 .decorations-page .act-list--grid .act-list-item {
-  aspect-ratio: 1;
+  width: 100%;
+  max-width: 100%;
   height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  justify-self: stretch;
+}
+
+.wishlist-page .act-list--grid .act-list-item-inner,
+.decorations-page .act-list--grid .act-list-item-inner {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
 }
 
 .wishlist-page .act-list--grid .act-list-item:has(.wishlist-item-thumb) .act-list-item-inner,

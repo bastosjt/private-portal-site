@@ -1,16 +1,16 @@
-import { getCategoryById } from '../../config.js';
-import { escapeHtml } from '../../lib/escape-html.js';
-import { renderRestaurantTypeIcon } from './IconsType.js';
-import { renderTaggedListTypeIcon } from '../../lib/item-tags.js';
-import { initRestaurantDetail } from '../../ui/restaurant-detail.js';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js';
+import { getCategoryById } from '../../config.js?v=159';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
+import { renderRestaurantTypeIcon } from './IconsType.js?v=159';
+import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=159';
+import { initRestaurantDetail } from '../../ui/restaurant-detail.js?v=159';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
 import {
   createListFilterSections,
   createListPageLabels,
-} from '../shared/listPageBoilerplate.js';
-import { createListOnlyPageDom } from '../shared/listPageDom.js';
-import { renderRestaurantListMeta } from '../shared/listMetaRenderers.js';
-import { createTodoListPageStatus } from '../shared/todoListPageSetup.js';
+} from '../shared/listPageBoilerplate.js?v=159';
+import { createListOnlyPageDom } from '../shared/listPageDom.js?v=159';
+import { renderRestaurantListMeta } from '../shared/listMetaRenderers.js?v=159';
+import { createTodoListPageStatus } from '../shared/todoListPageSetup.js?v=159';
 
 const RESTAURANT_THEME = getCategoryById('restaurants')?.theme || 'rose';
 

@@ -6,6 +6,7 @@
 body.app-page[data-app-theme="navy"],
 body.auth-page[data-app-theme="navy"] {
   --bg: #062045;
+  --chrome-bg: #0a3268;
   --surface: rgba(6, 32, 69, 0.52);
   --surface-strong: rgba(8, 40, 82, 0.6);
   --surface-border: rgba(255, 255, 255, 0.11);
@@ -53,7 +54,8 @@ html:has(body.auth-page[data-app-theme="navy"]) {
 }
 
 body.app-page[data-app-theme="navy"] .page-bg,
-body.auth-page[data-app-theme="navy"] .page-bg {
+body.auth-page[data-app-theme="navy"] .page-bg,
+body.splash-page[data-app-theme="navy"] .page-bg {
   display: block;
   position: fixed;
   inset: 0;
@@ -64,7 +66,8 @@ body.auth-page[data-app-theme="navy"] .page-bg {
 }
 
 body.app-page[data-app-theme="navy"] .page-bg-grain,
-body.auth-page[data-app-theme="navy"] .page-bg-grain {
+body.auth-page[data-app-theme="navy"] .page-bg-grain,
+body.splash-page[data-app-theme="navy"] .page-bg-grain {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -79,7 +82,8 @@ body.auth-page[data-app-theme="navy"] .page-bg-grain {
 }
 
 body.app-page[data-app-theme="navy"] .page-bg canvas,
-body.auth-page[data-app-theme="navy"] .page-bg canvas {
+body.auth-page[data-app-theme="navy"] .page-bg canvas,
+body.splash-page[data-app-theme="navy"] .page-bg canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -550,6 +554,7 @@ body.app-page[data-app-theme="navy"] .settings-page .settings-theme-check {
    ══════════════════════════════════════════════════════════════════ */
 body.app-page[data-app-theme="orange"] {
   --bg: var(--red-cherry);
+  --chrome-bg: #4a1808;
   --surface: rgba(50, 18, 8, 0.52);
   --surface-strong: rgba(58, 20, 8, 0.6);
   --surface-border: rgba(255, 255, 255, 0.11);
@@ -595,7 +600,8 @@ html:has(body.app-page[data-app-theme="orange"]) {
   display: none;
 }
 
-body.app-page[data-app-theme="orange"] .page-bg {
+body.app-page[data-app-theme="orange"] .page-bg,
+body.splash-page[data-app-theme="orange"] .page-bg {
   display: block;
   position: fixed;
   inset: 0;
@@ -605,7 +611,8 @@ body.app-page[data-app-theme="orange"] .page-bg {
   background: #4a1808;
 }
 
-body.app-page[data-app-theme="orange"] .page-bg-grain {
+body.app-page[data-app-theme="orange"] .page-bg-grain,
+body.splash-page[data-app-theme="orange"] .page-bg-grain {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -619,7 +626,8 @@ body.app-page[data-app-theme="orange"] .page-bg-grain {
   background: #808080;
 }
 
-body.app-page[data-app-theme="orange"] .page-bg canvas {
+body.app-page[data-app-theme="orange"] .page-bg canvas,
+body.splash-page[data-app-theme="orange"] .page-bg canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -1090,6 +1098,7 @@ body.app-page[data-app-theme="orange"] .settings-page .settings-theme-check {
    ══════════════════════════════════════════════════════════════════ */
 body.app-page[data-app-theme="sunset"] {
   --bg: var(--sunset-bg);
+  --chrome-bg: #b85014;
   --surface: rgba(138, 58, 12, 0.52);
   --surface-strong: rgba(148, 64, 14, 0.6);
   --surface-border: rgba(255, 255, 255, 0.11);
@@ -1135,7 +1144,8 @@ html:has(body.app-page[data-app-theme="sunset"]) {
   display: none;
 }
 
-body.app-page[data-app-theme="sunset"] .page-bg {
+body.app-page[data-app-theme="sunset"] .page-bg,
+body.splash-page[data-app-theme="sunset"] .page-bg {
   display: block;
   position: fixed;
   inset: 0;
@@ -1145,7 +1155,8 @@ body.app-page[data-app-theme="sunset"] .page-bg {
   background: #b85014;
 }
 
-body.app-page[data-app-theme="sunset"] .page-bg-grain {
+body.app-page[data-app-theme="sunset"] .page-bg-grain,
+body.splash-page[data-app-theme="sunset"] .page-bg-grain {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1159,7 +1170,8 @@ body.app-page[data-app-theme="sunset"] .page-bg-grain {
   background: #808080;
 }
 
-body.app-page[data-app-theme="sunset"] .page-bg canvas {
+body.app-page[data-app-theme="sunset"] .page-bg canvas,
+body.splash-page[data-app-theme="sunset"] .page-bg canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -1642,6 +1654,7 @@ body.app-page[data-app-theme="sunset"] .settings-page .settings-theme-check {
    ══════════════════════════════════════════════════════════════════ */
 body.app-page[data-app-theme="forest"] {
   --bg: var(--forest-bg);
+  --chrome-bg: #325040;
   --surface: rgba(30, 56, 44, 0.52);
   --surface-strong: rgba(46, 76, 60, 0.6);
   --surface-border: rgba(255, 255, 255, 0.11);
@@ -1687,7 +1700,8 @@ html:has(body.app-page[data-app-theme="forest"]) {
   display: none;
 }
 
-body.app-page[data-app-theme="forest"] .page-bg {
+body.app-page[data-app-theme="forest"] .page-bg,
+body.splash-page[data-app-theme="forest"] .page-bg {
   display: block;
   position: fixed;
   inset: 0;
@@ -1697,7 +1711,8 @@ body.app-page[data-app-theme="forest"] .page-bg {
   background: #325040;
 }
 
-body.app-page[data-app-theme="forest"] .page-bg-grain {
+body.app-page[data-app-theme="forest"] .page-bg-grain,
+body.splash-page[data-app-theme="forest"] .page-bg-grain {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1711,7 +1726,8 @@ body.app-page[data-app-theme="forest"] .page-bg-grain {
   background: #808080;
 }
 
-body.app-page[data-app-theme="forest"] .page-bg canvas {
+body.app-page[data-app-theme="forest"] .page-bg canvas,
+body.splash-page[data-app-theme="forest"] .page-bg canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -2194,6 +2210,7 @@ body.app-page[data-app-theme="forest"] .settings-page .settings-theme-check {
    ══════════════════════════════════════════════════════════════════ */
 body.app-page[data-app-theme="violet"] {
   --bg: var(--violet-bg);
+  --chrome-bg: #382850;
   --surface: rgba(38, 24, 56, 0.52);
   --surface-strong: rgba(56, 40, 80, 0.6);
   --surface-border: rgba(255, 255, 255, 0.11);
@@ -2239,7 +2256,8 @@ html:has(body.app-page[data-app-theme="violet"]) {
   display: none;
 }
 
-body.app-page[data-app-theme="violet"] .page-bg {
+body.app-page[data-app-theme="violet"] .page-bg,
+body.splash-page[data-app-theme="violet"] .page-bg {
   display: block;
   position: fixed;
   inset: 0;
@@ -2249,7 +2267,8 @@ body.app-page[data-app-theme="violet"] .page-bg {
   background: #382850;
 }
 
-body.app-page[data-app-theme="violet"] .page-bg-grain {
+body.app-page[data-app-theme="violet"] .page-bg-grain,
+body.splash-page[data-app-theme="violet"] .page-bg-grain {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2263,7 +2282,8 @@ body.app-page[data-app-theme="violet"] .page-bg-grain {
   background: #808080;
 }
 
-body.app-page[data-app-theme="violet"] .page-bg canvas {
+body.app-page[data-app-theme="violet"] .page-bg canvas,
+body.splash-page[data-app-theme="violet"] .page-bg canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -2746,6 +2766,7 @@ body.app-page[data-app-theme="violet"] .settings-page .settings-theme-check {
    ══════════════════════════════════════════════════════════════════ */
 body.app-page[data-app-theme="pink"] {
   --bg: var(--pink-bg);
+  --chrome-bg: #582840;
   --surface: rgba(56, 24, 40, 0.52);
   --surface-strong: rgba(80, 40, 64, 0.6);
   --surface-border: rgba(255, 255, 255, 0.11);
@@ -2791,7 +2812,8 @@ html:has(body.app-page[data-app-theme="pink"]) {
   display: none;
 }
 
-body.app-page[data-app-theme="pink"] .page-bg {
+body.app-page[data-app-theme="pink"] .page-bg,
+body.splash-page[data-app-theme="pink"] .page-bg {
   display: block;
   position: fixed;
   inset: 0;
@@ -2801,7 +2823,8 @@ body.app-page[data-app-theme="pink"] .page-bg {
   background: #582840;
 }
 
-body.app-page[data-app-theme="pink"] .page-bg-grain {
+body.app-page[data-app-theme="pink"] .page-bg-grain,
+body.splash-page[data-app-theme="pink"] .page-bg-grain {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2815,7 +2838,8 @@ body.app-page[data-app-theme="pink"] .page-bg-grain {
   background: #808080;
 }
 
-body.app-page[data-app-theme="pink"] .page-bg canvas {
+body.app-page[data-app-theme="pink"] .page-bg canvas,
+body.splash-page[data-app-theme="pink"] .page-bg canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -3298,6 +3322,7 @@ body.app-page[data-app-theme="pink"] .settings-page .settings-theme-check {
    ══════════════════════════════════════════════════════════════════ */
 body.app-page[data-app-theme="midnight"] {
   --bg: var(--midnight-bg);
+  --chrome-bg: #181c28;
   --surface: rgba(14, 16, 24, 0.52);
   --surface-strong: rgba(24, 28, 40, 0.6);
   --surface-border: rgba(255, 255, 255, 0.11);
@@ -3343,7 +3368,8 @@ html:has(body.app-page[data-app-theme="midnight"]) {
   display: none;
 }
 
-body.app-page[data-app-theme="midnight"] .page-bg {
+body.app-page[data-app-theme="midnight"] .page-bg,
+body.splash-page[data-app-theme="midnight"] .page-bg {
   display: block;
   position: fixed;
   inset: 0;
@@ -3353,7 +3379,8 @@ body.app-page[data-app-theme="midnight"] .page-bg {
   background: #181c28;
 }
 
-body.app-page[data-app-theme="midnight"] .page-bg-grain {
+body.app-page[data-app-theme="midnight"] .page-bg-grain,
+body.splash-page[data-app-theme="midnight"] .page-bg-grain {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3367,7 +3394,8 @@ body.app-page[data-app-theme="midnight"] .page-bg-grain {
   background: #808080;
 }
 
-body.app-page[data-app-theme="midnight"] .page-bg canvas {
+body.app-page[data-app-theme="midnight"] .page-bg canvas,
+body.splash-page[data-app-theme="midnight"] .page-bg canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -4756,4 +4784,24 @@ body.app-page[data-app-theme] #add-modal-overlay .form-select-add-btn:active {
 body.app-page[data-app-theme] #add-modal-overlay .form-select-add-btn:focus-visible {
   outline: 2px solid var(--cat-color, var(--accent));
   outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  body.app-page[data-app-theme] #page-header-root {
+    z-index: 198;
+  }
+}
+
+/* La page carte monte #page-root à 190 : la barre doit rester au-dessus pour recevoir les taps. */
+@media (max-width: 639px) {
+  body.app-page[data-app-theme] #bottom-nav-root {
+    z-index: 220;
+  }
+}
+
+/* Le filtre SVG plein écran coûte cher au scroll tactile. */
+@media (pointer: coarse) {
+  .page-bg-grain {
+    filter: none;
+  }
 }

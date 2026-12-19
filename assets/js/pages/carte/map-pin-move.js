@@ -1,10 +1,10 @@
-import { getCategoryById } from '../../config.js';
-import { updateItem } from '../../firebase/firestore.js';
-import { syncCachedItemWrite } from '../../data/appDataCache.js';
-import { getMapLibre } from '../../lib/map-bootstrap.js';
-import { devError } from '../../lib/dev-log.js';
-import { clearHiddenMapMarker, setHiddenMapMarker } from './map-markers.js';
-import { getMarkerPinColor } from './map-marker-images.js';
+import { getCategoryById } from '../../config.js?v=159';
+import { updateItem } from '../../firebase/firestore.js?v=159';
+import { syncCachedItemWrite } from '../../data/appDataCache.js?v=159';
+import { getMapLibre } from '../../lib/map-bootstrap.js?v=159';
+import { devError } from '../../lib/dev-log.js?v=159';
+import { clearHiddenMapMarker, setHiddenMapMarker } from './map-markers.js?v=159';
+import { getMarkerPinColor } from './map-marker-images.js?v=159';
 
 const MARKER_FILL = '#2a3140';
 

@@ -1,15 +1,15 @@
-import { createElement, Check, Clock } from '../../vendor/lucide.mjs';
-import { renderLucideIcon } from '../../lib/lucide-icon.js';
+import { createElement, Check, Clock } from '../../vendor/lucide-subset.mjs?v=159';
+import { renderLucideIcon } from '../../lib/lucide-icon.js?v=159';
 import {
   GENERIC_TAG_BADGE,
   getPinTagBadgeDef,
   getTagBadgeImageId,
   PIN_TAG_BADGE_DEFS,
   TAG_BADGE_CATEGORIES,
-} from '../../lib/item-tags.js';
-import { getActivityTypeLucideIcon } from '../activites/IconsType.js';
-import { getRestaurantTypeLucideIcon } from '../restaurants/IconsType.js';
-import { getTravelTypeLucideIcon } from '../voyages/IconsType.js';
+} from '../../lib/item-tags.js?v=159';
+import { getActivityTypeLucideIcon } from '../activites/IconsType.js?v=159';
+import { getRestaurantTypeLucideIcon } from '../restaurants/IconsType.js?v=159';
+import { getTravelTypeLucideIcon } from '../voyages/IconsType.js?v=159';
 
 const MARKER_FILL = '#2a3140';
 /** Anneau centré (pas de goutte) - même langage que la maquette. */

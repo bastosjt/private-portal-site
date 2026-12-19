@@ -1,14 +1,14 @@
-import { getCategoryById } from '../../config.js';
-import { renderMovieTypeIcon } from './IconsType.js';
-import { initMovieDetail } from '../../ui/movie-detail.js';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js';
+import { getCategoryById } from '../../config.js?v=159';
+import { renderMovieTypeIcon } from './IconsType.js?v=159';
+import { initMovieDetail } from '../../ui/movie-detail.js?v=159';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
 import {
   createListFilterSections,
   createListPageLabels,
-} from '../shared/listPageBoilerplate.js';
-import { createListOnlyPageDom } from '../shared/listPageDom.js';
-import { createDotJoinedListMetaRenderer } from '../shared/listMetaRenderers.js';
-import { createTodoListPageStatus } from '../shared/todoListPageSetup.js';
+} from '../shared/listPageBoilerplate.js?v=159';
+import { createListOnlyPageDom } from '../shared/listPageDom.js?v=159';
+import { createDotJoinedListMetaRenderer } from '../shared/listMetaRenderers.js?v=159';
+import { createTodoListPageStatus } from '../shared/todoListPageSetup.js?v=159';
 
 const { statusLabels: MOVIE_STATUS, statusFilterOptions: STATUS_FILTER_OPTIONS } =
   createTodoListPageStatus('movies');

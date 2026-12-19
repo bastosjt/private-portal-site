@@ -1,6 +1,6 @@
-import { revokePlaceDetailMediaUrl } from '../lib/google-place-photo.js';
-import { isPlacePhotoPreloaded, preloadPlacePhotoUrl } from '../lib/place-photo-prefetch.js';
-import { devWarn } from '../lib/dev-log.js';
+import { revokePlaceDetailMediaUrl } from '../lib/google-place-photo.js?v=159';
+import { isPlacePhotoPreloaded, preloadPlacePhotoUrl } from '../lib/place-photo-prefetch.js?v=159';
+import { devWarn } from '../lib/dev-log.js?v=159';
 
 const DETAIL_ICON_MIN_MS = 320;
 

@@ -1,11 +1,11 @@
-import { escapeHtml } from './escape-html.js';
+import { escapeHtml } from './escape-html.js?v=159';
 import { deleteField } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
 import {
   formatMoneyAmount,
   formatPrettyMoneyAmount,
   normalizeItemPrice,
   parseMoneyInput,
-} from './price-format.js';
+} from './price-format.js?v=159';
 
 export const PRICE_FIELD_ICON = `
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

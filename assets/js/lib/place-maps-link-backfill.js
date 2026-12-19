@@ -1,9 +1,9 @@
-import { ensureItems, getCachedItems, patchCachedItem } from '../data/appDataCache.js';
-import { getMapsUrl } from './item-location.js';
-import { sanitizeHttpsUrl } from './safe-url.js';
-import { updateItem } from '../firebase/firestore.js';
-import { ensureAuthSession } from '../auth/ensure-auth.js';
-import { devWarn } from './dev-log.js';
+import { ensureItems, getCachedItems, patchCachedItem } from '../data/appDataCache.js?v=159';
+import { getMapsUrl } from './item-location.js?v=159';
+import { sanitizeHttpsUrl } from './safe-url.js?v=159';
+import { updateItem } from '../firebase/firestore.js?v=159';
+import { ensureAuthSession } from '../auth/ensure-auth.js?v=159';
+import { devWarn } from './dev-log.js?v=159';
 
 const STORAGE_KEY = 'portal-place-maps-link-backfill-v1';
 const PLACE_COLLECTIONS = ['activities', 'restaurants'];

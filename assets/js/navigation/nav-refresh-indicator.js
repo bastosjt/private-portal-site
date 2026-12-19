@@ -1,5 +1,5 @@
-import { renderLoaderCircleIcon } from '../lib/lucide-icon.js';
-import { resolveNavTabId } from './nav-request.js';
+import { renderLoaderCircleIcon } from '../lib/lucide-icon.js?v=159';
+import { resolveNavTabId } from './nav-request.js?v=159';
 
 const MIN_LOADER_MS = 420;
 const CROSSFADE_MS = 380;

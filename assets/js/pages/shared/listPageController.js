@@ -1,19 +1,19 @@
-import { getCategoryById, getUserDisplayName, MAP_ACCENT } from '../../config.js';
-import { getListPreferences, saveListPreferences } from '../../lib/user-profile.js';
-import { formatItemPrice, formatListItemPrice, compareItemsByPrice } from '../../lib/price-format.js';
-import { ensureItems, hasCachedItems, getCachedItems, findCachedItemById } from '../../data/appDataCache.js';
-import { sidebarIcon } from '../../ui/sidebar.js';
-import { renderEmptyStateHtml, renderEmptyStateCta } from '../../ui/empty-state.js';
-import { initAddItem } from '../../ui/add-item.js';
-import { initListFilters } from '../../ui/list-filters.js';
+import { getCategoryById, getUserDisplayName, MAP_ACCENT } from '../../config.js?v=159';
+import { getListPreferences, saveListPreferences } from '../../lib/user-profile.js?v=159';
+import { formatItemPrice, formatListItemPrice, compareItemsByPrice } from '../../lib/price-format.js?v=159';
+import { ensureItems, hasCachedItems, getCachedItems, findCachedItemById } from '../../data/appDataCache.js?v=159';
+import { sidebarIcon } from '../../ui/sidebar.js?v=159';
+import { renderEmptyStateHtml, renderEmptyStateCta } from '../../ui/empty-state.js?v=159';
+import { initAddItem } from '../../ui/add-item.js?v=159';
+import { initListFilters } from '../../ui/list-filters.js?v=159';
 import {
   cleanupPickRollAnimation,
   runPickRollAnimation,
   syncPickInnerLayout,
-} from '../../ui/pick-roll-animation.js';
-import { renderPickLocationLine, renderPickPeriodLabel } from '../../ui/pick-result-display.js';
-import { getCategoryFieldOptions, getFieldOptionLabel, initCustomOptions } from '../../lib/custom-types.js';
-import { shouldShowInGlobalCategoryList } from '../../lib/travel-link.js';
+} from '../../ui/pick-roll-animation.js?v=159';
+import { renderPickLocationLine, renderPickPeriodLabel } from '../../ui/pick-result-display.js?v=159';
+import { getCategoryFieldOptions, getFieldOptionLabel, initCustomOptions } from '../../lib/custom-types.js?v=159';
+import { shouldShowInGlobalCategoryList } from '../../lib/travel-link.js?v=159';
 import {
   addTodayPick,
   canPickToday,
@@ -24,21 +24,21 @@ import {
   loadDailyPicks,
   MAX_DAILY_PICKS,
   resetTodayPicks,
-} from '../../firebase/dailyPicks.js';
-import { buildFieldFilterOptions } from './filterOptions.js';
-import { renderListToolbarHtml } from './listLayoutToolbar.js';
-import { normalizeSearchText } from '../../lib/normalize-search.js';
-import { escapeHtml } from '../../lib/escape-html.js';
+} from '../../firebase/dailyPicks.js?v=159';
+import { buildFieldFilterOptions } from './filterOptions.js?v=159';
+import { renderListToolbarHtml } from './listLayoutToolbar.js?v=159';
+import { normalizeSearchText } from '../../lib/normalize-search.js?v=159';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
 import {
   navigate,
   mapPlaceMoveHref,
   getRouteFromHash,
   getPlaceFromHash,
   clearPlaceHash,
-} from '../../navigation/router.js';
-import { setPageHeaderSub } from '../../ui/page-header.js';
-import { nextFrame, waitForTransition } from '../../lib/transitions.js';
-import { swapViewPanels, resetViewSwap } from '../../ui/view-panel-swap.js';
+} from '../../navigation/router.js?v=159';
+import { setPageHeaderSub } from '../../ui/page-header.js?v=159';
+import { nextFrame, waitForTransition } from '../../lib/transitions.js?v=159';
+import { swapViewPanels, resetViewSwap } from '../../ui/view-panel-swap.js?v=159';
 
 export const DEFAULT_SORT_OPTIONS = [
   { id: 'alpha', label: 'Ordre alphabétique', shortLabel: 'A → Z' },
@@ -1582,7 +1582,7 @@ export function createListPageController(config) {
     });
 
     if (mapTabOptions) {
-      const { createCategoryMapTab } = await import('./category-map-tab.js');
+      const { createCategoryMapTab } = await import('./category-map-tab.js?v=159');
       categoryMapTab = createCategoryMapTab({
         ...mapTabOptions,
         categoryId,

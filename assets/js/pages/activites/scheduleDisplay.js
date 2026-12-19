@@ -1,7 +1,7 @@
-import { CalendarClock, Clock4 } from '../../vendor/lucide.mjs';
-import { renderLucideIcon } from '../../lib/lucide-icon.js';
-import { formatListItemPrice } from '../../lib/price-format.js';
-import { renderItemTagIconBadge } from '../../lib/item-tags.js';
+import { CalendarClock, Clock4 } from '../../vendor/lucide-subset.mjs?v=159';
+import { renderLucideIcon } from '../../lib/lucide-icon.js?v=159';
+import { formatListItemPrice } from '../../lib/price-format.js?v=159';
+import { renderItemTagIconBadge } from '../../lib/item-tags.js?v=159';
 
 const SCHEDULE_ICON = renderLucideIcon(CalendarClock, { strokeWidth: 2, width: 16, height: 16 });
 const LIMITED_DURATION_ICON = renderLucideIcon(Clock4, { strokeWidth: 2, width: 16, height: 16 });

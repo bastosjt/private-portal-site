@@ -1,6 +1,6 @@
-import { MODAL_DRAG_HANDLE_HTML } from '../lib/modal-drag-close.js';
+import { MODAL_DRAG_HANDLE_HTML } from '../lib/modal-drag-close.js?v=159';
 
-export { wireModalDragClose } from '../lib/modal-drag-close.js';
+export { wireModalDragClose } from '../lib/modal-drag-close.js?v=159';
 
 const MODAL_CLOSE_ICON = `
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -8,9 +8,9 @@ const MODAL_CLOSE_ICON = `
   </svg>
 `;
 
-import { getCategoryStatusLabels } from '../lib/category-status-labels.js';
-import { findCachedItemById } from '../data/appDataCache.js';
-import { openConfirmDeleteDialog } from './confirm-delete-dialog.js';
+import { getCategoryStatusLabels } from '../lib/category-status-labels.js?v=159';
+import { findCachedItemById } from '../data/appDataCache.js?v=159';
+import { openConfirmDeleteDialog } from './confirm-delete-dialog.js?v=159';
 
 export const DETAIL_MODAL_MS = 420;
 

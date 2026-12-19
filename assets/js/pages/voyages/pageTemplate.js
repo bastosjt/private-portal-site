@@ -1,9 +1,9 @@
-import { getCategoryById } from '../../config.js';
-import { renderListMapViewBlock } from '../shared/listMapSection.js';
+import { getCategoryById } from '../../config.js?v=159';
+import { renderListMapViewBlock } from '../shared/listMapSection.js?v=159';
 import {
   renderCategoryListPageView,
   renderListSection,
-} from '../shared/listPageTemplate.js';
+} from '../shared/listPageTemplate.js?v=159';
 
 const THEME = getCategoryById('travels')?.theme || 'blue';
 

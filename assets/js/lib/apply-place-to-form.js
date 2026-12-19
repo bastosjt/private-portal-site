@@ -1,19 +1,18 @@
-import { getPlaceAddressFieldName, getPlaceNameField, getPlaceSearchField } from './place-form-fields.js';
-import { buildGoogleMapsUrl, buildPlaceIdMapsUrl } from './google-maps-url.js';
-import { populatePriceRangeFields } from './form-price-field.js';
-import { updatePlaceNameFieldIcon } from './form-name-field.js';
-import { getFieldOptionLabel } from './custom-types.js';
+import { getPlaceAddressFieldName, getPlaceNameField, getPlaceSearchField } from './place-form-fields.js?v=159';
+import { buildGoogleMapsUrl, buildPlaceIdMapsUrl } from './google-maps-url.js?v=159';
+import { populatePriceRangeFields } from './form-price-field.js?v=159';
+import { updatePlaceNameFieldIcon } from './form-name-field.js?v=159';
+import { getFieldOptionLabel } from './custom-types.js?v=159';
 import {
   getPlaceSuggestionFieldNames,
   resolvePlaceGoogleFieldSuggestions,
   supportsPlaceFieldSuggestions,
-} from './place-google-type-mapping.js';
+} from './place-google-type-mapping.js?v=159';
 import {
   clearPlaceFieldSuggestions,
   showPlaceFieldSuggestions,
-} from '../ui/place-field-suggestions.js';
-import { setSelectFieldValue } from '../ui/select-custom.js';
-import { autoAssignTravelFromPlace } from './travel-match.js';
+} from '../ui/place-field-suggestions.js?v=159';
+import { setSelectFieldValue } from '../ui/select-custom.js?v=159';
 
 function shouldWriteField(el, onlyEmptyFields) {
   if (!el) return false;
@@ -147,6 +146,5 @@ export function applyPlaceToForm(form, category, place, {
   }
 
   form.dispatchEvent(new Event('input', { bubbles: true }));
-  autoAssignTravelFromPlace(form, category, enriched);
   return { ...enriched, appliedTypeValue };
 }

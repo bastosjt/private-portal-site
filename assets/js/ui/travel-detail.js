@@ -1,15 +1,15 @@
-import { getCategoryById } from '../config.js';
-import { devError } from '../lib/dev-log.js';
-import { fetchTravelDetailMedia, canLoadTravelPlacePhoto, getPlacePhotoMediaFromItem } from '../lib/google-place-photo.js';
-import { createPlaceDetailMediaLoader } from './place-detail-media-loader.js';
-import { updateItem, deleteItem } from '../firebase/firestore.js';
-import { syncCachedItemWrite } from '../data/appDataCache.js';
-import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js';
-import { renderTravelTypeIcon } from '../pages/voyages/IconsType.js';
-import { waitForTransition, nextFrame } from '../lib/transitions.js';
-import { lockScroll, unlockScroll } from '../lib/scroll-lock.js';
-import { escapeHtml } from '../lib/escape-html.js';
-import { getCategoryDoneToggleLabels } from '../lib/category-status-labels.js';
+import { getCategoryById } from '../config.js?v=159';
+import { devError } from '../lib/dev-log.js?v=159';
+import { fetchTravelDetailMedia, canLoadTravelPlacePhoto, getPlacePhotoMediaFromItem } from '../lib/google-place-photo.js?v=159';
+import { createPlaceDetailMediaLoader } from './place-detail-media-loader.js?v=159';
+import { updateItem, deleteItem } from '../firebase/firestore.js?v=159';
+import { syncCachedItemWrite } from '../data/appDataCache.js?v=159';
+import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js?v=159';
+import { renderTravelTypeIcon } from '../pages/voyages/IconsType.js?v=159';
+import { waitForTransition, nextFrame } from '../lib/transitions.js?v=159';
+import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { getCategoryDoneToggleLabels } from '../lib/category-status-labels.js?v=159';
 import {
   createDetailModalOverlay,
   DETAIL_MODAL_MS,
@@ -19,7 +19,7 @@ import {
   wrapDetailContentHtml,
   itemHasMapPin,
   confirmItemDeletion,
-} from './item-detail-shared.js';
+} from './item-detail-shared.js?v=159';
 import {
   createDetailListSelection,
   renderDetailBadge,
@@ -29,7 +29,7 @@ import {
   renderDetailMetaRow,
   revealDetailPlacePhoto,
   showDetailMediaIconFallback,
-} from './category-detail-layout.js';
+} from './category-detail-layout.js?v=159';
 
 const COLLECTION = 'travels';
 const ITEM_ID_ATTR = 'data-travel-id';

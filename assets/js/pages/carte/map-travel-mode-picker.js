@@ -1,8 +1,8 @@
-import { escapeHtml } from '../../lib/escape-html.js';
-import { getCategoryStatusLabels } from '../../lib/category-status-labels.js';
-import { renderNavIcon } from '../../lib/lucide-icon.js';
-import { lockScroll, unlockScroll } from '../../lib/scroll-lock.js';
-import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../../lib/modal-drag-close.js';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
+import { getCategoryStatusLabels } from '../../lib/category-status-labels.js?v=159';
+import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
+import { lockScroll, unlockScroll } from '../../lib/scroll-lock.js?v=159';
+import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../../lib/modal-drag-close.js?v=159';
 
 const TRAVEL_THEME = 'blue';
 const STATUS = getCategoryStatusLabels('travels');

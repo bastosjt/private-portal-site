@@ -1,21 +1,21 @@
-import { HOME_CATEGORIES, getCategoryById } from '../../config.js';
-import { findCachedItemById, getCachedItems } from '../../data/appDataCache.js';
-import { getFieldOptionLabel } from '../../lib/custom-types.js';
-import { escapeHtml } from '../../lib/escape-html.js';
-import { renderMapSearchEmptyHtml } from '../../lib/map-search-empty.js';
+import { HOME_CATEGORIES, getCategoryById } from '../../config.js?v=159';
+import { findCachedItemById, getCachedItems } from '../../data/appDataCache.js?v=159';
+import { getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
+import { renderMapSearchEmptyHtml } from '../../lib/map-search-empty.js?v=159';
 import {
   closeMapSearchResultsPanel,
   forceCloseMapSearchResultsPanel,
   openMapSearchResultsPanel,
   updateMapSearchResultsPanel,
-} from '../../lib/map-search-results-panel.js';
-import { getItemLocationLabel } from '../../lib/item-location.js';
-import { normalizeItemTags } from '../../lib/item-tags.js';
-import { renderNavIcon } from '../../lib/lucide-icon.js';
-import { normalizeSearchText } from '../../lib/normalize-search.js';
-import { getTravelLinkId, isTravelLinkedItem } from '../../lib/travel-link.js';
-import { renderMapMarkerTypeIcon } from '../carte/map-marker-images.js';
-import { renderTravelTypeIcon } from '../voyages/IconsType.js';
+} from '../../lib/map-search-results-panel.js?v=159';
+import { getItemLocationLabel } from '../../lib/item-location.js?v=159';
+import { normalizeItemTags } from '../../lib/item-tags.js?v=159';
+import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
+import { normalizeSearchText } from '../../lib/normalize-search.js?v=159';
+import { getTravelLinkId, isTravelLinkedItem } from '../../lib/travel-link.js?v=159';
+import { renderMapMarkerTypeIcon } from '../carte/map-marker-images.js?v=159';
+import { renderTravelTypeIcon } from '../voyages/IconsType.js?v=159';
 
 const MAX_RESULTS = 10;
 const SEARCH_DEBOUNCE_MS = 120;

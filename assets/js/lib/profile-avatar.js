@@ -1,7 +1,7 @@
-import { escapeHtml } from './escape-html.js';
-import { applyAnimalAvatarStyles } from './profile-animal.js';
-import { getProfileAnimalEntry } from './user-profile.js';
-import { renderNavIcon } from './lucide-icon.js';
+import { escapeHtml } from './escape-html.js?v=159';
+import { applyAnimalAvatarStyles } from './profile-animal.js?v=159';
+import { getProfileAnimalEntry } from './user-profile.js?v=159';
+import { renderNavIcon } from './lucide-icon.js?v=159';
 
 export function getInitialsFromEmail(email) {
   const name = email.split('@')[0] || '?';

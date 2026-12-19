@@ -1,5 +1,5 @@
-import { NAV_ITEMS } from '../config.js';
-import { EXPLORER_ROUTE, getRouteFromHash, navigate } from './router.js';
+import { NAV_ITEMS } from '../config.js?v=159';
+import { EXPLORER_ROUTE, getRouteFromHash, navigate } from './router.js?v=159';
 
 /** Routes catégories rattachées à l’onglet Explorer (bottom nav). */
 export const EXPLORER_CHILD_ROUTES = new Set(

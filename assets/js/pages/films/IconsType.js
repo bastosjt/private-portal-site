@@ -1,8 +1,8 @@
 /**
  * Icônes par type — clé = value du champ `type` (config.js movies.fields).
  */
-import { Film, TvMinimalPlay } from '../../vendor/lucide.mjs';
-import { createTypeIconRenderer } from '../shared/createTypeIconRenderer.js';
+import { Film, TvMinimalPlay } from '../../vendor/lucide-subset.mjs?v=159';
+import { createTypeIconRenderer } from '../shared/createTypeIconRenderer.js?v=159';
 
 const ICON_REGISTRY = {
   film: Film,

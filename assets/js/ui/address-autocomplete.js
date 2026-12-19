@@ -1,7 +1,6 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { devWarn } from '../lib/dev-log.js';
-import { searchAddresses } from '../lib/address-search.js';
-import { autoAssignTravelFromPlace } from '../lib/travel-match.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { devWarn } from '../lib/dev-log.js?v=159';
+import { searchAddresses } from '../lib/address-search.js?v=159';
 
 function getSuggestionMeta(suggestion) {
   const parts = [suggestion.postcode, suggestion.city, suggestion.country]
@@ -134,15 +133,6 @@ export function initAddressAutocomplete(input, { form, category, fills = {}, onS
     input.dataset.mapsUrl = suggestion.mapsUrl ?? '';
     applyFills(suggestion);
     closeList();
-    if (form && category) {
-      autoAssignTravelFromPlace(form, category, {
-        address: suggestion.label,
-        lat: suggestion.lat,
-        lng: suggestion.lng,
-        city: suggestion.city,
-        country: suggestion.country,
-      });
-    }
     onSelect?.(suggestion);
   }
 

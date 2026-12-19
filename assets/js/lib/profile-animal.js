@@ -2,10 +2,10 @@ export {
   PROFILE_ANIMALS,
   PROFILE_ANIMAL_COLORS,
   DEFAULT_PROFILE_COLOR,
-} from './profile-animal-data.js';
+} from './profile-animal-data.js?v=159';
 
-import { PROFILE_ANIMAL_COLORS, PROFILE_ANIMALS } from './profile-animal-data.js';
-import { getProfileAnimalEntry } from './user-profile.js';
+import { PROFILE_ANIMAL_COLORS, PROFILE_ANIMALS } from './profile-animal-data.js?v=159';
+import { getProfileAnimalEntry } from './user-profile.js?v=159';
 
 export function getProfileAnimalColorStyle(colorId) {
   return PROFILE_ANIMAL_COLORS.find((color) => color.id === colorId)
@@ -43,4 +43,4 @@ export {
   getProfileAnimalColor,
   getProfileAnimalEntry,
   setProfileAnimal,
-} from './user-profile.js';
+} from './user-profile.js?v=159';

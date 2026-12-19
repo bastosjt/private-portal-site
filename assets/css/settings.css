@@ -8,8 +8,8 @@
   transform: translate3d(0, 0, 0);
   opacity: 1;
   transition:
-    opacity var(--duration-page) var(--ease-out-expo),
-    transform var(--duration-page) var(--ease-out-expo);
+    opacity 0.42s var(--ease-premium),
+    transform 0.42s var(--ease-premium);
 }
 
 @media (max-width: 639px) {
@@ -31,7 +31,8 @@
 
 .settings-page.is-view-entering {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: scale(0.978);
+  transform-origin: 50% 12%;
   transition: none;
 }
 

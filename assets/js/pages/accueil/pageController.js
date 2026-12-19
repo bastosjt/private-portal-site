@@ -1,45 +1,45 @@
-import { BASE_THEME, COUPLE_START_DATE, MAP_THEME, getCategoryById, getUserDisplayName } from '../../config.js';
+import { BASE_THEME, COUPLE_START_DATE, MAP_THEME, getCategoryById, getUserDisplayName } from '../../config.js?v=159';
 import {
   ensurePrefetch,
   findCachedItemById,
   getNearestMapPlacesFromCache,
   countGeolocatedPlacesFromCache,
-} from '../../data/appDataCache.js';
-import { getUserLocationLngLat, onUserLocationChange } from '../../lib/user-location.js';
-import { MAP_FALLBACK_CENTER } from '../carte/map-markers.js';
-import { initCustomOptions, getFieldOptionLabel } from '../../lib/custom-types.js';
-import { animateCount, animateCountElements } from '../../lib/animate-count.js';
-import { escapeHtml } from '../../lib/escape-html.js';
-import { renderNavIcon } from '../../lib/lucide-icon.js';
+} from '../../data/appDataCache.js?v=159';
+import { getUserLocationLngLat, onUserLocationChange } from '../../lib/user-location.js?v=159';
+import { MAP_FALLBACK_CENTER } from '../carte/map-markers.js?v=159';
+import { initCustomOptions, getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
+import { animateCount, animateCountElements } from '../../lib/animate-count.js?v=159';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
+import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
 import {
   mapPlaceHref,
   mapPlaceMoveHref,
   getRouteFromHash,
   getPlaceFromHash,
   clearPlaceHash,
-} from '../../navigation/router.js';
-import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js';
-import { initAddItem } from '../../ui/add-item.js';
-import { sidebarIcon } from '../../ui/sidebar.js';
-import { warmMapForApp } from '../carte/map-warmup.js';
+} from '../../navigation/router.js?v=159';
+import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js?v=159';
+import { initAddItem } from '../../ui/add-item.js?v=159';
+import { sidebarIcon } from '../../ui/sidebar.js?v=159';
+import { warmMapForApp } from '../carte/map-warmup.js?v=159';
 import {
   destroyHomeMapPreview,
   initHomeMapPreview,
   isHomeMapPreviewActive,
   syncHomeMapPreview,
-} from './home-map-preview.js';
-import { destroyDaysStoryLoveHearts, initDaysStoryLoveHearts } from './days-story-love.js';
-import { renderExplorerSection } from '../../ui/explorer-section.js';
-import { setPageHeaderSub, setPageHeaderTitle } from '../../ui/page-header.js';
-import { renderActivityTypeIcon } from '../activites/IconsType.js';
+} from './home-map-preview.js?v=159';
+import { destroyDaysStoryLoveHearts, initDaysStoryLoveHearts } from './days-story-love.js?v=159';
+import { renderExplorerSection } from '../../ui/explorer-section.js?v=159';
+import { setPageHeaderSub, setPageHeaderTitle } from '../../ui/page-header.js?v=159';
+import { renderActivityTypeIcon } from '../activites/IconsType.js?v=159';
 import {
   renderActivityListTypeIcon,
   renderTravelListTypeIcon,
-} from '../activites/scheduleDisplay.js';
-import { renderRestaurantTypeIcon } from '../restaurants/IconsType.js';
-import { renderTravelTypeIcon } from '../voyages/IconsType.js';
-import { renderTaggedListTypeIcon } from '../../lib/item-tags.js';
-import { getDisplayNameForUid, getPartnerUid } from '../../lib/user-profile.js';
+} from '../activites/scheduleDisplay.js?v=159';
+import { renderRestaurantTypeIcon } from '../restaurants/IconsType.js?v=159';
+import { renderTravelTypeIcon } from '../voyages/IconsType.js?v=159';
+import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=159';
+import { getDisplayNameForUid, getPartnerUid } from '../../lib/user-profile.js?v=159';
 
 const HOME_DETAIL_CATEGORIES = ['activities', 'restaurants', 'movies', 'travels', 'wishlist', 'decorations'];
 const HOME_COUNT_ANIM = { stagger: 48, duration: 980 };

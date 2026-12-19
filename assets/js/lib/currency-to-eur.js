@@ -1,5 +1,5 @@
-import { devWarn } from './dev-log.js';
-import { trackApiRequest } from './api-usage-tracker.js';
+import { devWarn } from './dev-log.js?v=159';
+import { trackApiRequest } from './api-usage-tracker.js?v=159';
 
 const FRANKFURTER_URL = 'https://api.frankfurter.dev/v1/latest';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;

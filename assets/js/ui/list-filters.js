@@ -1,7 +1,7 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { nextFrame, waitForTransition } from '../lib/transitions.js';
-import { lockScroll, unlockScroll } from '../lib/scroll-lock.js';
-import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { nextFrame, waitForTransition } from '../lib/transitions.js?v=159';
+import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
+import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js?v=159';
 
 const MODAL_MS = 420;
 

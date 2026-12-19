@@ -1,5 +1,5 @@
-import { sanitizeHttpsUrl } from './safe-url.js';
-import { buildGoogleMapsUrl } from './google-maps-url.js';
+import { sanitizeHttpsUrl } from './safe-url.js?v=159';
+import { buildGoogleMapsUrl } from './google-maps-url.js?v=159';
 
 export function getItemLocationLabel(categoryId, item) {
   if (!item) return '';

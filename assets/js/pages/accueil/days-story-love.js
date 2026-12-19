@@ -1,4 +1,4 @@
-import { createLoveHeartsController } from '../../lib/love-hearts.js';
+import { createLoveHeartsController } from '../../lib/love-hearts.js?v=159';
 
 let daysStoryLoveController = null;
 

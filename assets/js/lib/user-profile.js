@@ -1,13 +1,13 @@
-import { DEFAULT_APP_THEME, normalizeAppTheme } from '../config.js';
-import { fetchAllUserProfiles, upsertUserProfile } from '../firebase/userProfiles.js';
-import { devWarn } from '../lib/dev-log.js';
+import { DEFAULT_APP_THEME, normalizeAppTheme } from '../config.js?v=159';
+import { fetchAllUserProfiles, upsertUserProfile } from '../firebase/userProfiles.js?v=159';
+import { devWarn } from '../lib/dev-log.js?v=159';
 import {
   DEFAULT_PROFILE_COLOR,
   PROFILE_ANIMAL_COLORS,
   PROFILE_ANIMALS,
   VALID_ANIMAL_IDS,
   VALID_COLOR_IDS,
-} from './profile-animal-data.js';
+} from './profile-animal-data.js?v=159';
 
 /** Prénoms par défaut — clé = uid Firebase */
 export const USER_DISPLAY_NAMES = {

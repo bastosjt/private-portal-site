@@ -1,7 +1,7 @@
 import {
   createCategoryStatusFilterOptions,
   getCategoryStatusLabels,
-} from '../../lib/category-status-labels.js';
+} from '../../lib/category-status-labels.js?v=159';
 
 export function createTodoListPageStatus(categoryId) {
   return {

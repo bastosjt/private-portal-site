@@ -1,4 +1,4 @@
-import { createElement } from '../vendor/lucide.mjs';
+import { createElement } from '../vendor/lucide-subset.mjs?v=159';
 import {
   ArrowLeft,
   ChevronLeft,
@@ -44,7 +44,7 @@ import {
   Palette,
   Worm,
   X,
-} from '../vendor/lucide.mjs';
+} from '../vendor/lucide-subset.mjs?v=159';
 
 /** Rend une icône Lucide en HTML string (pour innerHTML / templates). */
 export function renderLucideIcon(Icon, { strokeWidth = 2, width, height, ...attrs } = {}) {

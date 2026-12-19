@@ -1,5 +1,5 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { devError } from '../lib/dev-log.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { devError } from '../lib/dev-log.js?v=159';
 import {
   ADD_OPTION_VALUE,
   addCustomOption,
@@ -8,9 +8,9 @@ import {
   getStorageKey,
   makeUniqueValue,
   slugifyLabel,
-} from '../lib/custom-types.js';
-import { formatOptionLabel, sortOptionsByLabel } from '../lib/options-labels.js';
-import { PLACEHOLDER_OPTION_VALUE } from './select-custom.js';
+} from '../lib/custom-types.js?v=159';
+import { formatOptionLabel, sortOptionsByLabel } from '../lib/options-labels.js?v=159';
+import { PLACEHOLDER_OPTION_VALUE } from './select-custom.js?v=159';
 
 function getMergedOptions(categoryId, field, extra = []) {
   const options = getCategoryFieldOptions(categoryId, field.name);

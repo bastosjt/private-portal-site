@@ -1,10 +1,10 @@
-import { getCategoryById } from '../../config.js';
-import { renderAuthorListViewBlock } from '../shared/listMapSection.js';
+import { getCategoryById } from '../../config.js?v=159';
+import { renderAuthorListViewBlock } from '../shared/listMapSection.js?v=159';
 import {
   renderCategoryListPageView,
   renderListSection,
-} from '../shared/listPageTemplate.js';
-import { createWishlistPageDom } from '../shared/listPageDom.js';
+} from '../shared/listPageTemplate.js?v=159';
+import { createWishlistPageDom } from '../shared/listPageDom.js?v=159';
 
 const THEME = getCategoryById('decorations')?.theme || 'nature';
 const dom = createWishlistPageDom('decorations');

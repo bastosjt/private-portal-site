@@ -1,6 +1,6 @@
-import { updateItem } from '../firebase/firestore.js';
-import { patchCachedItem } from '../data/appDataCache.js';
-import { devWarn } from './dev-log.js';
+import { updateItem } from '../firebase/firestore.js?v=159';
+import { patchCachedItem } from '../data/appDataCache.js?v=159';
+import { devWarn } from './dev-log.js?v=159';
 
 export function getItemPlacePhotoName(item) {
   return item?.placePhotoName?.trim() || null;

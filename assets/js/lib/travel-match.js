@@ -1,9 +1,9 @@
-import { getCachedItems } from '../data/appDataCache.js';
-import { getStraightLineDistanceKm } from './geo-utils.js';
-import { normalizeSearchText } from './normalize-search.js';
-import { getActiveTravelId } from './space-settings.js';
-import { PLACE_TRAVEL_FIELD } from './place-form-fields.js';
-import { setSelectFieldValue, PLACEHOLDER_OPTION_VALUE } from '../ui/select-custom.js';
+import { getCachedItems } from '../data/appDataCache.js?v=159';
+import { getStraightLineDistanceKm } from './geo-utils.js?v=159';
+import { normalizeSearchText } from './normalize-search.js?v=159';
+import { getActiveTravelId } from './space-settings.js?v=159';
+import { PLACE_TRAVEL_FIELD } from './place-form-fields.js?v=159';
+import { setSelectFieldValue, PLACEHOLDER_OPTION_VALUE } from '../ui/select-custom.js?v=159';
 
 /** Rayon max (km) pour lier automatiquement une activité / un restaurant à un voyage. */
 export const TRAVEL_AUTO_LINK_RADIUS_KM = 1;

@@ -1,5 +1,5 @@
-import { getFieldOptionLabel, getCategoryFieldOptions } from '../../lib/custom-types.js';
-import { sortOptionsByLabel } from '../../lib/options-labels.js';
+import { getFieldOptionLabel, getCategoryFieldOptions } from '../../lib/custom-types.js?v=159';
+import { sortOptionsByLabel } from '../../lib/options-labels.js?v=159';
 
 export function buildFieldFilterOptions({
   items,

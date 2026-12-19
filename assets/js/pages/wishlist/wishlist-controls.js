@@ -1,4 +1,4 @@
-import { escapeHtml } from '../../lib/escape-html.js';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
 
 function buildOptionsSignature(options) {
   return options.map((opt) => `${opt.value}:${opt.label}:${opt.ariaLabel || ''}`).join('|');

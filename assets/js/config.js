@@ -6,7 +6,7 @@ import {
   createTravelLocationField,
   PLACE_PRICE_FIELD,
   PLACE_TRAVEL_FIELD,
-} from './lib/place-form-fields.js';
+} from './lib/place-form-fields.js?v=159';
 
 export {
   createPlaceAddressField,
@@ -19,7 +19,7 @@ export {
   isPlaceLinkedAddressField,
   PLACE_PRICE_FIELD,
   PLACE_TRAVEL_FIELD,
-} from './lib/place-form-fields.js';
+} from './lib/place-form-fields.js?v=159';
 
 export const COUPLE_START_DATE = '2026-06-27';
 
@@ -38,7 +38,7 @@ export function renderVersionBadgeHtml(version = APP_VERSION) {
 export {
   USER_DISPLAY_NAMES,
   getUserDisplayName,
-} from './lib/user-profile.js';
+} from './lib/user-profile.js?v=159';
 
 /** Thème de l'espace et paramètres */
 export const BASE_THEME = 'base';

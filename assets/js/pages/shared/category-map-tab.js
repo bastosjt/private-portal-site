@@ -1,10 +1,10 @@
-import { findCachedItemById, formatPlaceDistanceKm } from '../../data/appDataCache.js';
-import { isTravelLinkedItem } from '../../lib/travel-link.js';
-import { escapeHtml } from '../../lib/escape-html.js';
-import { getStraightLineDistanceKm } from '../../lib/geo-utils.js';
-import { getMapLibre, waitForContainerSize } from '../../lib/map-bootstrap.js';
-import { getOurSpaceMapStyle } from '../carte/map-style.js';
-import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js';
+import { findCachedItemById, formatPlaceDistanceKm } from '../../data/appDataCache.js?v=159';
+import { isTravelLinkedItem } from '../../lib/travel-link.js?v=159';
+import { escapeHtml } from '../../lib/escape-html.js?v=159';
+import { getStraightLineDistanceKm } from '../../lib/geo-utils.js?v=159';
+import { ensureMapLibre, getMapLibre, waitForContainerSize } from '../../lib/map-bootstrap.js?v=159';
+import { getOurSpaceMapStyle } from '../carte/map-style.js?v=159';
+import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js?v=159';
 import {
   fitMapToLocalArea,
   fitMapToVisibleMarkers,
@@ -15,19 +15,19 @@ import {
   setMapMarkerClickHandler,
   setMapMarkerFilters,
   setSelectedMapMarker,
-} from '../carte/map-markers.js';
+} from '../carte/map-markers.js?v=159';
 import {
   clearMapUserLocationLayer,
   destroyMapUserLocationLayer,
   syncMapUserLocationLayer,
-} from '../carte/map-user-location.js';
+} from '../carte/map-user-location.js?v=159';
 import {
   getGeolocationUserMessage,
   getUserLocationLngLat,
   isUserLocationEnabled,
   onUserLocationChange,
   requestUserLocationUpdate,
-} from '../../lib/user-location.js';
+} from '../../lib/user-location.js?v=159';
 
 const MAP_PADDING = { top: 48, bottom: 64, left: 40, right: 40 };
 const MARKER_FOCUS_ZOOM = 15;
@@ -343,8 +343,8 @@ export function createCategoryMapTab({
     const container = document.getElementById(canvasId);
     if (!container || token !== initToken) return;
 
-    const maplibregl = getMapLibre();
-    if (!maplibregl) return;
+    const maplibregl = await ensureMapLibre();
+    if (!maplibregl || token !== initToken || !document.getElementById(canvasId)) return;
 
     await waitForContainerSize(container);
     if (token !== initToken || !document.getElementById(canvasId)) return;

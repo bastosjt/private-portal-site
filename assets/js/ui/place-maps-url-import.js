@@ -1,14 +1,14 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { devWarn } from '../lib/dev-log.js';
-import { sanitizeHttpsUrl } from '../lib/safe-url.js';
-import { applyPlaceToForm } from '../lib/apply-place-to-form.js';
-import { fetchPlaceFromMapsUrl, MapsUrlImportError } from '../lib/google-maps-place-import.js';
-import { isGooglePlacesConfigured } from '../lib/google-places-config.js';
-import { isGoogleMapsUrl } from '../lib/google-maps-url-parse.js';
-import { renderPlaceTypeIconHtml } from '../lib/form-name-field.js';
-import { getItemLocationLabel } from '../lib/item-location.js';
-import { formatItemPrice, hasItemPrice } from '../lib/price-format.js';
-import { mountUrlImportProgress, replaceUrlImportContent } from './url-import-progress.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { devWarn } from '../lib/dev-log.js?v=159';
+import { sanitizeHttpsUrl } from '../lib/safe-url.js?v=159';
+import { applyPlaceToForm } from '../lib/apply-place-to-form.js?v=159';
+import { fetchPlaceFromMapsUrl, MapsUrlImportError } from '../lib/google-maps-place-import.js?v=159';
+import { isGooglePlacesConfigured } from '../lib/google-places-config.js?v=159';
+import { isGoogleMapsUrl } from '../lib/google-maps-url-parse.js?v=159';
+import { renderPlaceTypeIconHtml } from '../lib/form-name-field.js?v=159';
+import { getItemLocationLabel } from '../lib/item-location.js?v=159';
+import { formatItemPrice, hasItemPrice } from '../lib/price-format.js?v=159';
+import { mountUrlImportProgress, replaceUrlImportContent } from './url-import-progress.js?v=159';
 
 const MAPS_IMPORT_STEPS = ['Analyse du lien…', 'Résolution du lieu…', 'Import…'];
 const importStepControllers = new WeakMap();

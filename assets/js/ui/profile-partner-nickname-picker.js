@@ -1,15 +1,15 @@
-import { escapeHtml } from '../lib/escape-html.js';
-import { SETTINGS_THEME } from '../config.js';
+import { escapeHtml } from '../lib/escape-html.js?v=159';
+import { SETTINGS_THEME } from '../config.js?v=159';
 import {
   DEFAULT_PARTNER_NICKNAME_LABEL,
   getDisplayNameForUid,
   getPartnerNickname,
   getPartnerUid,
   setPartnerNickname,
-} from '../lib/user-profile.js';
-import { renderNavIcon } from '../lib/lucide-icon.js';
-import { lockScroll, unlockScroll } from '../lib/scroll-lock.js';
-import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js';
+} from '../lib/user-profile.js?v=159';
+import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
+import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
+import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js?v=159';
 
 function renderFormHtml({ partnerName, nickname }) {
   return `

@@ -1,5 +1,5 @@
-import { db } from './config.js';
-import { devWarn, devError } from '../lib/dev-log.js';
+import { db } from './config.js?v=159';
+import { devWarn, devError } from '../lib/dev-log.js?v=159';
 import {
   doc,
   getDoc,
