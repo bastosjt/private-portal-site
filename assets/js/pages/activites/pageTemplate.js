@@ -1,11 +1,8 @@
-import { renderMapCategoryListPageView } from '../shared/categoryListPageTemplate.js';
+import { renderListOnlyCategoryPageView } from '../shared/categoryListPageTemplate.js';
 
-export const ACTIVITIES_VIEW_HTML = renderMapCategoryListPageView({
+export const ACTIVITIES_VIEW_HTML = renderListOnlyCategoryPageView({
   categoryId: 'activities',
   prefix: 'activities',
   themeFallback: 'cyan',
   listHeading: 'Toutes nos idées',
-  mapAriaLabel: 'Carte des activités',
-  fitAllAriaLabel: 'Voir toutes les activités',
-  emptyHint: 'Ajoutez une adresse à vos activités pour les voir ici.',
 });

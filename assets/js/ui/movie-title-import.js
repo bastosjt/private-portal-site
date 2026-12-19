@@ -2,7 +2,7 @@ import { escapeHtml } from '../lib/escape-html.js';
 import { buildTmdbPosterUrl } from '../lib/tmdb-poster.js';
 import { getFieldOptionLabel } from '../lib/custom-types.js';
 import { renderMovieTypeIcon } from '../pages/films/IconsType.js';
-import { mountUrlImportProgress } from './url-import-progress.js';
+import { mountUrlImportProgress, replaceUrlImportContent } from './url-import-progress.js';
 
 const MOVIE_IMPORT_STEPS = ['Recherche…', 'Métadonnées…', 'Import…'];
 const importStepControllers = new WeakMap();
@@ -146,11 +146,10 @@ export function renderMovieImportPreview(fieldWrap, inputWrap, metadata, {
   const yearLabel = metadata.year?.trim() || '';
 
   setFieldState(fieldWrap, inputWrap, 'success');
-  feedbackEl.dataset.state = 'success';
   feedbackEl.setAttribute('aria-hidden', 'false');
   setPreviewMeta(feedbackEl, metadata);
 
-  feedbackEl.innerHTML = `
+  replaceUrlImportContent(feedbackEl, `
     <span class="url-import-preview__kicker">${escapeHtml(getImportKicker(metadata.typeValue))}</span>
     <div class="url-import-preview__inner url-import-preview__inner--success">
       ${renderPosterSlot(metadata)}
@@ -167,7 +166,8 @@ export function renderMovieImportPreview(fieldWrap, inputWrap, metadata, {
         <p class="url-import-preview__title" title="${escapeHtml(title)}">${escapeHtml(title)}</p>
       </div>
     </div>
-  `;
+  `);
+  feedbackEl.dataset.state = 'success';
   feedbackEl.classList.add('is-visible');
 
   if (notifyDraft) {

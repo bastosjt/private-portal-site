@@ -29,9 +29,15 @@ import { buildFieldFilterOptions } from './filterOptions.js';
 import { renderListToolbarHtml } from './listLayoutToolbar.js';
 import { normalizeSearchText } from '../../lib/normalize-search.js';
 import { escapeHtml } from '../../lib/escape-html.js';
-import { navigate, mapPlaceMoveHref } from '../../navigation/router.js';
+import {
+  navigate,
+  mapPlaceMoveHref,
+  getRouteFromHash,
+  getPlaceFromHash,
+  clearPlaceHash,
+} from '../../navigation/router.js';
 import { setPageHeaderSub } from '../../ui/page-header.js';
-import { nextFrame } from '../../lib/transitions.js';
+import { nextFrame, waitForTransition } from '../../lib/transitions.js';
 import { swapViewPanels, resetViewSwap } from '../../ui/view-panel-swap.js';
 
 export const DEFAULT_SORT_OPTIONS = [
@@ -132,6 +138,7 @@ export function createListPageController(config) {
   let activeFilters = { ...filterDefaults };
   let searchQuery = '';
   let listHasAnimated = false;
+  let filterContentToken = 0;
   let addItemModal = null;
   let detailModal = null;
   let filterModal = null;
@@ -190,6 +197,7 @@ export function createListPageController(config) {
   function filtersAreActive() {
     if (searchQuery.trim()) return true;
     if (activeFilters.status !== 'all' && !filterBadgeExcludeKeys.includes('status')) return true;
+    if ('progress' in filterDefaults && activeFilters.progress && activeFilters.progress !== 'all') return true;
     return filterFieldKeys.some((key) => (activeFilters[key]?.length || 0) > 0);
   }
 
@@ -211,6 +219,9 @@ export function createListPageController(config) {
       sort: currentSort,
       layout: listLayoutMode,
     };
+    if ('progress' in filterDefaults) {
+      state.progress = activeFilters.progress || filterDefaults.progress || 'all';
+    }
     for (const key of filterFieldKeys) {
       state[key] = activeFilters[key] || [];
     }
@@ -228,6 +239,12 @@ export function createListPageController(config) {
       result = result.filter((item) => !item.done);
     } else if (status === 'done') {
       result = result.filter((item) => item.done);
+    }
+
+    if ('progress' in filterDefaults) {
+      const progress = activeFilters.progress ?? filterDefaults.progress;
+      if (progress === 'todo') result = result.filter((item) => !item.done);
+      else if (progress === 'done') result = result.filter((item) => item.done);
     }
 
     return result.filter((item) => {
@@ -344,6 +361,22 @@ export function createListPageController(config) {
     return panel ? document.getElementById(panel.panelId) : null;
   }
 
+  function syncAuthorPanelState() {
+    if (!authorPanels) return;
+
+    const activeStatus = activeFilters.status;
+    resetViewSwap(getListViewportEl());
+
+    for (const status of Object.keys(authorPanels)) {
+      const el = getAuthorPanelEl(status);
+      if (!el) continue;
+      const isActive = status === activeStatus;
+      el.classList.toggle('is-active', isActive);
+      el.toggleAttribute('hidden', !isActive);
+      el.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+    }
+  }
+
   function sortItems(items, sortId = currentSort) {
     const copy = [...items];
 
@@ -365,9 +398,39 @@ export function createListPageController(config) {
 
     toolbar.innerHTML = renderListToolbarHtml({
       filterAriaLabel: labels.filterToolbarAria,
+      quickFilterLabel: labels.statusDone,
       escapeHtml,
     });
     syncListLayoutUi();
+    syncQuickFilterButton();
+  }
+
+  function getDoneFilterKey() {
+    return 'progress' in filterDefaults ? 'progress' : 'status';
+  }
+
+  function syncQuickFilterButton() {
+    const btn = document.getElementById('act-quick-filter-btn');
+    if (!btn) return;
+    const key = getDoneFilterKey();
+    const showingDone = (activeFilters[key] || filterDefaults[key]) === 'done';
+    const doneLabel = labels.statusDone || 'Terminés';
+    btn.classList.toggle('is-active', showingDone);
+    btn.setAttribute('aria-pressed', showingDone ? 'true' : 'false');
+    btn.setAttribute(
+      'aria-label',
+      showingDone ? 'Revenir aux éléments en cours' : `Afficher : ${doneLabel}`,
+    );
+  }
+
+  function toggleQuickDoneFilter() {
+    const key = getDoneFilterKey();
+    const current = activeFilters[key] || filterDefaults[key] || 'todo';
+    const next = current === 'done' ? (filterDefaults[key] || 'todo') : 'done';
+    if (next === current) return;
+    activeFilters = { ...activeFilters, [key]: next };
+    refreshListView({ animateFilterChange: true });
+    persistListSettings();
   }
 
   function syncListLayoutButtons() {
@@ -418,9 +481,29 @@ export function createListPageController(config) {
     const outgoing = document.getElementById(layoutCtx.panels[previousMode].panelId);
     const incoming = document.getElementById(layoutCtx.panels[mode].panelId);
     const token = ++layoutSwapToken;
-    const shouldAnimate = listViewMode === 'list' && outgoing && incoming;
+    const shouldAnimate = listViewMode === 'list' && outgoing && incoming && !renderListGroups;
 
-    refreshActiveLayoutLists();
+    if (renderListGroups) {
+      outgoing?.querySelectorAll('.act-list-group[data-group-id]').forEach((group) => {
+        const twin = incoming?.querySelector(
+          `.act-list-group[data-group-id="${CSS.escape(group.dataset.groupId)}"]`,
+        );
+        if (!twin) return;
+        const collapsed = group.classList.contains('is-collapsed');
+        twin.classList.toggle('is-collapsed', collapsed);
+        twin.querySelectorAll('[data-group-toggle]').forEach((btn) => {
+          btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        });
+        const panel = twin.querySelector('.act-list-group-items');
+        if (!panel) return;
+        panel._travelReveal?.cancel();
+        panel.style.height = '';
+        panel.inert = collapsed;
+        panel.setAttribute('aria-hidden', collapsed ? 'true' : 'false');
+      });
+    } else {
+      refreshActiveLayoutLists();
+    }
 
     if (!shouldAnimate) {
       await swapViewPanels({
@@ -588,13 +671,16 @@ export function createListPageController(config) {
       currentSort = settings.sort;
     }
 
-    const nextFilters = { status: 'all' };
+    const nextFilters = { ...filterDefaults };
     for (const key of filterFieldKeys) {
       nextFilters[key] = settings[key] || [];
     }
-    nextFilters.status = statusFilterOptions.some((opt) => opt.value === settings.status)
-      ? settings.status
-      : (filterDefaults.status ?? 'all');
+    if (statusFilterOptions.some((opt) => opt.value === settings.status)) {
+      nextFilters.status = settings.status;
+    }
+    if ('progress' in filterDefaults && ['all', 'todo', 'done'].includes(settings.progress)) {
+      nextFilters.progress = settings.progress;
+    }
 
     activeFilters = nextFilters;
 
@@ -606,7 +692,7 @@ export function createListPageController(config) {
       listLayoutMode = settings.layout;
     }
 
-    refreshListView();
+    refreshListView({ animateFilterChange: true });
     persistListSettings();
   }
 
@@ -614,7 +700,7 @@ export function createListPageController(config) {
     currentSort = 'alpha';
     activeFilters = { ...filterDefaults };
     searchQuery = '';
-    refreshListView();
+    refreshListView({ animateFilterChange: true });
     persistListSettings();
   }
 
@@ -688,6 +774,7 @@ export function createListPageController(config) {
     saveListPreferences(currentUserUid, categoryId, {
       ...getFilterState(),
       search: searchQuery,
+      statusDefaultVersion: 2,
     });
   }
 
@@ -699,13 +786,17 @@ export function createListPageController(config) {
       currentSort = saved.sort;
     }
 
-    const nextFilters = { status: 'all' };
+    const nextFilters = { ...filterDefaults };
     for (const key of filterFieldKeys) {
       nextFilters[key] = Array.isArray(saved[key]) ? saved[key] : [];
     }
-    nextFilters.status = statusFilterOptions.some((opt) => opt.value === saved.status)
-      ? saved.status
-      : (filterDefaults.status ?? 'all');
+    const migratePendingDefault = filterDefaults.status === 'todo' && saved.statusDefaultVersion !== 2;
+    if (!migratePendingDefault && statusFilterOptions.some((opt) => opt.value === saved.status)) {
+      nextFilters.status = saved.status;
+    }
+    if ('progress' in filterDefaults && ['all', 'todo', 'done'].includes(saved.progress)) {
+      nextFilters.progress = saved.progress;
+    }
 
     activeFilters = nextFilters;
 
@@ -718,10 +809,21 @@ export function createListPageController(config) {
     }
   }
 
-  function refreshListView({ skipControlsSync = false, renderAllAuthorPanels = false } = {}) {
-    filterModal?.updateTriggerBadge();
-    if (!skipControlsSync) listControls?.sync?.();
+  function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
 
+  function getVisibleFilterListEls() {
+    return getListElements().filter((listEl) => listEl.getClientRects().length > 0);
+  }
+
+  function clearFilterMotionClasses() {
+    for (const listEl of getListElements()) {
+      listEl.classList.remove('is-filter-motion', 'is-filter-leaving', 'is-filter-preparing');
+    }
+  }
+
+  function renderFilteredLists({ renderAllAuthorPanels = false } = {}) {
     if (authorPanels) {
       const animate = !listHasAnimated;
       const activeStatus = activeFilters.status;
@@ -736,6 +838,7 @@ export function createListPageController(config) {
         }
       }
       listHasAnimated = true;
+      if (!renderAllAuthorPanels) syncAuthorPanelState();
       syncListLayoutUi();
       syncViewportLayoutAfterListChange();
       updateListSub(getFilteredItems().length);
@@ -756,6 +859,60 @@ export function createListPageController(config) {
       categoryMapTab?.sync(getFilterState());
       syncMapPanelLayout();
     }
+  }
+
+  async function swapFilteredContent({ renderAllAuthorPanels = false } = {}) {
+    const token = ++filterContentToken;
+    const reduceMotion = prefersReducedMotion();
+    const lists = getVisibleFilterListEls();
+
+    clearFilterMotionClasses();
+
+    if (!lists.length) {
+      renderFilteredLists({ renderAllAuthorPanels });
+      return;
+    }
+
+    for (const listEl of lists) {
+      listEl.classList.add('is-filter-motion', 'is-filter-leaving');
+    }
+
+    await waitForTransition(lists[0], reduceMotion ? 200 : 200);
+    if (token !== filterContentToken) return;
+
+    renderFilteredLists({ renderAllAuthorPanels });
+
+    const incoming = getVisibleFilterListEls();
+    for (const listEl of incoming) {
+      listEl.classList.remove('is-filter-leaving');
+      listEl.classList.add('is-filter-motion', 'is-filter-preparing');
+    }
+
+    await nextFrame();
+    if (token !== filterContentToken) return;
+
+    for (const listEl of incoming) {
+      listEl.classList.remove('is-filter-preparing');
+    }
+
+    await waitForTransition(incoming[0], reduceMotion ? 200 : 280);
+    if (token !== filterContentToken) return;
+    clearFilterMotionClasses();
+  }
+
+  function refreshListView({ skipControlsSync = false, renderAllAuthorPanels = false, animateFilterChange = false } = {}) {
+    filterModal?.updateTriggerBadge();
+    syncQuickFilterButton();
+    if (!skipControlsSync) listControls?.sync?.();
+
+    if (animateFilterChange && listHasAnimated) {
+      void swapFilteredContent({ renderAllAuthorPanels });
+      return;
+    }
+
+    filterContentToken += 1;
+    clearFilterMotionClasses();
+    renderFilteredLists({ renderAllAuthorPanels });
   }
 
   function findItemById(id) {
@@ -977,7 +1134,7 @@ export function createListPageController(config) {
         <li class="act-list-empty">
           ${renderEmptyStateHtml({
             iconHtml: sidebarIcon(sidebarIconKey),
-            description: filtersActive && hasAny ? labels.emptyFiltered : labels.emptyNone,
+            description: filtersActive && hasAnyForPanel ? labels.emptyFiltered : labels.emptyNone,
             ctaHtml,
           })}
         </li>
@@ -1029,11 +1186,13 @@ export function createListPageController(config) {
             : `<div class="act-list-group-head"><span class="act-list-group-label">${escapeHtml(group.label)}</span></div>`;
 
         const groupClass = group.groupClass ? ` ${group.groupClass}` : '';
+        const travelGroup = group.groupClass?.includes('act-list-group--travel');
+        const itemsHidden = collapsed && !travelGroup;
 
         return `
           <li class="act-list-group${groupClass}${collapsed ? ' is-collapsed' : ''}" data-group-id="${escapeHtml(group.id)}">
             ${headMarkup}
-            <ul class="act-list-group-items"${collapsed ? ' hidden' : ''}>
+            <ul class="act-list-group-items"${itemsHidden ? ' hidden' : ''}${travelGroup && collapsed ? ' inert aria-hidden="true"' : ''}>
               ${groupItems}
             </ul>
           </li>
@@ -1114,13 +1273,7 @@ export function createListPageController(config) {
 
       updateHeader(allItems);
 
-      if (renderListGroups && activeFilters.status === 'all') {
-        refreshListView();
-        updatePickCard();
-        return;
-      }
-
-      if (activeFilters.status !== 'all') {
+      if (renderListGroups || activeFilters.status !== 'all') {
         refreshListView();
         updatePickCard();
         return;
@@ -1184,6 +1337,10 @@ export function createListPageController(config) {
       filterModal?.open();
     }, { signal });
 
+    document.getElementById('act-quick-filter-btn')?.addEventListener('click', () => {
+      toggleQuickDoneFilter();
+    }, { signal });
+
     document.getElementById('act-layout-list-btn')?.addEventListener('click', () => {
       setListLayoutMode('list');
     }, { signal });
@@ -1191,6 +1348,43 @@ export function createListPageController(config) {
     document.getElementById('act-layout-grid-btn')?.addEventListener('click', () => {
       setListLayoutMode('grid');
     }, { signal });
+
+    function animateTravelReveal(groupEl, panel, open) {
+      panel._travelReveal?.cancel();
+      const from = panel.getBoundingClientRect().height;
+      panel.style.height = 'auto';
+      const full = panel.scrollHeight;
+      panel.style.height = `${from}px`;
+
+      groupEl.classList.toggle('is-collapsed', !open);
+      panel.inert = !open;
+      panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const to = open ? full : 0;
+      if (reduceMotion || Math.abs(to - from) < 1) {
+        panel.style.height = '';
+        return;
+      }
+
+      const closeEasing = getComputedStyle(document.documentElement).getPropertyValue('--ease-premium').trim()
+        || 'cubic-bezier(0.22, 1, 0.36, 1)';
+      const animation = panel.animate(
+        [{ height: `${from}px` }, { height: `${to}px` }],
+        {
+          duration: open ? 680 : 520,
+          easing: open ? 'cubic-bezier(0.4, 0, 0.16, 1)' : closeEasing,
+          fill: 'forwards',
+        },
+      );
+      panel._travelReveal = animation;
+      animation.onfinish = () => {
+        if (panel._travelReveal !== animation) return;
+        animation.cancel();
+        panel.style.height = '';
+        panel._travelReveal = null;
+      };
+    }
 
     const listViewport = getListViewportEl();
 
@@ -1206,12 +1400,16 @@ export function createListPageController(config) {
         if (willCollapse) collapsedListGroups.add(groupId);
         else collapsedListGroups.delete(groupId);
 
-        groupEl.classList.toggle('is-collapsed', willCollapse);
-        groupToggle.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
-        panel.toggleAttribute('hidden', willCollapse);
         groupEl.querySelectorAll('[data-group-toggle]').forEach((btn) => {
           btn.setAttribute('aria-expanded', willCollapse ? 'false' : 'true');
         });
+
+        if (groupEl.classList.contains('act-list-group--travel')) {
+          animateTravelReveal(groupEl, panel, !willCollapse);
+        } else {
+          groupEl.classList.toggle('is-collapsed', willCollapse);
+          panel.toggleAttribute('hidden', willCollapse);
+        }
         return;
       }
 
@@ -1289,6 +1487,31 @@ export function createListPageController(config) {
     updateHeader(allItems);
     if (enablePick) updatePickCard();
     refreshListView();
+    openPlaceFromHash();
+  }
+
+  function openPlaceFromHash() {
+    const place = getPlaceFromHash();
+    if (!place || place.route !== getRouteFromHash() || !detailModal) return;
+
+    const cached = findCachedItemById(place.categoryId, place.itemId);
+    if (!cached) {
+      clearPlaceHash();
+      return;
+    }
+
+    if (categoryId === 'travels') {
+      const kind = place.categoryId === 'activities'
+        ? 'activity'
+        : place.categoryId === 'restaurants'
+          ? 'restaurant'
+          : 'travel';
+      detailModal.open({ ...cached, _listKind: kind });
+    } else if (place.categoryId === categoryId) {
+      detailModal.open(cached);
+    }
+
+    clearPlaceHash();
   }
 
   function destroy() {
@@ -1352,7 +1575,9 @@ export function createListPageController(config) {
       onMovePin: async (item) => {
         const moveCategoryId = item._editCategory || categoryId;
         await detailModal.close();
-        window.location.hash = mapPlaceMoveHref(moveCategoryId, item.id).slice(1);
+        window.location.hash = mapPlaceMoveHref(moveCategoryId, item.id, {
+          from: getRouteFromHash(),
+        }).slice(1);
       },
     });
 
@@ -1403,6 +1628,8 @@ export function createListPageController(config) {
 
     bindEvents(signal);
     loadSavedListSettings(user?.uid);
+    syncAuthorPanelState();
+    listControls?.sync?.();
     filterModal.updateTriggerBadge();
     loadPageData();
   }

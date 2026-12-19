@@ -33,7 +33,7 @@ const { renderListMeta: renderWishlistListMeta } = createDotJoinedListMetaRender
     const parts = [];
     if (item.priorite) parts.push(getFieldLabel('priorite', item.priorite));
     const priceLabel = getWishlistPriceLabel(item, formatItemPriceFn);
-    if (priceLabel) parts.push(priceLabel);
+    if (priceLabel) parts.push({ label: priceLabel, variant: 'price' });
     return parts;
   },
 });
@@ -52,16 +52,29 @@ const { init, destroy, refresh } = createListPageController({
   filterFieldKeys: ['priorite'],
   sortOptions: DEFAULT_SORT_OPTIONS,
   statusFilterOptions: AUTHOR_FILTER_OPTIONS,
-  filterDefaults: { priorite: [], status: 'mine' },
+  filterDefaults: { priorite: [], status: 'mine', progress: 'todo' },
   listControlsMount: (api, signal) => initWishlistControls({
     signal,
     getSegmentOptions: () => getAuthorFilterOptions(api.getViewerUid?.()),
     getFilterState: api.getFilterState,
     setAuthor: api.setStatus,
   }),
-  getFilterSections: createSortOnlyFilterSections(DEFAULT_SORT_OPTIONS, [
-    { id: 'priorite', label: 'Priorité' },
-  ]),
+  getFilterSections: (helpers) => [
+    {
+      id: 'progress',
+      label: 'Statut',
+      mode: 'single',
+      collapsible: false,
+      options: [
+        { value: 'all', label: 'Tout' },
+        { value: 'todo', label: WISHLIST_STATUS.todo },
+        { value: 'done', label: WISHLIST_STATUS.done },
+      ],
+    },
+    ...createSortOnlyFilterSections(DEFAULT_SORT_OPTIONS, [
+      { id: 'priorite', label: 'Priorité' },
+    ])(helpers),
+  ],
   labels: createListPageLabels({
     filterToolbarAria: 'Trier et filtrer par priorité',
     countSingular: 'envie',

@@ -63,7 +63,11 @@ export const API_USAGE_SERVICES = {
 const SUMMARY_SERVICE_IDS = ['google-places', 'tmdb', 'nominatim', 'exabase'];
 const PLACE_COLLECTIONS = ['activities', 'restaurants', 'travels'];
 
-/** Seeds saisis depuis les consoles fournisseurs (clé mois = YYYY-MM). */
+/**
+ * Seeds déployés - compteurs à propager en prod au prochain chargement (clé mois = YYYY-MM).
+ * Google Places : chiffre console cloud. Autres services : compteurs app (Paramètres → Application).
+ * Fusionnés (max) avec Firestore + localStorage + estimation rétroactive.
+ */
 const MANUAL_USAGE_SEEDS = {
   'google-places': {
     '2026-08': 3479,
@@ -398,6 +402,11 @@ export function resetApiUsage(serviceId = null) {
   }
 
   commitStore(store);
+}
+
+/** Exporte le snapshot local (console dev → `MANUAL_USAGE_SEEDS` avant release). */
+export function exportDeployUsageSnapshot() {
+  return JSON.stringify(readStore(), null, 2);
 }
 
 /** Mappe le nom affiché dans le catalogue vers l’id de suivi. */

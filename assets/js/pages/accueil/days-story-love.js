@@ -22,6 +22,7 @@ export function initDaysStoryLoveHearts() {
       '.days-card-content',
       '.days-story-since',
       '.hero-scene',
+      '.reunion-countdown',
     ],
   });
 }

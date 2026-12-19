@@ -48,7 +48,7 @@ export function initProfileDisplayNamePicker({ user, onChange, signal } = {}) {
   overlay.className = 'add-modal-overlay hidden';
   overlay.id = 'profile-display-name-overlay';
   overlay.innerHTML = `
-    <div class="add-modal" role="dialog" aria-modal="true" aria-labelledby="profile-display-name-title">
+    <div class="add-modal" data-theme="${SETTINGS_THEME}" role="dialog" aria-modal="true" aria-labelledby="profile-display-name-title">
       ${MODAL_DRAG_HANDLE_HTML}
       <div class="add-modal-head">
         <button type="button" class="add-modal-back hidden" tabindex="-1" aria-hidden="true"></button>

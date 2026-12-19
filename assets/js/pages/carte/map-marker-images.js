@@ -11,18 +11,17 @@ import { getActivityTypeLucideIcon } from '../activites/IconsType.js';
 import { getRestaurantTypeLucideIcon } from '../restaurants/IconsType.js';
 import { getTravelTypeLucideIcon } from '../voyages/IconsType.js';
 
-const MARKER_FILL = '#1f2229';
-const PIN_PATH = 'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0';
-/** Disque plein (circle-small r=6) — masque le trou du pin sous l’icône */
-const ICON_DISC = { cx: 12, cy: 10, r: 6 };
-const PIN_STROKE = 0.75;
+const MARKER_FILL = '#2a3140';
+/** Anneau centré (pas de goutte) - même langage que la maquette. */
+const PIN_RING = { cx: 12, cy: 12, r: 8.4 };
+const PIN_STROKE = 1.15;
 
 export const MAP_MARKER_DONE_BADGE_ID = 'map-pin-done-badge-v2';
 export const MAP_MARKER_LIMITED_BADGE_ID = 'map-pin-limited-badge-v2';
 /** Vert « réalisé » (aligné sur .act-done-card) */
 const DONE_BADGE_GREEN = '#4ade80';
-/** Coin supérieur droit de la tête du pin (viewBox 24×24, ancrage bas). */
-const MAP_MARKER_OVERLAY_ANCHOR = { cx: 17.2, cy: 5.2 };
+/** Coin supérieur droit de l’anneau (viewBox 24×24, ancrage centre). */
+const MAP_MARKER_OVERLAY_ANCHOR = { cx: 17.6, cy: 6.4 };
 const OVERLAY_BADGE_SCALE = 0.44;
 const OVERLAY_BADGE_CIRCLE_R = 11;
 const OVERLAY_BADGE_ICON_SCALE = 0.56;
@@ -181,24 +180,16 @@ function buildMarkerSvg({ color, iconColor = color, Icon }) {
 
   return `
 <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24">
-  <path
-    d="${PIN_PATH}"
+  <circle
+    cx="${PIN_RING.cx}"
+    cy="${PIN_RING.cy}"
+    r="${PIN_RING.r}"
     fill="${MARKER_FILL}"
     stroke="${color}"
     stroke-width="${PIN_STROKE}"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <circle
-    cx="${ICON_DISC.cx}"
-    cy="${ICON_DISC.cy}"
-    r="${ICON_DISC.r}"
-    fill="${MARKER_FILL}"
-    stroke="${MARKER_FILL}"
-    stroke-width="1"
   />
   <g
-    transform="translate(${ICON_DISC.cx} ${ICON_DISC.cy}) scale(0.32) translate(-12 -12)"
+    transform="translate(${PIN_RING.cx} ${PIN_RING.cy}) scale(0.42) translate(-12 -12)"
     fill="none"
     stroke="${iconColor}"
     stroke-width="2"

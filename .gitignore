@@ -3,6 +3,7 @@ assets/js/firebase/config.js
 assets/js/lib/google-places-config.js
 assets/js/lib/tmdb-config.js
 assets/js/lib/exabase-config.js
+.secrets.local.json
 
 # Cahier des charges privé
 /dev/

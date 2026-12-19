@@ -186,14 +186,12 @@ export function renderBottomNav(container, { activeId = getActiveId() } = {}) {
     <nav class="bottom-nav" id="bottom-nav" aria-label="Navigation mobile">
       <div class="bottom-nav-shell">
         ${BOTTOM_NAV_SHAPE_SVG}
-        <button type="button" class="bottom-nav-fab" id="bottom-nav-fab" aria-label="Ajouter">
-          ${fabIcon()}
-        </button>
-
         <div class="bottom-nav-bar">
           ${renderRouteItem('accueil', 'Accueil', 'home', navActiveId)}
           ${renderRouteItem(EXPLORER_ROUTE, 'Explorer', 'layout-grid', navActiveId, activeId)}
-          <span class="bottom-nav-fab-anchor" aria-hidden="true"></span>
+          <button type="button" class="bottom-nav-fab" id="bottom-nav-fab" aria-label="Ajouter">
+            ${fabIcon()}
+          </button>
           ${renderRouteItem('carte', 'Carte', 'map', navActiveId)}
           ${renderRouteItem('parametres', 'Profil', 'user', navActiveId)}
         </div>

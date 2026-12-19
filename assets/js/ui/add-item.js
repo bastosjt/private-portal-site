@@ -742,7 +742,7 @@ export function initAddItem({ onAdded, onUpdated } = {}) {
 
       restorePlaceFieldSuggestionsFromDraft(form, category, draft.meta);
 
-      if (categoryId === 'wishlist') {
+      if (category.fields.some((field) => field.type === 'wishlistPhoto')) {
         refreshWishlistPhotoFields(form);
       } else if (categoryId === 'activities' || categoryId === 'restaurants' || categoryId === 'travels') {
         restorePlaceMapsUrlImportFromDraft(form, category, draft.meta);

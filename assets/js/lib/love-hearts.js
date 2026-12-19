@@ -400,10 +400,15 @@ export function createLoveHeartsController({
     triggerPulse({ withBurst: true });
   }
 
+  function releasePress() {
+    trigger?.classList.remove('is-pressed');
+  }
+
   function onPointerDown(event) {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     // Évite le double déclenchement pointerdown + click.
     skipClickUntil = performance.now() + 450;
+    trigger?.classList.add('is-pressed');
     onTriggerActivate(event);
   }
 
@@ -427,6 +432,9 @@ export function createLoveHeartsController({
   if (trigger) {
     trigger.style.touchAction = 'manipulation';
     trigger.addEventListener('pointerdown', onPointerDown);
+    trigger.addEventListener('pointerup', releasePress);
+    trigger.addEventListener('pointercancel', releasePress);
+    trigger.addEventListener('pointerleave', releasePress);
     trigger.addEventListener('click', onClick);
   }
 
@@ -441,7 +449,11 @@ export function createLoveHeartsController({
       }
       if (trigger) {
         trigger.removeEventListener('pointerdown', onPointerDown);
+        trigger.removeEventListener('pointerup', releasePress);
+        trigger.removeEventListener('pointercancel', releasePress);
+        trigger.removeEventListener('pointerleave', releasePress);
         trigger.removeEventListener('click', onClick);
+        trigger.classList.remove('is-pressed');
       }
       burstLayer?.remove();
       burstLayer = null;

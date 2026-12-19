@@ -8,8 +8,7 @@ import {
   createListFilterSections,
   createListPageLabels,
 } from '../shared/listPageBoilerplate.js';
-import { createMapTabOptions } from '../shared/listMapSection.js';
-import { createGeoListPageDom } from '../shared/listPageDom.js';
+import { createListOnlyPageDom } from '../shared/listPageDom.js';
 import { renderRestaurantListMeta } from '../shared/listMetaRenderers.js';
 import { createTodoListPageStatus } from '../shared/todoListPageSetup.js';
 
@@ -29,12 +28,12 @@ const { init, destroy, refresh } = createListPageController({
   collection: 'restaurants',
   pickScope: 'restaurants',
   theme: getCategoryById('restaurants')?.theme || 'rose',
-  dom: createGeoListPageDom('restaurants'),
+  dom: createListOnlyPageDom('restaurants'),
   itemIdAttr: 'data-restaurant-id',
   filterFieldKeys: ['type', 'cuisine'],
   sortOptions: DEFAULT_SORT_OPTIONS,
   statusFilterOptions: STATUS_FILTER_OPTIONS,
-  filterDefaults: { type: [], cuisine: [], status: 'all' },
+  filterDefaults: { type: [], cuisine: [], status: 'todo' },
   getFilterSections: createListFilterSections({
     statusOptions: STATUS_FILTER_OPTIONS,
     sortOptions: DEFAULT_SORT_OPTIONS,
@@ -68,15 +67,6 @@ const { init, destroy, refresh } = createListPageController({
   renderListMeta: renderRestaurantListMeta,
   renderLocation: () => '',
   getPickLocation: (item) => item.adresse || '',
-  mapTab: createMapTabOptions({
-    prefix: 'restaurants',
-    emptyHint: 'Ajoutez une adresse à vos restaurants pour les voir ici.',
-    mapListFilters: (state) => ({
-      status: state.status,
-      restaurantType: state.type || [],
-      restaurantCuisine: state.cuisine || [],
-    }),
-  }),
 });
 
 export const initRestaurantsPage = init;

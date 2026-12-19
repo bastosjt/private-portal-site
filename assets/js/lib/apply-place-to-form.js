@@ -13,6 +13,7 @@ import {
   showPlaceFieldSuggestions,
 } from '../ui/place-field-suggestions.js';
 import { setSelectFieldValue } from '../ui/select-custom.js';
+import { autoAssignTravelFromPlace } from './travel-match.js';
 
 function shouldWriteField(el, onlyEmptyFields) {
   if (!el) return false;
@@ -146,5 +147,6 @@ export function applyPlaceToForm(form, category, place, {
   }
 
   form.dispatchEvent(new Event('input', { bubbles: true }));
+  autoAssignTravelFromPlace(form, category, enriched);
   return { ...enriched, appliedTypeValue };
 }

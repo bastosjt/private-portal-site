@@ -21,12 +21,12 @@ import {
   isTravelModeActive,
   MAP_FALLBACK_CENTER,
   refreshMapMarkers,
+  releaseInteractivePinEntrance,
   resetMapMarkersState,
   setMapLayerVisible,
   setMapMarkerClickHandler,
 } from './map-markers.js';
-import { isMapTilesPrewarmed } from './map-warmup.js';
-import { getMapLibre, MAP_TILE_FADE_MS, revealMapCanvasWhenIdle } from '../../lib/map-bootstrap.js';
+import { getMapLibre, revealMapCanvasWhenIdle } from '../../lib/map-bootstrap.js';
 
 export { refreshTravelMapZones } from './map-markers.js';
 
@@ -312,7 +312,7 @@ function bindControlButtons(map, root, signal, { onTravelModeToggle } = {}) {
       syncMapUserLocation(map, root, lngLat);
       focusMapOnLocalArea(map, lngLat);
       syncMapViewButtons(root, 'local');
-      showLocateFeedback(root, 'Vue rayon 3 km');
+      showLocateFeedback(root, 'Vue rayon 2 km');
     } catch (error) {
       locateBtn.classList.add('has-error');
       showLocateFeedback(root, getGeolocationUserMessage(error), { isError: true });
@@ -444,13 +444,8 @@ export function initInteractiveMap({
   const maplibregl = getMapLibre();
   if (!maplibregl) throw new Error('MapLibre GL is not loaded');
 
-  const tilesReady = isMapTilesPrewarmed();
-  if (tilesReady) {
-    container.classList.remove('is-map-loading');
-    container.classList.add('is-map-ready');
-  } else {
-    container.classList.add('is-map-loading');
-  }
+  container.classList.remove('is-map-ready');
+  container.classList.add('is-map-loading');
 
   mapInstance = new maplibregl.Map({
     container,
@@ -459,7 +454,7 @@ export function initInteractiveMap({
     zoom: DEFAULT_ZOOM,
     minZoom: 3,
     maxZoom: 19,
-    fadeDuration: tilesReady ? 0 : MAP_TILE_FADE_MS,
+    fadeDuration: 0,
     attributionControl: false,
     pitch: 0,
     bearing: 0,
@@ -470,10 +465,6 @@ export function initInteractiveMap({
   });
 
   bindMapMarkerImageFallback(mapInstance);
-  cancelMapReveal?.();
-  cancelMapReveal = revealMapCanvasWhenIdle(mapInstance, container, {
-    skipLoadingVeil: tilesReady,
-  });
 
   stopUserLocationListener = onUserLocationChange((lngLat) => {
     if (mapInstance) syncMapUserLocation(mapInstance, controlsRoot, lngLat);
@@ -489,6 +480,10 @@ export function initInteractiveMap({
     });
     refreshMapMarkers(mapInstance, { onUpdated: () => onMarkersReady?.(mapInstance) });
     syncMapCompass(mapInstance);
+    cancelMapReveal?.();
+    cancelMapReveal = revealMapCanvasWhenIdle(mapInstance, container, {
+      onReveal: () => releaseInteractivePinEntrance(mapInstance),
+    });
   });
 
   controlsRoot.innerHTML = `
@@ -509,7 +504,7 @@ export function initInteractiveMap({
       </button>
       <nav class="map-dock" role="toolbar" aria-label="Contrôles carte">
       <div class="map-dock-zone map-dock-zone--view" role="group" aria-label="Vue carte">
-        <button type="button" class="map-dock-btn map-dock-btn--view" data-map-action="locate" aria-label="Vue rayon 3 km" aria-pressed="true">
+        <button type="button" class="map-dock-btn map-dock-btn--view" data-map-action="locate" aria-label="Vue rayon 2 km" aria-pressed="true">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="3 11 22 2 13 21 11 13 3 11"/>
           </svg>

@@ -26,6 +26,7 @@ const CATEGORY_ICONS = {
   movies: 'film',
   travels: 'travel',
   wishlist: 'wishlist',
+  decorations: 'plant-pot',
 };
 
 function getCategoryShortLabel(categoryId) {
@@ -100,6 +101,10 @@ function buildEntryMeta(categoryId, item) {
   }
   if (categoryId === 'wishlist' && item.priorite) {
     parts.push(getFieldOptionLabel('wishlist', 'priorite', item.priorite));
+  }
+  if (categoryId === 'decorations') {
+    if (item.type) parts.push(getFieldOptionLabel('decorations', 'type', item.type));
+    if (item.piece) parts.push(getFieldOptionLabel('decorations', 'piece', item.piece));
   }
 
   return parts.filter(Boolean).join(' · ') || getCategoryShortLabel(categoryId);

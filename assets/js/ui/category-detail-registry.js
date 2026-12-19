@@ -4,6 +4,7 @@ import { initRestaurantDetail } from './restaurant-detail.js';
 import { initMovieDetail } from './movie-detail.js';
 import { initTravelDetail } from './travel-detail.js';
 import { initWishlistDetail } from './wishlist-detail.js';
+import { initDecorationDetail } from './decoration-detail.js';
 
 const DETAIL_INIT_BY_CATEGORY = {
   activities: initActivityDetail,
@@ -11,6 +12,7 @@ const DETAIL_INIT_BY_CATEGORY = {
   movies: initMovieDetail,
   travels: initTravelDetail,
   wishlist: initWishlistDetail,
+  decorations: initDecorationDetail,
 };
 
 function getCategoryTheme(categoryId) {

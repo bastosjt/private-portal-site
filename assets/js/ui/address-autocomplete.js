@@ -1,6 +1,7 @@
 import { escapeHtml } from '../lib/escape-html.js';
 import { devWarn } from '../lib/dev-log.js';
 import { searchAddresses } from '../lib/address-search.js';
+import { autoAssignTravelFromPlace } from '../lib/travel-match.js';
 
 function getSuggestionMeta(suggestion) {
   const parts = [suggestion.postcode, suggestion.city, suggestion.country]
@@ -10,7 +11,7 @@ function getSuggestionMeta(suggestion) {
   return parts.join(' · ');
 }
 
-export function initAddressAutocomplete(input, { form, fills = {}, onSelect } = {}) {
+export function initAddressAutocomplete(input, { form, category, fills = {}, onSelect } = {}) {
   const wrap = input.closest('.address-field');
   if (!wrap) return () => {};
 
@@ -133,6 +134,15 @@ export function initAddressAutocomplete(input, { form, fills = {}, onSelect } = 
     input.dataset.mapsUrl = suggestion.mapsUrl ?? '';
     applyFills(suggestion);
     closeList();
+    if (form && category) {
+      autoAssignTravelFromPlace(form, category, {
+        address: suggestion.label,
+        lat: suggestion.lat,
+        lng: suggestion.lng,
+        city: suggestion.city,
+        country: suggestion.country,
+      });
+    }
     onSelect?.(suggestion);
   }
 
@@ -237,6 +247,7 @@ export function initFormAddressFields(form, category) {
 
     const cleanup = initAddressAutocomplete(input, {
       form,
+      category,
       fills: field.fills || {},
     });
     cleanups.push(cleanup);

@@ -1,0 +1,17 @@
+[debug] [2026-12-19T01:58:30.422Z] ----------------------------------------------------------------------
+[debug] [2026-12-19T01:58:30.423Z] Command:       /Applications/ServBay/package/node/22/22.22.0/bin/node /Applications/ServBay/package/node/current/bin/firebase --project couple-space-cefb4 --debug mcp
+[debug] [2026-12-19T01:58:30.424Z] CLI Version:   15.33.0
+[debug] [2026-12-19T01:58:30.424Z] Platform:      darwin
+[debug] [2026-12-19T01:58:30.424Z] Node Version:  v22.22.0
+[debug] [2026-12-19T01:58:30.424Z] Detected Agent: cursor
+[debug] [2026-12-19T01:58:30.424Z] Time:          Sat Dec 19 2026 02:58:30 GMT+0100 (Central European Standard Time)
+[debug] [2026-12-19T01:58:30.424Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-19T01:58:30.426Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-19T01:58:30.426Z] > authorizing via signed-in user (bastosjamet@gmail.com)
+[debug] [2026-12-19T01:58:30.492Z] Error: MCP logic is implemented elsewhere, this should never be reached.
+    at Command.actionFn (/Applications/ServBay/package/node/22/22.22.0/lib/node_modules/firebase-tools/lib/commands/mcp.js:11:11)
+    at /Applications/ServBay/package/node/22/22.22.0/lib/node_modules/firebase-tools/lib/command.js:280:39
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[error] 
+[error] Error: An unexpected error has occurred.

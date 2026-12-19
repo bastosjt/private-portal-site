@@ -142,25 +142,38 @@ export function initMovieTitleAutocomplete(input, {
     }
   }
 
+  let stepTimer = null;
+  let revealTimer = null;
+
+  function clearRevealTimers() {
+    clearTimeout(stepTimer);
+    clearTimeout(revealTimer);
+  }
+
   function finalizeSelection(media) {
     suppressSearch = true;
     clearTimeout(debounceTimer);
+    clearRevealTimers();
     abortController?.abort();
 
     const fieldWrap = input.closest('.form-field--movie-import') || input.closest('.form-field');
     showMovieImportPreviewForInput(input, form, category, media, { loading: true });
     advanceMovieImportStep(fieldWrap, 0);
-
-    window.setTimeout(() => advanceMovieImportStep(fieldWrap, 1), 160);
+    closeList();
+    dismissMobileKeyboard();
 
     const enriched = applyMovieToForm(form, category, media) || media;
-    advanceMovieImportStep(fieldWrap, 2);
-    showMovieImportPreviewForInput(input, form, category, enriched);
-
-    closeList();
     onSelect?.(enriched);
-    suppressSearch = false;
-    dismissMobileKeyboard();
+
+    stepTimer = window.setTimeout(() => advanceMovieImportStep(fieldWrap, 1), 280);
+    revealTimer = window.setTimeout(() => {
+      advanceMovieImportStep(fieldWrap, 2);
+      showMovieImportPreviewForInput(input, form, category, enriched);
+      fieldWrap?.querySelector('[data-url-import-preview]')?.scrollIntoView({
+        block: 'nearest',
+      });
+      suppressSearch = false;
+    }, 680);
   }
 
   function selectSuggestion(suggestion) {
@@ -274,6 +287,8 @@ export function initMovieTitleAutocomplete(input, {
   list.addEventListener('mousedown', onListMouseDown);
 
   registerMovieTitleImportReset(input, () => {
+    clearRevealTimers();
+    suppressSearch = false;
     hideMovieImportPreviewForInput(input);
   });
 

@@ -1,4 +1,5 @@
 import { escapeHtml } from '../lib/escape-html.js';
+import { renderNavIcon } from '../lib/lucide-icon.js';
 
 const DESKTOP_MQ = '(min-width: 901px)';
 
@@ -6,11 +7,11 @@ function getPageContentRoot() {
   return document.querySelector('#page-root .page-content');
 }
 
-export function syncPageIntro(title = '', sub = '') {
+export function syncPageIntro(title = '', sub = '', { showBack = false, backLabel = 'Retour', onBack } = {}) {
   const main = getPageContentRoot();
   if (!main) return;
 
-  const showIntro = Boolean(title) && window.matchMedia(DESKTOP_MQ).matches;
+  const showIntro = showBack && window.matchMedia(DESKTOP_MQ).matches;
 
   if (!showIntro) {
     main.querySelector('.page-intro')?.remove();
@@ -28,10 +29,18 @@ export function syncPageIntro(title = '', sub = '') {
   if (theme) intro.dataset.theme = theme;
   else intro.removeAttribute('data-theme');
 
-  intro.innerHTML = `
-    <h1 class="page-intro-title">${escapeHtml(title)}</h1>
-    ${sub ? `<p class="page-intro-sub">${escapeHtml(sub)}</p>` : ''}
-  `;
+  const backHtml = showBack
+    ? `<button type="button" class="page-intro-back" aria-label="${escapeHtml(backLabel)}">
+        <span class="page-intro-back-icon" aria-hidden="true">${renderNavIcon('chevron-left', { strokeWidth: 2, width: 18, height: 18 })}</span>
+        <span>${escapeHtml(backLabel)}</span>
+      </button>`
+    : '';
+
+  intro.innerHTML = backHtml;
+
+  intro.querySelector('.page-intro-back')?.addEventListener('click', () => {
+    if (typeof onBack === 'function') onBack();
+  });
 }
 
 export function clearPageIntro() {

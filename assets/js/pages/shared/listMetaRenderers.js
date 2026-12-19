@@ -1,36 +1,44 @@
-import { formatListItemPrice, hasListItemPrice } from '../../lib/price-format.js';
+import { cuisineLabelForRestaurantType } from '../../lib/options-labels.js';
 
-/** Ligne meta « champ · champ » dans une liste. */
+function metaPartLabel(part) {
+  if (!part) return '';
+  return typeof part === 'string' ? part : part.label || '';
+}
+
+/** Ligne meta « champ · champ » dans une liste. Une part `{ label, variant }` peut être stylée à part. */
 export function createDotJoinedListMetaRenderer({ getParts, fallback = '' }) {
   function getMetaLine(item, ctx) {
-    const parts = getParts(item, ctx).filter(Boolean);
+    const parts = getParts(item, ctx).map(metaPartLabel).filter(Boolean);
     return parts.join(' · ') || fallback;
   }
 
   function renderListMeta(item, ctx) {
-    const line = getMetaLine(item, ctx);
-    if (!line) return '';
-    return `<p class="act-list-meta">${ctx.escapeHtml(line)}</p>`;
+    const parts = getParts(item, ctx)
+      .map((part) => {
+        const label = metaPartLabel(part);
+        if (!label) return null;
+        const variant = typeof part === 'object' && part?.variant ? part.variant : '';
+        return { label, variant };
+      })
+      .filter(Boolean);
+    if (!parts.length) return '';
+    const html = parts.map((part) => {
+      const variantClass = part.variant ? ` act-list-meta-part--${part.variant}` : '';
+      return `<span class="act-list-meta-part${variantClass}">${ctx.escapeHtml(part.label)}</span>`;
+    }).join('');
+    return `<p class="act-list-meta">${html}</p>`;
   }
 
   return { getMetaLine, renderListMeta };
 }
 
 export function renderRestaurantListMeta(item, { escapeHtml, getFieldLabel }) {
-  const type = item.type ? escapeHtml(getFieldLabel('type', item.type)) : 'Restaurant';
-  const cuisine = item.cuisine ? escapeHtml(getFieldLabel('cuisine', item.cuisine)) : '';
-  const price = hasListItemPrice(item) ? escapeHtml(formatListItemPrice(item)) : '';
-  const hasSub = Boolean(cuisine || price);
+  const typeLabel = item.type ? getFieldLabel('type', item.type) : 'Restaurant';
+  const cuisineLabel = item.cuisine ? getFieldLabel('cuisine', item.cuisine) : '';
+  const cuisine = cuisineLabel
+    ? cuisineLabelForRestaurantType(item.type, typeLabel, cuisineLabel)
+    : '';
+  const line = cuisine ? `${typeLabel} · ${cuisine}` : typeLabel;
 
-  return `
-    <div class="act-list-meta act-list-meta--restaurant">
-      <span class="act-list-meta-type">${type}</span>
-      ${hasSub ? `
-        <span class="act-list-meta-sub">
-          ${cuisine ? `<span class="act-list-meta-cuisine">${cuisine}</span>` : ''}
-          ${price ? `<span class="act-list-meta-price">${price}</span>` : ''}
-        </span>
-      ` : ''}
-    </div>
-  `;
+  return `<p class="act-list-meta">${escapeHtml(line)}</p>`;
 }

@@ -62,13 +62,13 @@ body.splash-page[data-app-theme="midnight"] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 24px;
 }
 
 .splash-icon-wrap {
   position: relative;
-  width: 88px;
-  height: 88px;
+  width: 96px;
+  height: 96px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -93,24 +93,35 @@ body.splash-page[data-app-theme="midnight"] {
   position: relative;
   z-index: 2;
   grid-area: 1 / 1;
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   display: grid;
   place-items: center;
+  border: none;
   border-radius: 50%;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, black);
   box-shadow: var(--neu-in);
   color: var(--logo-heart);
-  animation: splash-heart-beat 2s ease-in-out infinite;
+  animation: none;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.splash-icon-wrap:active .splash-icon,
+.splash-icon-wrap.is-pressed .splash-icon {
+  transform: scale(0.94);
+  box-shadow: var(--neu-press);
 }
 
 .splash-icon svg {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
+  filter: none;
 }
 
 .splash-view.is-love-pulsing .splash-icon {
-  animation: love-heart-beat-strong 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: none;
 }
 
 .splash-view.is-complete .splash-loader-progress {
@@ -148,8 +159,8 @@ body.splash-page[data-app-theme="midnight"] {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 76px;
-  height: 76px;
+  width: 88px;
+  height: 88px;
   transform: translate(-50%, -50%) rotate(-90deg);
   transform-origin: center;
   pointer-events: none;
@@ -158,16 +169,16 @@ body.splash-page[data-app-theme="midnight"] {
 }
 
 .splash-loader-track {
-  stroke: color-mix(in srgb, var(--logo-heart) 16%, transparent);
-  stroke-width: 2.75;
+  stroke: color-mix(in srgb, var(--logo-heart) 18%, transparent);
+  stroke-width: 2;
 }
 
 .splash-loader-progress {
   stroke: var(--logo-heart);
-  stroke-width: 2.75;
+  stroke-width: 2;
   stroke-linecap: round;
   transition: stroke-dashoffset 0.4s var(--ease-premium);
-  filter: drop-shadow(0 0 4px var(--logo-heart-soft));
+  filter: none;
 }
 
 .splash-title {
@@ -175,14 +186,6 @@ body.splash-page[data-app-theme="midnight"] {
   font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--text-primary);
-}
-
-@keyframes splash-heart-beat {
-  0%, 100% { transform: scale(1); }
-  14% { transform: scale(1.05); }
-  28% { transform: scale(1); }
-  42% { transform: scale(1.03); }
-  56% { transform: scale(1); }
 }
 
 @keyframes splash-ring-out {
@@ -222,8 +225,14 @@ body.splash-page[data-app-theme="midnight"] {
   }
 
   .splash-icon,
+  .splash-view.is-love-pulsing .splash-heart-ripple.love-ripple,
   .splash-view.is-complete.is-love-pulsing .splash-loader-ring {
     animation: none;
+  }
+
+  .splash-icon-wrap:active .splash-icon,
+  .splash-icon-wrap.is-pressed .splash-icon {
+    transform: none;
   }
 
   .splash-loader-progress {

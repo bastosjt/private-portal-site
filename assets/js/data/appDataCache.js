@@ -14,7 +14,7 @@ export const ITEM_COLLECTIONS = HOME_CATEGORIES.map((cat) => cat.id);
 export const PICK_SCOPES = ['activities', 'restaurants', 'movies'];
 
 /** Chargées en priorité (splash + accueil + mode voyage). */
-export const PRIMARY_COLLECTIONS = ['activities', 'restaurants', 'movies', 'wishlist', 'travels'];
+export const PRIMARY_COLLECTIONS = ['activities', 'restaurants', 'movies', 'wishlist', 'travels', 'decorations'];
 /** Différées en requestIdleCallback pour libérer le thread au first paint. */
 export const SECONDARY_COLLECTIONS = [];
 export const PRIMARY_PICK_SCOPES = ['activities', 'restaurants', 'movies'];

@@ -1,10 +1,15 @@
-import { devWarn, devError } from './dev-log.js';
+import { updateItem } from '../firebase/firestore.js';
+import { findCachedItemById, patchCachedItem } from '../data/appDataCache.js';
+import { devWarn } from './dev-log.js';
 import { trackApiRequest } from './api-usage-tracker.js';
+
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 const NOMINATIM_REVERSE_URL = 'https://nominatim.openstreetmap.org/reverse';
 const USER_AGENT = 'OurSpacePrivatePortal/1.0';
+const MAX_RING_POINTS = 80;
 
 const boundaryCache = new Map();
+const inflight = new Map();
 let nominatimQueue = Promise.resolve();
 let lastNominatimFetchAt = 0;
 const NOMINATIM_MIN_INTERVAL_MS = 1100;
@@ -25,14 +30,58 @@ function enqueueNominatimFetch(task) {
   return run;
 }
 
-function cacheKey({ lat, lng, label }) {
-  return `${Number(lat).toFixed(4)},${Number(lng).toFixed(4)}:${String(label || '').trim().toLowerCase()}`;
+export function cacheKey({ lat, lng, label }) {
+  return `${Number(lat).toFixed(3)},${Number(lng).toFixed(3)}:${String(label || '').trim().toLowerCase()}`;
+}
+
+function roundCoord(value) {
+  return Math.round(Number(value) * 10000) / 10000;
+}
+
+function roundPair(pair) {
+  if (!Array.isArray(pair) || pair.length < 2) return pair;
+  return [roundCoord(pair[0]), roundCoord(pair[1])];
+}
+
+function downsampleRing(ring, maxPoints = MAX_RING_POINTS) {
+  if (!Array.isArray(ring) || ring.length < 4) return ring;
+  const closed = ring.map(roundPair);
+  if (closed.length <= maxPoints) return closed;
+
+  const innerLength = closed.length - 1;
+  const step = innerLength / (maxPoints - 1);
+  const out = [];
+  for (let i = 0; i < maxPoints - 1; i += 1) {
+    out.push(closed[Math.round(i * step)]);
+  }
+  out.push(out[0]);
+  return out;
+}
+
+function simplifyGeometry(geometry) {
+  if (!geometry?.type) return null;
+
+  if (geometry.type === 'Polygon') {
+    return {
+      type: 'Polygon',
+      coordinates: (geometry.coordinates || []).map((ring) => downsampleRing(ring)),
+    };
+  }
+
+  if (geometry.type === 'MultiPolygon') {
+    return {
+      type: 'MultiPolygon',
+      coordinates: (geometry.coordinates || []).map((polygon) => (
+        (polygon || []).map((ring) => downsampleRing(ring))
+      )),
+    };
+  }
+
+  return null;
 }
 
 function normalizeGeometry(geometry) {
-  if (!geometry?.type) return null;
-  if (geometry.type === 'Polygon' || geometry.type === 'MultiPolygon') return geometry;
-  return null;
+  return simplifyGeometry(geometry);
 }
 
 function bboxToPolygon([south, north, west, east]) {
@@ -42,7 +91,7 @@ function bboxToPolygon([south, north, west, east]) {
   const e = Number(east);
   if (![s, n, w, e].every(Number.isFinite)) return null;
 
-  return {
+  return simplifyGeometry({
     type: 'Polygon',
     coordinates: [[
       [w, s],
@@ -51,7 +100,7 @@ function bboxToPolygon([south, north, west, east]) {
       [w, n],
       [w, s],
     ]],
-  };
+  });
 }
 
 export function createCirclePolygon(centerLngLat, radiusKm = 8, steps = 64) {
@@ -97,6 +146,18 @@ function geometryFromNominatimResult(result) {
   return null;
 }
 
+async function fetchBoundaryFromReverse(lat, lng, signal) {
+  const url = new URL(NOMINATIM_REVERSE_URL);
+  url.searchParams.set('lat', String(lat));
+  url.searchParams.set('lon', String(lng));
+  url.searchParams.set('format', 'json');
+  url.searchParams.set('polygon_geojson', '1');
+  url.searchParams.set('zoom', '10');
+
+  const result = await fetchNominatimJson(url, signal);
+  return geometryFromNominatimResult(result);
+}
+
 async function fetchBoundaryFromSearch(label, signal) {
   const query = String(label || '').split(',')[0].trim();
   if (!query) return null;
@@ -112,29 +173,45 @@ async function fetchBoundaryFromSearch(label, signal) {
   return geometryFromNominatimResult(Array.isArray(results) ? results[0] : null);
 }
 
-async function fetchBoundaryFromReverse(lat, lng, signal) {
-  const url = new URL(NOMINATIM_REVERSE_URL);
-  url.searchParams.set('lat', String(lat));
-  url.searchParams.set('lon', String(lng));
-  url.searchParams.set('format', 'json');
-  url.searchParams.set('polygon_geojson', '1');
-  url.searchParams.set('zoom', '10');
-
-  const result = await fetchNominatimJson(url, signal);
-  return geometryFromNominatimResult(result);
+function readStoredGeometry(travelId, key) {
+  if (!travelId) return null;
+  const travel = findCachedItemById('travels', travelId);
+  if (!travel?.placeBoundary) return null;
+  if (travel.placeBoundaryKey && travel.placeBoundaryKey !== key) return null;
+  return normalizeGeometry(travel.placeBoundary);
 }
 
-export async function getPlaceBoundary({ label, lat, lng, signal } = {}) {
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+function persistPlaceBoundary(travelId, key, geometry) {
+  if (!travelId || !geometry) return;
 
-  const key = cacheKey({ lat, lng, label });
-  if (boundaryCache.has(key)) return boundaryCache.get(key);
+  const payload = {
+    placeBoundaryKey: key,
+    placeBoundary: geometry,
+  };
+
+  void updateItem('travels', travelId, payload)
+    .then(() => {
+      patchCachedItem('travels', travelId, payload);
+    })
+    .catch((err) => {
+      devWarn('place boundary persist:', travelId, err);
+    });
+}
+
+async function resolveBoundary({ label, lat, lng, travelId, signal }, key) {
+  const stored = readStoredGeometry(travelId, key);
+  if (stored) {
+    boundaryCache.set(key, stored);
+    return stored;
+  }
 
   let geometry = null;
+  let fromNominatim = false;
 
   try {
-    geometry = await fetchBoundaryFromSearch(label, signal);
-    if (!geometry) geometry = await fetchBoundaryFromReverse(lat, lng, signal);
+    geometry = await fetchBoundaryFromReverse(lat, lng, signal);
+    if (!geometry) geometry = await fetchBoundaryFromSearch(label, signal);
+    fromNominatim = Boolean(geometry);
   } catch (err) {
     if (err.name !== 'AbortError') {
       devWarn('getPlaceBoundary:', err.message);
@@ -146,9 +223,41 @@ export async function getPlaceBoundary({ label, lat, lng, signal } = {}) {
   }
 
   boundaryCache.set(key, geometry);
+  if (fromNominatim) persistPlaceBoundary(travelId, key, geometry);
   return geometry;
+}
+
+export async function getPlaceBoundary({ label, lat, lng, travelId, signal } = {}) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+  const key = cacheKey({ lat, lng, label });
+  if (boundaryCache.has(key)) return boundaryCache.get(key);
+
+  const stored = readStoredGeometry(travelId, key);
+  if (stored) {
+    boundaryCache.set(key, stored);
+    return stored;
+  }
+
+  const pending = inflight.get(key);
+  if (pending) return pending;
+
+  const promise = resolveBoundary({ label, lat, lng, travelId, signal }, key);
+  inflight.set(key, promise);
+  try {
+    return await promise;
+  } finally {
+    inflight.delete(key);
+  }
+}
+
+export function prefetchPlaceBoundaries(entries = []) {
+  for (const entry of entries) {
+    void getPlaceBoundary(entry);
+  }
 }
 
 export function resetPlaceBoundaryCache() {
   boundaryCache.clear();
+  inflight.clear();
 }

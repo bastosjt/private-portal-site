@@ -33,6 +33,7 @@ import {
   renderDetailMetaRow,
   renderDetailTravelBadge,
   revealDetailPlacePhoto,
+  showDetailMediaIconFallback,
 } from './category-detail-layout.js';
 
 const COLLECTION = 'activities';
@@ -62,6 +63,14 @@ function renderActivityMediaSlotBadges(item, label) {
   return badges.join('');
 }
 
+function renderActivityTypeCornerIcon(item) {
+  return `
+    <span class="cat-panel-icon url-import-preview__price-badge act-detail-media-type-icon" aria-hidden="true">
+      ${renderActivityTypeIcon(item.categorie, { width: 24, height: 24 })}
+    </span>
+  `;
+}
+
 function renderActivityDetailBadges(item) {
   const travelBadge = renderDetailTravelBadge(item);
   return renderDetailBadgeRow(travelBadge);
@@ -86,6 +95,7 @@ function renderActivityDetailScroll(item, category, {
   return `
     ${renderDetailMediaBlock(media, {
       slotHtml: renderActivityMediaSlotBadges(item, label),
+      cornerSlotHtml: renderActivityTypeCornerIcon(item),
     })}
     <h3 class="act-detail-name">${esc(item.nom)}</h3>
     ${renderDetailMetaRow(locationBadge, priceBadge)}
@@ -149,7 +159,7 @@ export function initActivityDetail({ onChanged, onEdit, onMovePin, onClose, them
         revealDetailPlacePhoto(bodyEl.querySelector('.act-detail-media-wrap'), placeMedia.url);
       },
       onSettled: () => {
-        bodyEl.querySelector('.act-detail-media-stage')?.classList.remove('act-detail-media-stage--loading');
+        showDetailMediaIconFallback(bodyEl.querySelector('.act-detail-media-stage'));
       },
     });
   }
@@ -219,7 +229,7 @@ export function initActivityDetail({ onChanged, onEdit, onMovePin, onClose, them
     await initCustomOptions();
     currentItem = item;
     isBusy = false;
-    renderContent(item, { placeMedia: getPlacePhotoMediaFromItem(item) });
+    renderContent(item);
     setSelectedItem(item.id);
     loadPlaceMedia(item);
     overlay.classList.remove('hidden');

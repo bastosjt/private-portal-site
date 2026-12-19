@@ -45,33 +45,42 @@ jobs:
           export const db = getFirestore(app);
           EOF
 
-      - name: Generate Google Places config
+      - name: Generate empty API configs
         run: |
           cat > assets/js/lib/google-places-config.js << 'EOF'
-          export const GOOGLE_PLACES_API_KEY = '${{ secrets.GOOGLE_PLACES_API_KEY }}';
+          export let GOOGLE_PLACES_API_KEY = '';
+          export const GOOGLE_PLACES_FIRESTORE_KEY = '';
+
+          export function setGooglePlacesApiKey(apiKey) {
+            GOOGLE_PLACES_API_KEY = String(apiKey || '').trim();
+          }
 
           export function isGooglePlacesConfigured() {
-            return Boolean(GOOGLE_PLACES_API_KEY?.trim());
+            return Boolean(GOOGLE_PLACES_API_KEY);
           }
           EOF
 
-      - name: Generate TMDB config
-        run: |
           cat > assets/js/lib/tmdb-config.js << 'EOF'
-          export const TMDB_READ_ACCESS_TOKEN = '${{ secrets.TMDB_READ_ACCESS_TOKEN }}';
+          export let TMDB_READ_ACCESS_TOKEN = '';
+
+          export function setTmdbReadAccessToken(token) {
+            TMDB_READ_ACCESS_TOKEN = String(token || '').trim();
+          }
 
           export function isTmdbConfigured() {
-            return Boolean(TMDB_READ_ACCESS_TOKEN?.trim());
+            return Boolean(TMDB_READ_ACCESS_TOKEN);
           }
           EOF
 
-      - name: Generate Exabase config
-        run: |
           cat > assets/js/lib/exabase-config.js << 'EOF'
-          export const EXABASE_API_KEY = '${{ secrets.EXABASE_API_KEY }}';
+          export let EXABASE_API_KEY = '';
+
+          export function setExabaseApiKey(apiKey) {
+            EXABASE_API_KEY = String(apiKey || '').trim();
+          }
 
           export function isExabaseConfigured() {
-            return Boolean(EXABASE_API_KEY?.trim());
+            return Boolean(EXABASE_API_KEY);
           }
           EOF
 

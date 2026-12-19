@@ -1,17 +1,22 @@
 import { ensurePrefetch, findCachedItemById } from '../../data/appDataCache.js';
-import { mapPlaceMoveHref } from '../../navigation/router.js';
+import {
+  mapPlaceMoveHref,
+  getRouteFromHash,
+  getPlaceFromHash,
+  clearPlaceHash,
+} from '../../navigation/router.js';
 import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js';
-import { renderExplorerSection } from '../../ui/explorer-section.js';
+import { renderQuickAccess } from '../../ui/explorer-section.js';
 import { destroyExplorerSearch, initExplorerSearch } from './explorer-search.js';
 
-const EXPLORER_DETAIL_CATEGORIES = ['activities', 'restaurants', 'movies', 'travels', 'wishlist'];
+const EXPLORER_DETAIL_CATEGORIES = ['activities', 'restaurants', 'movies', 'travels', 'wishlist', 'decorations'];
 
 let pageAbort = null;
 let detailModals = {};
 
 async function loadExplorerData() {
   await ensurePrefetch();
-  renderExplorerSection(document.getElementById('home-explorer'), { enriched: true });
+  renderQuickAccess();
 }
 
 function initDetailModals() {
@@ -20,9 +25,18 @@ function initDetailModals() {
     onChanged: () => loadExplorerData(),
     onMovePin: async (categoryId, item) => {
       await detailModals[categoryId]?.close?.();
-      window.location.hash = mapPlaceMoveHref(categoryId, item.id).slice(1);
+      window.location.hash = mapPlaceMoveHref(categoryId, item.id, {
+        from: getRouteFromHash(),
+      }).slice(1);
     },
   });
+}
+
+function openReturnedPlace() {
+  const place = getPlaceFromHash();
+  if (!place || place.route !== 'explorer') return;
+  openExplorerItemDetail(place.categoryId, place.itemId);
+  clearPlaceHash();
 }
 
 function openExplorerItemDetail(categoryId, itemId) {
@@ -38,6 +52,7 @@ export async function initExplorerPage() {
 
   initDetailModals();
   await loadExplorerData();
+  openReturnedPlace();
 
   initExplorerSearch({
     signal: pageAbort.signal,

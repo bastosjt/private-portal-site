@@ -82,6 +82,18 @@
   --cat-title-gradient: linear-gradient(135deg, var(--cat-color-deep) 0%, var(--cat-color) 100%);
 }
 
+[data-theme="nature"] {
+  --cat-color: #6b9a4a;
+  --cat-color-deep: #547a38;
+  --cat-glow: rgba(107, 154, 74, 0.38);
+  --cat-soft: rgba(107, 154, 74, 0.2);
+  --cat-bg: rgba(107, 154, 74, 0.1);
+  --cat-icon-bg: linear-gradient(145deg, rgba(107, 154, 74, 0.28) 0%, rgba(107, 154, 74, 0.08) 100%);
+  --cat-border: rgba(107, 154, 74, 0.28);
+  --cat-header-sub: #b7cf8c;
+  --cat-title-gradient: linear-gradient(135deg, var(--cat-color-deep) 0%, var(--cat-color) 100%);
+}
+
 [data-theme="emerald"] {
   --cat-color: #22c55e;
   --cat-color-deep: #16a34a;

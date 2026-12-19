@@ -20,14 +20,23 @@ function getPartnerWishesLabel(viewerUid) {
   return `Envies de ${nickname}`;
 }
 
-export function getAuthorFilterOptions(viewerUid) {
+export function getAuthorFilterOptions(viewerUid, {
+  mineAriaLabel = 'Mes envies',
+  partnerAriaLabel = null,
+} = {}) {
   const partnerName = getPartnerFirstName(viewerUid);
+  const nickname = getPartnerBadgeLabel(viewerUid);
   return AUTHOR_FILTER_OPTIONS.map((opt) => {
+    if (opt.value === 'mine') {
+      return { ...opt, ariaLabel: mineAriaLabel };
+    }
     if (opt.value === 'partner') {
       return {
         ...opt,
         label: partnerName,
-        ariaLabel: getPartnerWishesLabel(viewerUid),
+        ariaLabel: partnerAriaLabel
+          ? partnerAriaLabel(nickname)
+          : getPartnerWishesLabel(viewerUid),
       };
     }
     return opt;
