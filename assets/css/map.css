@@ -177,6 +177,24 @@ body.app-page:has(.map-page) .status-bar-scrim {
   opacity: 1;
 }
 
+.act-category-map-body {
+  --preview-grid-cols: 9;
+  --preview-grid-rows: 6;
+  --preview-reveal: 0.96s;
+}
+
+.act-category-map-body.is-map-ready .map-load-veil,
+.act-category-map-body.is-map-ready .map-load-grid,
+.act-category-map-body.is-map-empty .map-load-veil,
+.act-category-map-body.is-map-empty .map-load-grid,
+.act-category-map-body.is-map-empty .map-vignette {
+  opacity: 0;
+}
+
+.act-category-map-body.is-map-ready:not(.is-map-empty) .map-vignette {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .map-load-veil,
   .map-load-grid,

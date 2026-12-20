@@ -4,8 +4,10 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: var(--bottom-nav-bottom-gap);
+  bottom: 0;
   z-index: 210;
+  box-sizing: border-box;
+  padding-bottom: var(--bottom-nav-bottom-gap);
   pointer-events: none;
   overflow: visible;
   opacity: 1;
@@ -45,7 +47,8 @@
   pointer-events: none;
   z-index: 0;
   display: block;
-  color: transparent;
+  z-index: 0;
+  color: color-mix(in srgb, var(--chrome-bg, var(--bg)) 88%, black);
   filter: drop-shadow(0 -1px 0 color-mix(in srgb, var(--text-primary) 14%, transparent));
 }
 

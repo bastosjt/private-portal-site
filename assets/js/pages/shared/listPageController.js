@@ -1,4 +1,4 @@
-import { getCategoryById, getUserDisplayName, MAP_ACCENT } from '../../config.js?v=159';
+import { getCategoryById, getUserDisplayName, MAP_ACCENT } from '../../config.js?v=160';
 import { getListPreferences, saveListPreferences } from '../../lib/user-profile.js?v=159';
 import { formatItemPrice, formatListItemPrice, compareItemsByPrice } from '../../lib/price-format.js?v=159';
 import { ensureItems, hasCachedItems, getCachedItems, findCachedItemById } from '../../data/appDataCache.js?v=159';
@@ -1582,7 +1582,7 @@ export function createListPageController(config) {
     });
 
     if (mapTabOptions) {
-      const { createCategoryMapTab } = await import('./category-map-tab.js?v=159');
+      const { createCategoryMapTab } = await import('./category-map-tab.js?v=164');
       categoryMapTab = createCategoryMapTab({
         ...mapTabOptions,
         categoryId,

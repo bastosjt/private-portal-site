@@ -3,7 +3,7 @@
  * (PlaneGeometry 1.5×1.5 · 200 segments · caméra fixe · pas de post-process blur)
  */
 import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
-import { normalizeAppTheme } from './config.js?v=159';
+import { normalizeAppTheme } from './config.js?v=160';
 
 const GRADIENT_THEMES = {
   navy: {

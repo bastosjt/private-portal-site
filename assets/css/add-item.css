@@ -1016,15 +1016,21 @@ body.route-no-fab .fab {
   .add-modal-overlay {
     padding: 0;
     align-items: flex-end;
+    min-height: 100%;
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
   }
 
   .add-modal {
+    position: relative;
     width: 100%;
     max-width: none;
     max-height: min(94dvh, 100%);
     border-radius: var(--radius-md) var(--radius-md) 0 0;
-    /* Même espace bas que la bottom-nav (bandeau surface sous le contenu) */
-    padding-bottom: var(--bottom-nav-bottom-gap);
+    border-bottom: 0;
+    overflow: visible;
+    /* Le fond du sheet continue jusqu’au bord bas, le contenu reste au-dessus du home indicator */
+    padding-bottom: var(--safe-area-bottom);
     /* Sheet natif : slide only, pas de fade/scale */
     transform: translate3d(0, 100%, 0);
     opacity: 1;
@@ -1032,6 +1038,19 @@ body.route-no-fab .fab {
       0 -4px 24px rgba(0, 0, 0, 0.45),
       inset 1px 1px 0 rgba(255, 255, 255, 0.02);
     transition: transform 0.48s var(--ease-out-expo);
+  }
+
+  /* iPhone : le viewport peut s’arrêter avant le bord physique. On prolonge le fond du sheet. */
+  .add-modal::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - 1px);
+    height: 140px;
+    background: var(--glass-modal-edge, var(--bg));
+    pointer-events: none;
+    z-index: 0;
   }
 
   .add-modal-overlay.is-active .add-modal {
@@ -1101,8 +1120,10 @@ body.route-no-fab .fab {
   .add-modal:has(.add-form) {
     max-height: none;
     height: 100dvh;
+    min-height: 100%;
+    min-height: -webkit-fill-available;
     border-radius: 0;
-    padding-bottom: var(--bottom-nav-bottom-gap);
+    padding-bottom: var(--safe-area-bottom);
     padding-top: env(safe-area-inset-top, 0px);
   }
 
@@ -1918,7 +1939,7 @@ body.route-no-fab .fab {
   max-height: none;
   height: 100dvh;
   border-radius: 0;
-  padding-bottom: var(--bottom-nav-bottom-gap);
+  padding-bottom: var(--safe-area-bottom);
   padding-top: env(safe-area-inset-top, 0px);
   transform: none;
   opacity: 1;

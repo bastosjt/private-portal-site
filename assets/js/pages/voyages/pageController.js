@@ -1,17 +1,17 @@
-import { getCategoryById } from '../../config.js?v=159';
+import { getCategoryById } from '../../config.js?v=160';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 import { renderTravelTypeIcon } from './IconsType.js?v=159';
 import {
   createCategoryStatusFilterOptions,
   getCategoryStatusLabels,
 } from '../../lib/category-status-labels.js?v=159';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=164';
 import {
   createListFilterSections,
   createListPageLabels,
 } from '../shared/listPageBoilerplate.js?v=159';
 import { renderPinLocation, renderGlobeLocation } from '../shared/listLocation.js?v=159';
-import { createMapTabOptions } from '../shared/listMapSection.js?v=159';
+import { createMapTabOptions } from '../shared/listMapSection.js?v=164';
 import { createGeoListPageDom } from '../shared/listPageDom.js?v=159';
 import {
   renderTravelListTypeIcon,

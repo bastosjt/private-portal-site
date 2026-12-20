@@ -1,13 +1,13 @@
 const APP_STYLESHEETS = [
   'assets/css/home.css?v=102',
-  'assets/css/activities.css?v=131',
+  'assets/css/activities.css?v=134',
   'assets/css/item-author.css?v=8',
-  'assets/css/add-item.css?v=80',
+  'assets/css/add-item.css?v=81',
   'assets/css/settings.css?v=28',
-  'assets/css/bottom-nav.css?v=45',
+  'assets/css/bottom-nav.css?v=48',
 ];
 
-const GLASS_THEME_HREF = 'assets/css/app-glass-theme.css?v=46';
+const GLASS_THEME_HREF = 'assets/css/app-glass-theme.css?v=51';
 
 function loadStylesheet(href) {
   const existing = document.querySelector(`link[rel="stylesheet"][href="${href}"]`);

@@ -13,7 +13,7 @@ import { initSpaceSettings, clearSpaceSettingsCache } from './lib/space-settings
 import { initUserLocationAtLaunch, clearUserLocationState } from './lib/user-location.js?v=159';
 import { releaseStalePageScrollLock } from './lib/scroll-lock.js?v=159';
 import { initAppTheme } from './lib/app-theme.js?v=159';
-import { resetMapWarmup } from './pages/carte/map-warmup.js?v=159';
+import { resetMapWarmup } from './pages/carte/map-warmup.js?v=164';
 import { renderBottomNav, initBottomNav, updateBottomNavActive } from './bottom-nav.js?v=159';
 import { initAddItem } from './ui/add-item.js?v=159';
 import {

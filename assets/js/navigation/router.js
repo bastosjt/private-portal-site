@@ -1,4 +1,4 @@
-import { NAV_ITEMS, SETTINGS_ITEM } from '../config.js?v=159';
+import { NAV_ITEMS, SETTINGS_ITEM } from '../config.js?v=160';
 
 export const EXPLORER_ROUTE = 'explorer';
 const DEFAULT_ROUTE = 'accueil';

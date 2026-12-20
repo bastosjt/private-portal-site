@@ -1,4 +1,4 @@
-import { APP_NAME, SPLASH_MIN_DURATION_MS } from '../config.js?v=159';
+import { APP_NAME, SPLASH_MIN_DURATION_MS } from '../config.js?v=160';
 import { createLoveHeartsController } from '../lib/love-hearts.js?v=159';
 import { waitForTransition } from '../lib/transitions.js?v=159';
 

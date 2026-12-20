@@ -4,8 +4,8 @@ import {
   fitMapToVisibleMarkers,
   isTravelModeActive,
   setTravelModeState,
-} from './map-markers.js?v=159';
-import { focusMapOnUserLocation } from './interactive-map.js?v=159';
+} from './map-markers.js?v=164';
+import { focusMapOnUserLocation } from './interactive-map.js?v=164';
 import { initMapTravelModePicker } from './map-travel-mode-picker.js?v=159';
 
 function getTravelLabel(travel) {

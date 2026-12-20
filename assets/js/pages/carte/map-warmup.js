@@ -1,8 +1,8 @@
 import { ensureMapDataReady, getMapMarkersFromCache } from '../../data/appDataCache.js?v=159';
-import { ensureMapLibre, getMapLibre } from '../../lib/map-bootstrap.js?v=159';
+import { ensureMapLibre, getMapLibre } from '../../lib/map-bootstrap.js?v=164';
 import { getUserLocationLngLat, hydrateUserLocationFromCache } from '../../lib/user-location.js?v=159';
 import { getOurSpaceMapStyle } from './map-style.js?v=159';
-import { MAP_FALLBACK_CENTER } from './map-markers.js?v=159';
+import { MAP_FALLBACK_CENTER } from './map-markers.js?v=164';
 import { preloadMapMarkerImages, resetMapMarkerImages } from './map-marker-images.js?v=159';
 
 const PREWARM_ZOOM = 14;

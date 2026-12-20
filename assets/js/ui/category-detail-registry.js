@@ -1,4 +1,4 @@
-import { getCategoryById, BASE_THEME } from '../config.js?v=159';
+import { getCategoryById, BASE_THEME } from '../config.js?v=160';
 import { initActivityDetail } from './activity-detail.js?v=159';
 import { initRestaurantDetail } from './restaurant-detail.js?v=159';
 import { initMovieDetail } from './movie-detail.js?v=159';

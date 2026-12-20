@@ -1,4 +1,4 @@
-import { BASE_THEME, COUPLE_START_DATE, MAP_THEME, getCategoryById, getUserDisplayName } from '../../config.js?v=159';
+import { BASE_THEME, COUPLE_START_DATE, MAP_THEME, getCategoryById, getUserDisplayName } from '../../config.js?v=160';
 import {
   ensurePrefetch,
   findCachedItemById,
@@ -6,7 +6,7 @@ import {
   countGeolocatedPlacesFromCache,
 } from '../../data/appDataCache.js?v=159';
 import { getUserLocationLngLat, onUserLocationChange } from '../../lib/user-location.js?v=159';
-import { MAP_FALLBACK_CENTER } from '../carte/map-markers.js?v=159';
+import { MAP_FALLBACK_CENTER } from '../carte/map-markers.js?v=164';
 import { initCustomOptions, getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
 import { animateCount, animateCountElements } from '../../lib/animate-count.js?v=159';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
@@ -21,13 +21,13 @@ import {
 import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js?v=159';
 import { initAddItem } from '../../ui/add-item.js?v=159';
 import { sidebarIcon } from '../../ui/sidebar.js?v=159';
-import { warmMapForApp } from '../carte/map-warmup.js?v=159';
+import { warmMapForApp } from '../carte/map-warmup.js?v=164';
 import {
   destroyHomeMapPreview,
   initHomeMapPreview,
   isHomeMapPreviewActive,
   syncHomeMapPreview,
-} from './home-map-preview.js?v=159';
+} from './home-map-preview.js?v=164';
 import { destroyDaysStoryLoveHearts, initDaysStoryLoveHearts } from './days-story-love.js?v=159';
 import { renderExplorerSection } from '../../ui/explorer-section.js?v=159';
 import { setPageHeaderSub, setPageHeaderTitle } from '../../ui/page-header.js?v=159';

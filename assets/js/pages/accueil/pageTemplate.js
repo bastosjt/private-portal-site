@@ -1,4 +1,4 @@
-import { BASE_THEME } from '../../config.js?v=159';
+import { BASE_THEME } from '../../config.js?v=160';
 import { EXPLORER_SECTION_HTML } from '../../ui/explorer-section.js?v=159';
 
 export const HOME_VIEW_HTML = `

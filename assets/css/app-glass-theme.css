@@ -29,6 +29,7 @@ body.auth-page[data-app-theme="navy"] {
     rgba(6, 32, 69, 0.86) 48%,
     rgba(4, 24, 48, 0.92) 100%
   );
+  --glass-modal-edge: #041830;
   --glass-modal-overlay: rgba(2, 12, 28, 0.72);
   --surface-modal: rgba(8, 40, 82, 0.84);
   --map-preview-base: var(--bg);
@@ -134,7 +135,7 @@ body.app-page[data-app-theme="navy"] .bottom-nav-glass {
 }
 
 body.app-page[data-app-theme="navy"] .bottom-nav-shape {
-  color: transparent;
+  color: color-mix(in srgb, var(--chrome-bg) 88%, black);
   filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.12));
   box-shadow: none;
 }
@@ -189,7 +190,7 @@ body.app-page[data-app-theme="navy"] .bottom-nav-fab.is-pressed svg {
 }
 
 body.app-page[data-app-theme="navy"].modal-open .bottom-nav {
-  opacity: 1;
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -577,6 +578,7 @@ body.app-page[data-app-theme="orange"] {
     rgba(50, 18, 8, 0.86) 48%,
     rgba(36, 12, 5, 0.92) 100%
   );
+  --glass-modal-edge: #240c05;
   --glass-modal-overlay: rgba(40, 12, 2, 0.72);
   --surface-modal: rgba(58, 20, 8, 0.84);
   --map-preview-base: var(--bg);
@@ -733,7 +735,7 @@ body.app-page[data-app-theme="orange"] .bottom-nav-fab.is-pressed svg {
 }
 
 body.app-page[data-app-theme="orange"].modal-open .bottom-nav {
-  opacity: 1;
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -1121,6 +1123,7 @@ body.app-page[data-app-theme="sunset"] {
     rgba(138, 58, 12, 0.86) 48%,
     rgba(105, 42, 8, 0.92) 100%
   );
+  --glass-modal-edge: #692a08;
   --glass-modal-overlay: rgba(85, 34, 4, 0.72);
   --surface-modal: rgba(148, 64, 14, 0.84);
   --map-preview-base: var(--bg);
@@ -1277,7 +1280,7 @@ body.app-page[data-app-theme="sunset"] .bottom-nav-fab.is-pressed svg {
 }
 
 body.app-page[data-app-theme="sunset"].modal-open .bottom-nav {
-  opacity: 1;
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -1677,6 +1680,7 @@ body.app-page[data-app-theme="forest"] {
     rgba(30, 56, 44, 0.86) 48%,
     rgba(22, 44, 34, 0.92) 100%
   );
+  --glass-modal-edge: #162c22;
   --glass-modal-overlay: rgba(16, 32, 26, 0.72);
   --surface-modal: rgba(46, 76, 60, 0.84);
   --map-preview-base: var(--bg);
@@ -1833,7 +1837,7 @@ body.app-page[data-app-theme="forest"] .bottom-nav-fab.is-pressed svg {
 }
 
 body.app-page[data-app-theme="forest"].modal-open .bottom-nav {
-  opacity: 1;
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -2233,6 +2237,7 @@ body.app-page[data-app-theme="violet"] {
     rgba(38, 24, 56, 0.86) 48%,
     rgba(28, 18, 42, 0.92) 100%
   );
+  --glass-modal-edge: #1c122a;
   --glass-modal-overlay: rgba(18, 12, 28, 0.72);
   --surface-modal: rgba(56, 40, 80, 0.84);
   --map-preview-base: var(--bg);
@@ -2389,7 +2394,7 @@ body.app-page[data-app-theme="violet"] .bottom-nav-fab.is-pressed svg {
 }
 
 body.app-page[data-app-theme="violet"].modal-open .bottom-nav {
-  opacity: 1;
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -2789,6 +2794,7 @@ body.app-page[data-app-theme="pink"] {
     rgba(56, 24, 40, 0.86) 48%,
     rgba(42, 18, 32, 0.92) 100%
   );
+  --glass-modal-edge: #2a1220;
   --glass-modal-overlay: rgba(28, 12, 22, 0.72);
   --surface-modal: rgba(80, 40, 64, 0.84);
   --map-preview-base: var(--bg);
@@ -2945,7 +2951,7 @@ body.app-page[data-app-theme="pink"] .bottom-nav-fab.is-pressed svg {
 }
 
 body.app-page[data-app-theme="pink"].modal-open .bottom-nav {
-  opacity: 1;
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -3345,6 +3351,7 @@ body.app-page[data-app-theme="midnight"] {
     rgba(14, 16, 24, 0.86) 48%,
     rgba(10, 12, 18, 0.92) 100%
   );
+  --glass-modal-edge: #0a0c12;
   --glass-modal-overlay: rgba(6, 8, 12, 0.72);
   --surface-modal: rgba(24, 28, 40, 0.84);
   --map-preview-base: var(--bg);
@@ -3501,7 +3508,7 @@ body.app-page[data-app-theme="midnight"] .bottom-nav-fab.is-pressed svg {
 }
 
 body.app-page[data-app-theme="midnight"].modal-open .bottom-nav {
-  opacity: 1;
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -3877,7 +3884,8 @@ body.app-page[data-app-theme="midnight"] .settings-page .settings-theme-check {
 /* Fond = ancien masque SVG, avec la couleur et le contour de la nav actuelle. */
 body.app-page[data-app-theme] .bottom-nav-glass {
   display: block !important;
-  background: color-mix(in srgb, var(--bg) 78%, var(--glass-chrome-bg, var(--surface))) !important;
+  z-index: 1;
+  background: color-mix(in srgb, var(--chrome-bg, var(--bg)) 88%, black) !important;
   backdrop-filter: blur(28px) saturate(1.35);
   -webkit-backdrop-filter: blur(28px) saturate(1.35);
   box-shadow: var(--neu-up-sm);
@@ -3885,6 +3893,8 @@ body.app-page[data-app-theme] .bottom-nav-glass {
 
 body.app-page[data-app-theme] .bottom-nav-shape {
   display: block !important;
+  z-index: 0;
+  color: color-mix(in srgb, var(--chrome-bg, var(--bg)) 88%, black) !important;
 }
 
 body.app-page[data-app-theme] .bottom-nav-item .sidebar-link-icon,
@@ -4210,6 +4220,7 @@ body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-over
 @media (max-width: 639px) {
   body.app-page[data-app-theme] :is(#add-modal-overlay, #profile-display-name-overlay, #profile-partner-nickname-overlay, #space-tagline-overlay) .add-modal {
     border-radius: 22px 22px 0 0;
+    border-bottom-width: 0;
   }
 }
 
@@ -4439,6 +4450,7 @@ body.app-page[data-app-theme] .cat-empty-cta:active {
 @media (max-width: 639px) {
   body.app-page[data-app-theme] :is(#activity-detail-overlay, #restaurant-detail-overlay, #movie-detail-overlay, #travel-detail-overlay, #wishlist-detail-overlay, #decoration-detail-overlay) .add-modal {
     border-radius: 22px 22px 0 0;
+    border-bottom-width: 0;
   }
 }
 
@@ -4535,6 +4547,7 @@ body.app-page[data-app-theme] .wishlist-photo-crop-footer .add-form-submit:activ
 @media (max-width: 639px) {
   body.app-page[data-app-theme] .wishlist-photo-crop-overlay .add-modal--photo-crop {
     border-radius: 22px 22px 0 0;
+    border-bottom-width: 0;
   }
 }
 
@@ -4766,6 +4779,7 @@ body.app-page[data-app-theme] .filter-modal-overlay .filter-apply-btn:active {
 @media (max-width: 639px) {
   body.app-page[data-app-theme] .filter-modal-overlay .add-modal.filter-modal {
     border-radius: 22px 22px 0 0;
+    border-bottom-width: 0;
   }
 }
 

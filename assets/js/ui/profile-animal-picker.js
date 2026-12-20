@@ -1,5 +1,5 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
-import { SETTINGS_THEME } from '../config.js?v=159';
+import { SETTINGS_THEME } from '../config.js?v=160';
 import {
   PROFILE_ANIMALS,
   PROFILE_ANIMAL_COLORS,

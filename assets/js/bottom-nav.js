@@ -1,4 +1,4 @@
-import { BASE_THEME, NAV_ITEMS } from './config.js?v=159';
+import { BASE_THEME, NAV_ITEMS } from './config.js?v=160';
 import { EXPLORER_ROUTE, getRouteFromHash } from './navigation/router.js?v=159';
 import { EXPLORER_CHILD_ROUTES } from './navigation/nav-request.js?v=159';
 import { renderNavIcon } from './lib/lucide-icon.js?v=159';

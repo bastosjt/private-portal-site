@@ -1,6 +1,6 @@
-import { MAP_ACCENT } from '../../config.js?v=159';
+import { MAP_ACCENT } from '../../config.js?v=160';
 import { getLngLatDeltaForRadiusKm } from '../../lib/geo-utils.js?v=159';
-import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle, waitForContainerSize } from '../../lib/map-bootstrap.js?v=159';
+import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle, waitForContainerSize } from '../../lib/map-bootstrap.js?v=164';
 import { getOurSpaceMapStyle } from '../carte/map-style.js?v=159';
 import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js?v=159';
 import {
@@ -8,13 +8,13 @@ import {
   destroyMapUserLocationLayer,
   syncMapUserLocationLayer,
 } from '../carte/map-user-location.js?v=159';
-import { warmMapForApp, ensureMapTilesPrewarmed } from '../carte/map-warmup.js?v=159';
+import { warmMapForApp, ensureMapTilesPrewarmed } from '../carte/map-warmup.js?v=164';
 import {
   MAP_FALLBACK_CENTER,
   MAP_LOCAL_RADIUS_KM,
   refreshMapMarkers,
   setIncludeTravelLinkedMarkers,
-} from '../carte/map-markers.js?v=159';
+} from '../carte/map-markers.js?v=164';
 import {
   getUserLocationLngLat,
   isUserLocationEnabled,

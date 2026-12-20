@@ -1,4 +1,4 @@
-import { MAP_THEME } from '../../config.js?v=159';
+import { MAP_THEME } from '../../config.js?v=160';
 import { initListFilters } from '../../ui/list-filters.js?v=159';
 import { initCustomOptions } from '../../lib/custom-types.js?v=159';
 import { getCachedItems } from '../../data/appDataCache.js?v=159';
@@ -12,7 +12,7 @@ import {
   refreshMapMarkers,
   setMapLayerVisible,
   setMapMarkerFilters,
-} from './map-markers.js?v=159';
+} from './map-markers.js?v=164';
 
 const STATUS_FILTER_OPTIONS = getMapStatusFilterOptions();
 

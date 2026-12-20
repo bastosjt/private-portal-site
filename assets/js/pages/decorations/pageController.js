@@ -1,24 +1,18 @@
-import { getCategoryById } from '../../config.js?v=159';
+import { getCategoryById } from '../../config.js?v=160';
 import { formatPrice } from '../../lib/price-format.js?v=159';
 import { renderDecorationListIcon } from './IconsType.js?v=159';
 import { initDecorationDetail } from '../../ui/decoration-detail.js?v=159';
-import { initWishlistControls } from '../wishlist/wishlist-controls.js?v=159';
-import { DEFAULT_PARTNER_NICKNAME_LABEL } from '../../lib/user-profile.js?v=159';
-import {
-  AUTHOR_FILTER_OPTIONS,
-  filterWishlistByAuthor,
-  getAuthorFilterOptions,
-} from '../wishlist/wishlistAuthorFilters.js?v=159';
 import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
 import {
+  createListFilterSections,
   createListPageLabels,
-  createSortOnlyFilterSections,
 } from '../shared/listPageBoilerplate.js?v=159';
-import { createWishlistPageDom } from '../shared/listPageDom.js?v=159';
+import { createListOnlyPageDom } from '../shared/listPageDom.js?v=159';
 import { createDotJoinedListMetaRenderer } from '../shared/listMetaRenderers.js?v=159';
 import { createTodoListPageStatus } from '../shared/todoListPageSetup.js?v=159';
 
-const { statusLabels: DECORATION_STATUS } = createTodoListPageStatus('decorations');
+const { statusLabels: DECORATION_STATUS, statusFilterOptions: STATUS_FILTER_OPTIONS } =
+  createTodoListPageStatus('decorations');
 
 const SORT_OPTIONS = DEFAULT_SORT_OPTIONS.filter((opt) => opt.id === 'alpha' || opt.id === 'recent');
 
@@ -28,19 +22,6 @@ function getDecorationPriceLabel(item) {
   const label = formatPrice(raw);
   if (/^gratuit$/i.test(label.trim())) return '';
   return label;
-}
-
-const decorationsDom = createWishlistPageDom('decorations');
-
-function getDecorationAuthorOptions(viewerUid) {
-  return getAuthorFilterOptions(viewerUid, {
-    mineAriaLabel: 'Mes décorations',
-    partnerAriaLabel: (nickname) => (
-      nickname === DEFAULT_PARTNER_NICKNAME_LABEL
-        ? 'Décorations du partenaire'
-        : `Décorations de ${nickname}`
-    ),
-  });
 }
 
 const { renderListMeta: renderDecorationListMeta } = createDotJoinedListMetaRenderer({
@@ -58,41 +39,22 @@ const { init, destroy, refresh } = createListPageController({
   categoryId: 'decorations',
   collection: 'decorations',
   theme: getCategoryById('decorations')?.theme || 'nature',
-  dom: decorationsDom,
-  authorPanels: decorationsDom.authorPanels,
+  dom: createListOnlyPageDom('decorations'),
   itemIdAttr: 'data-decoration-id',
   enablePick: false,
   useTodoHeaderSubtitle: true,
-  filterByStatus: filterWishlistByAuthor,
-  filterBadgeExcludeKeys: ['status'],
   filterFieldKeys: ['type', 'piece'],
   sortOptions: SORT_OPTIONS,
-  statusFilterOptions: AUTHOR_FILTER_OPTIONS,
-  filterDefaults: { type: [], piece: [], status: 'mine', progress: 'todo' },
-  listControlsMount: (api, signal) => initWishlistControls({
-    signal,
-    segmentsId: decorationsDom.viewSwitchId,
-    getSegmentOptions: () => getDecorationAuthorOptions(api.getViewerUid?.()),
-    getFilterState: api.getFilterState,
-    setAuthor: api.setStatus,
-  }),
-  getFilterSections: (helpers) => [
-    {
-      id: 'progress',
-      label: 'Statut',
-      mode: 'single',
-      collapsible: false,
-      options: [
-        { value: 'all', label: 'Tout' },
-        { value: 'todo', label: DECORATION_STATUS.todo },
-        { value: 'done', label: DECORATION_STATUS.done },
-      ],
-    },
-    ...createSortOnlyFilterSections(SORT_OPTIONS, [
+  statusFilterOptions: STATUS_FILTER_OPTIONS,
+  filterDefaults: { type: [], piece: [], status: 'todo' },
+  getFilterSections: createListFilterSections({
+    statusOptions: STATUS_FILTER_OPTIONS,
+    sortOptions: SORT_OPTIONS,
+    fields: [
       { id: 'type', label: 'Type' },
       { id: 'piece', label: 'Pièce' },
-    ])(helpers),
-  ],
+    ],
+  }),
   labels: createListPageLabels({
     filterToolbarAria: 'Filtrer et trier les décorations',
     countSingular: 'décoration',

@@ -17,7 +17,7 @@ import { renderTravelTypeIcon } from './IconsType.js?v=159';
 import { initTravelDetail } from '../../ui/travel-detail.js?v=159';
 import { initActivityDetail } from '../../ui/activity-detail.js?v=159';
 import { initRestaurantDetail } from '../../ui/restaurant-detail.js?v=159';
-import { getCategoryById } from '../../config.js?v=159';
+import { getCategoryById } from '../../config.js?v=160';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 
 const TRAVEL_STATUS = getCategoryStatusLabels('travels');

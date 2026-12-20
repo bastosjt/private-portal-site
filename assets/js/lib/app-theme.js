@@ -1,11 +1,11 @@
-import { APP_THEMES, DEFAULT_APP_THEME, getAppThemeChromeColor, normalizeAppTheme } from '../config.js?v=159';
+import { APP_THEMES, DEFAULT_APP_THEME, getAppThemeChromeColor, normalizeAppTheme } from '../config.js?v=160';
 import {
   getCurrentUserUid,
   getUserAppTheme,
   setUserAppTheme,
 } from './user-profile.js?v=159';
 
-export { normalizeAppTheme } from '../config.js?v=159';
+export { normalizeAppTheme } from '../config.js?v=160';
 
 const LAST_USER_KEY = 'app-last-uid';
 

@@ -1,4 +1,4 @@
-import { NAV_ITEMS } from '../config.js?v=159';
+import { NAV_ITEMS } from '../config.js?v=160';
 import { sidebarIcon } from '../ui/sidebar.js?v=159';
 
 export function getPlaceholderViewHtml(routeId) {

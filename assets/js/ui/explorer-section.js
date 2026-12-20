@@ -1,4 +1,4 @@
-import { HOME_CATEGORIES, MAP_THEME } from '../config.js?v=159';
+import { HOME_CATEGORIES, MAP_THEME } from '../config.js?v=160';
 import {
   countGeolocatedPlacesFromCache,
   getCachedItems,

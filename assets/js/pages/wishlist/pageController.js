@@ -1,4 +1,4 @@
-import { getCategoryById } from '../../config.js?v=159';
+import { getCategoryById } from '../../config.js?v=160';
 import { formatListItemPrice, formatPrice } from '../../lib/price-format.js?v=159';
 import { renderWishlistListIcon } from './IconsType.js?v=159';
 import { initWishlistDetail } from '../../ui/wishlist-detail.js?v=159';

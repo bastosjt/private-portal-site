@@ -18,10 +18,10 @@ import {
   showMapControlFeedback,
   syncMapLayerButtons,
   syncMapTravelModeButton,
-} from './interactive-map.js?v=159';
-import { ensureMapTilesPrewarmed } from './map-warmup.js?v=159';
-import { destroyMapFilters, initMapFilters, onMapLayerToggled, updateMapFilterBadge } from './map-filters.js?v=159';
-import { destroyMapSearch, initMapSearch } from './map-search.js?v=159';
+} from './interactive-map.js?v=164';
+import { ensureMapTilesPrewarmed } from './map-warmup.js?v=164';
+import { destroyMapFilters, initMapFilters, onMapLayerToggled, updateMapFilterBadge } from './map-filters.js?v=164';
+import { destroyMapSearch, initMapSearch } from './map-search.js?v=164';
 import { nextFrame } from '../../lib/transitions.js?v=159';
 import { setPageHeaderSub } from '../../ui/page-header.js?v=159';
 import {
@@ -32,9 +32,9 @@ import {
   setMapMarkerSelectionPrunedHandler,
   setSelectedMapMarker,
   tryInitialMapFit,
-} from './map-markers.js?v=159';
-import { isMapPinMoveActive, startMapPinMove, stopMapPinMove } from './map-pin-move.js?v=159';
-import { initMapTravelModeControls } from './map-travel-mode.js?v=159';
+} from './map-markers.js?v=164';
+import { isMapPinMoveActive, startMapPinMove, stopMapPinMove } from './map-pin-move.js?v=164';
+import { initMapTravelModeControls } from './map-travel-mode.js?v=164';
 import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js?v=159';
 
 const MAP_DETAIL_CATEGORIES = ['activities', 'restaurants', 'travels'];

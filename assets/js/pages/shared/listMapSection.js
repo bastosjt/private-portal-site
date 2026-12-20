@@ -144,6 +144,26 @@ export function renderAuthorListViewBlock({
   });
 }
 
+export function renderListMapViewSwitch({
+  viewSwitchId,
+  viewListBtnId,
+  viewMapBtnId,
+  listPanelId,
+  mapPanelId,
+}) {
+  return `
+      <div class="act-view-switch" role="tablist" aria-label="Mode d'affichage" id="${viewSwitchId}">
+        <button type="button" class="act-view-switch-btn is-active" role="tab" id="${viewListBtnId}" aria-selected="true" aria-controls="${listPanelId}" data-view="list">
+          ${LIST_TAB_ICON}
+          <span>Liste</span>
+        </button>
+        <button type="button" class="act-view-switch-btn" role="tab" id="${viewMapBtnId}" aria-selected="false" aria-controls="${mapPanelId}" data-view="map">
+          ${MAP_TAB_ICON}
+          <span>Carte</span>
+        </button>
+      </div>`;
+}
+
 /**
  * Onglets Liste/Carte + bloc filtres + panneaux liste/carte embarquée.
  */
@@ -160,6 +180,7 @@ export function renderListMapViewBlock({
   emptyTitle = 'Aucune adresse géolocalisée',
   emptyHint,
   listSub = 'Votre liste complète',
+  includeViewSwitch = true,
 }) {
   const mapCanvasId = `${prefix}-map-canvas`;
   const mapControlsId = `${prefix}-map-controls`;
@@ -171,18 +192,20 @@ export function renderListMapViewBlock({
           <div class="act-view-panel" id="${mapPanelId}" role="tabpanel" aria-labelledby="${viewMapBtnId}" hidden aria-hidden="true">
             <div class="act-cat-panel act-cat-panel--map">
               <div class="act-category-map">
-                <div class="act-category-map-body">
+                <div class="act-category-map-body is-map-loading">
                   <div class="act-category-map-canvas" id="${mapCanvasId}" aria-label="${mapAriaLabel}"></div>
-                  <div class="act-category-map-controls hidden" id="${mapControlsId}" hidden>
-                    <button type="button" class="act-category-map-control cat-panel-icon url-import-preview__price-badge" data-map-action="fit-all" aria-label="${fitAllAriaLabel}">
+                  <div class="map-load-veil" aria-hidden="true"></div>
+                  <div class="map-load-grid" aria-hidden="true"></div>
+                  <div class="map-vignette" aria-hidden="true"></div>
+                  <div class="act-category-map-controls map-dock hidden" id="${mapControlsId}" hidden>
+                    <button type="button" class="map-dock-btn map-dock-btn--view" data-map-action="fit-all" aria-label="${fitAllAriaLabel}">
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
                       </svg>
                     </button>
-                    <button type="button" class="act-category-map-control cat-panel-icon url-import-preview__price-badge" data-map-action="locate" aria-label="Centrer sur ma position">
+                    <button type="button" class="map-dock-btn map-dock-btn--view" data-map-action="locate" aria-label="Centrer sur ma position">
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11z"/>
-                        <circle cx="12" cy="10" r="3"/>
+                        <polygon points="3 11 22 2 13 21 11 13 3 11"/>
                       </svg>
                     </button>
                   </div>
@@ -200,16 +223,13 @@ export function renderListMapViewBlock({
           </div>`;
 
   return `
-      <div class="act-view-switch" role="tablist" aria-label="Mode d'affichage" id="${viewSwitchId}">
-        <button type="button" class="act-view-switch-btn is-active" role="tab" id="${viewListBtnId}" aria-selected="true" aria-controls="${listPanelId}" data-view="list">
-          ${LIST_TAB_ICON}
-          <span>Liste</span>
-        </button>
-        <button type="button" class="act-view-switch-btn" role="tab" id="${viewMapBtnId}" aria-selected="false" aria-controls="${mapPanelId}" data-view="map">
-          ${MAP_TAB_ICON}
-          <span>Carte</span>
-        </button>
-      </div>
+      ${includeViewSwitch ? renderListMapViewSwitch({
+        viewSwitchId,
+        viewListBtnId,
+        viewMapBtnId,
+        listPanelId,
+        mapPanelId,
+      }) : ''}
       ${renderListViewBlock({
         prefix,
         listPanelId,

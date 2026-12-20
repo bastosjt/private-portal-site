@@ -433,7 +433,16 @@ function runPinFadeTransition(map, nextEntries, fadeInKeys, fadeOutEntries, { fa
 }
 
 function isInteractiveMap(map) {
-  return map?.getContainer?.()?.id === 'interactive-map';
+  const container = map?.getContainer?.();
+  if (!container) return false;
+  return container.id === 'interactive-map' || Boolean(container.closest('.act-category-map-body'));
+}
+
+function isMapCanvasReady(map) {
+  const container = map?.getContainer?.();
+  if (!container) return false;
+  if (container.classList.contains('is-map-ready')) return true;
+  return Boolean(container.closest('.act-category-map-body')?.classList.contains('is-map-ready'));
 }
 
 function getPinOrigin(map) {
@@ -559,7 +568,7 @@ function syncMarkerSourceNow(map, { animate = false } = {}) {
   }
 
   if (isFirstSync && !prefersReducedPinMotion() && nextEntries.size > 0) {
-    if (isInteractiveMap(map) && !map.getContainer().classList.contains('is-map-ready')) {
+    if (isInteractiveMap(map) && !isMapCanvasReady(map)) {
       cancelPinFadeAnimation();
       holdPinsHidden(map, nextEntries);
       markersEverSynced = true;

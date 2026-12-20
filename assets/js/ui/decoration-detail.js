@@ -1,4 +1,4 @@
-import { getCategoryById } from '../config.js?v=159';
+import { getCategoryById } from '../config.js?v=160';
 import { devError } from '../lib/dev-log.js?v=159';
 import { formatPrice } from '../lib/price-format.js?v=159';
 import { sanitizeHttpsUrl, sanitizeImageUrl } from '../lib/safe-url.js?v=159';

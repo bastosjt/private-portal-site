@@ -1,4 +1,4 @@
-import { NAV_ITEMS, APP_NAME, SETTINGS_ITEM } from '../config.js?v=159';
+import { NAV_ITEMS, APP_NAME, SETTINGS_ITEM } from '../config.js?v=160';
 import { getSpaceTagline } from '../lib/space-settings.js?v=159';
 import { getRouteFromHash } from '../navigation/router.js?v=159';
 import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';

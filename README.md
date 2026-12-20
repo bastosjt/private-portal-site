@@ -2,7 +2,7 @@
 
 Application web privée à deux. Idées, lieux et envies communes, synchronisés en temps réel, avec carte interactive.
 
-**Version** `2.8.0` · SPA JavaScript, Firebase, MapLibre · GitHub Pages
+**Version** `2.8.1` · SPA JavaScript, Firebase, MapLibre · GitHub Pages
 
 ## Fonctionnalités
 
@@ -49,6 +49,18 @@ python3 -m http.server 8080
 
 ## Versions
 
+### 2.8.1
+
+- Chargement plus léger : styles différés, pages préchargées, carte préchauffée
+- Arrivée des pages en fondu, fond déjà visible pendant le splash
+- Décorations : une seule liste commune
+- Voyages : Liste / Carte au-dessus des destinations, carte avec le chargement de la carte interactive
+- Téléphone : barre du bas collée au bord de l’écran
+- Modales du bas : fond continu jusqu’en bas de l’écran
+
+<details>
+<summary>Versions précédentes</summary>
+
 ### 2.8.0
 
 - Nouvelle DA glass sur l’accueil, les listes, les fiches, les filtres et le splash
@@ -56,9 +68,6 @@ python3 -m http.server 8080
 - Countdown de retrouvailles
 - Filtres rapides et transitions de listes
 - Point de localisation carte modernisé
-
-<details>
-<summary>Versions précédentes</summary>
 
 ### 2.7.2
 - Wishlist : panneau partenaire vide au chargement

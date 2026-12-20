@@ -1,4 +1,4 @@
-import { getCategoryById } from '../../config.js?v=159';
+import { getCategoryById } from '../../config.js?v=160';
 import { renderMovieTypeIcon } from './IconsType.js?v=159';
 import { initMovieDetail } from '../../ui/movie-detail.js?v=159';
 import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';

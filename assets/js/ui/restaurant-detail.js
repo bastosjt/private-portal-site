@@ -1,4 +1,4 @@
-import { getCategoryById } from '../config.js?v=159';
+import { getCategoryById } from '../config.js?v=160';
 import { devError } from '../lib/dev-log.js?v=159';
 import { fetchRestaurantDetailMedia, canLoadRestaurantPlacePhoto, getPlacePhotoMediaFromItem } from '../lib/google-place-photo.js?v=159';
 import { createPlaceDetailMediaLoader } from './place-detail-media-loader.js?v=159';

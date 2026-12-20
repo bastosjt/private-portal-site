@@ -2,7 +2,7 @@ import { findCachedItemById, formatPlaceDistanceKm } from '../../data/appDataCac
 import { isTravelLinkedItem } from '../../lib/travel-link.js?v=159';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 import { getStraightLineDistanceKm } from '../../lib/geo-utils.js?v=159';
-import { ensureMapLibre, getMapLibre, waitForContainerSize } from '../../lib/map-bootstrap.js?v=159';
+import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle, waitForContainerSize } from '../../lib/map-bootstrap.js?v=164';
 import { getOurSpaceMapStyle } from '../carte/map-style.js?v=159';
 import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js?v=159';
 import {
@@ -11,11 +11,12 @@ import {
   getDisplayedMarkers,
   MAP_FALLBACK_CENTER,
   refreshMapMarkers,
+  releaseInteractivePinEntrance,
   setMapLayerVisible,
   setMapMarkerClickHandler,
   setMapMarkerFilters,
   setSelectedMapMarker,
-} from '../carte/map-markers.js?v=159';
+} from '../carte/map-markers.js?v=164';
 import {
   clearMapUserLocationLayer,
   destroyMapUserLocationLayer,
@@ -28,6 +29,7 @@ import {
   onUserLocationChange,
   requestUserLocationUpdate,
 } from '../../lib/user-location.js?v=159';
+import { ensureMapTilesPrewarmed, warmMapForApp } from '../carte/map-warmup.js?v=164';
 
 const MAP_PADDING = { top: 48, bottom: 64, left: 40, right: 40 };
 const MARKER_FOCUS_ZOOM = 15;
@@ -87,6 +89,11 @@ export function createCategoryMapTab({
   let mounted = false;
   let shouldAutoFit = true;
   let selectedItemId = null;
+  let cancelMapReveal = null;
+
+  function getMapBody() {
+    return document.getElementById(canvasId)?.closest('.act-category-map-body') || null;
+  }
 
   function getVisibleMarkers() {
     return getDisplayedMarkers().filter((marker) => {
@@ -186,6 +193,7 @@ export function createCategoryMapTab({
 
     canvasEl?.classList.toggle('hidden', !hasMarkers);
     canvasEl?.toggleAttribute('hidden', !hasMarkers);
+    canvasEl?.closest('.act-category-map-body')?.classList.toggle('is-map-empty', !hasMarkers);
     emptyEl?.classList.toggle('hidden', hasMarkers);
     emptyEl?.toggleAttribute('hidden', hasMarkers);
     controlsEl?.classList.toggle('hidden', !hasMarkers);
@@ -349,16 +357,29 @@ export function createCategoryMapTab({
     await waitForContainerSize(container);
     if (token !== initToken || !document.getElementById(canvasId)) return;
 
+    await ensureMapTilesPrewarmed();
+    if (token !== initToken || !document.getElementById(canvasId)) return;
+    void warmMapForApp();
+
+    const mapBody = getMapBody();
+    mapBody?.classList.remove('is-map-ready');
+    mapBody?.classList.add('is-map-loading');
+
     map = new maplibregl.Map({
       container,
       style: getOurSpaceMapStyle(),
       center: getUserLocationLngLat() || MAP_FALLBACK_CENTER,
       zoom: 11,
       minZoom: 3,
-      maxZoom: 16,
+      maxZoom: 19,
+      fadeDuration: 0,
       attributionControl: false,
       pitch: 0,
       bearing: 0,
+      dragRotate: true,
+      pitchWithRotate: false,
+      touchPitch: false,
+      touchRotate: true,
     });
 
     bindMapMarkerImageFallback(map);
@@ -371,6 +392,10 @@ export function createCategoryMapTab({
       if (token !== initToken || !map) return;
       map.resize();
       refreshMapView(filterState, { refit: true });
+      cancelMapReveal?.();
+      cancelMapReveal = revealMapCanvasWhenIdle(map, mapBody || container, {
+        onReveal: () => releaseInteractivePinEntrance(map),
+      });
     });
 
     map.on('dragstart', markUserAdjustedView);
@@ -415,6 +440,9 @@ export function createCategoryMapTab({
 
     destroy() {
       initToken += 1;
+      cancelMapReveal?.();
+      cancelMapReveal = null;
+      const mapBody = getMapBody();
       stopLocationListener?.();
       stopLocationListener = null;
       controlsAbort?.abort();
@@ -429,6 +457,7 @@ export function createCategoryMapTab({
         destroyMapUserLocationLayer(map);
         map.remove();
       }
+      mapBody?.classList.remove('is-map-loading', 'is-map-ready', 'is-map-empty');
       map = null;
       mounted = false;
       resetGlobalMapState(categoryId);

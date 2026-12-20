@@ -1,4 +1,4 @@
-import { getCategoryById } from '../../config.js?v=159';
+import { getCategoryById } from '../../config.js?v=160';
 import { findCachedItemById } from '../../data/appDataCache.js?v=159';
 import { getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
@@ -12,7 +12,7 @@ import {
 import { getItemLocationLabel } from '../../lib/item-location.js?v=159';
 import { normalizeItemTags } from '../../lib/item-tags.js?v=159';
 import { normalizeSearchText } from '../../lib/normalize-search.js?v=159';
-import { getDisplayedMarkers } from './map-markers.js?v=159';
+import { getDisplayedMarkers } from './map-markers.js?v=164';
 import { renderMapMarkerTypeIcon } from './map-marker-images.js?v=159';
 
 const MAX_RESULTS = 8;

@@ -8,8 +8,8 @@ import {
   getUserDisplayName,
   SETTINGS_ITEM,
   SETTINGS_THEME,
-} from '../../config.js?v=159';
-import { resetMapWarmup } from '../carte/map-warmup.js?v=159';
+} from '../../config.js?v=160';
+import { resetMapWarmup } from '../carte/map-warmup.js?v=164';
 import {
   getCacheAgeMs,
   getCollectionCountFromCache,

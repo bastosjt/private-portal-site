@@ -65,10 +65,17 @@ body.app-page[data-app-theme] .settings-page .settings-menu-link {
 }
 
 body.app-page[data-app-theme] .add-modal {
-  background: var(--glass-modal-bg, var(--surface));
+  background-color: var(--glass-modal-edge, var(--bg));
+  background-image: var(--glass-modal-bg, none);
   border: 1px solid var(--surface-border, transparent);
   backdrop-filter: blur(calc(var(--glass-blur, 12px) + 6px)) saturate(1.18);
   -webkit-backdrop-filter: blur(calc(var(--glass-blur, 12px) + 6px)) saturate(1.18);
+}
+
+@media (max-width: 639px) {
+  body.app-page[data-app-theme] .add-modal {
+    border-bottom-width: 0;
+  }
 }
 
 body.app-page[data-app-theme] .add-modal-overlay {
@@ -83,6 +90,22 @@ body.app-page[data-app-theme] .confirm-delete-dialog {
 
 body.app-page[data-app-theme] .confirm-delete-overlay {
   background: var(--glass-modal-overlay, rgba(0, 0, 0, 0.55));
+}
+
+body.app-page[data-app-theme] .voyages-page .act-category-map-body {
+  background: var(--glass-panel-bg, var(--surface));
+  border-color: var(--surface-border, transparent);
+  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(1.12);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(1.12);
+  box-shadow: var(--neu-up-sm);
+}
+
+body.app-page[data-app-theme] .voyages-page .act-category-map-controls.map-dock {
+  background: var(--glass-chrome-bg, var(--surface));
+  border-color: var(--surface-border, transparent);
+  backdrop-filter: blur(var(--glass-blur, 12px)) saturate(1.12);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 12px)) saturate(1.12);
+  box-shadow: var(--neu-in);
 }
 
 /* Chrome opaque desktop / tablette - sidebar permanente + FAB (pas le bottom-nav mobile) */

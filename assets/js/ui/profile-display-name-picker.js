@@ -1,5 +1,5 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
-import { SETTINGS_THEME, getUserDisplayName } from '../config.js?v=159';
+import { SETTINGS_THEME, getUserDisplayName } from '../config.js?v=160';
 import { setUserDisplayName } from '../lib/user-profile.js?v=159';
 import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
 import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';

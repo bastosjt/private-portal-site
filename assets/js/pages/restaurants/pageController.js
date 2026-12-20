@@ -1,4 +1,4 @@
-import { getCategoryById } from '../../config.js?v=159';
+import { getCategoryById } from '../../config.js?v=160';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 import { renderRestaurantTypeIcon } from './IconsType.js?v=159';
 import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=159';

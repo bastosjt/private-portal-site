@@ -1,4 +1,4 @@
-import { MAP_ACCENT } from '../../config.js?v=159';
+import { MAP_ACCENT } from '../../config.js?v=160';
 import { getOurSpaceMapStyle } from './map-style.js?v=159';
 import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
 import {
@@ -25,10 +25,10 @@ import {
   resetMapMarkersState,
   setMapLayerVisible,
   setMapMarkerClickHandler,
-} from './map-markers.js?v=159';
-import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle } from '../../lib/map-bootstrap.js?v=159';
+} from './map-markers.js?v=164';
+import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle } from '../../lib/map-bootstrap.js?v=164';
 
-export { refreshTravelMapZones } from './map-markers.js?v=159';
+export { refreshTravelMapZones } from './map-markers.js?v=164';
 
 const DEFAULT_CENTER = MAP_FALLBACK_CENTER;
 const DEFAULT_ZOOM = 10;

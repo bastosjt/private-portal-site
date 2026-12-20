@@ -1,4 +1,4 @@
-import { MAP_ACCENT } from '../../config.js?v=159';
+import { MAP_ACCENT } from '../../config.js?v=160';
 
 const SOURCE_ID = 'user-location';
 const PULSE_LAYER_ID = 'user-location-pulse';

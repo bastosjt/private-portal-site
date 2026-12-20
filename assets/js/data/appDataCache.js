@@ -1,4 +1,4 @@
-import { HOME_CATEGORIES } from '../config.js?v=159';
+import { HOME_CATEGORIES } from '../config.js?v=160';
 import { fetchAllItems } from '../firebase/firestore.js?v=159';
 import { loadDailyPicks, resetDailyPicksLoadState } from '../firebase/dailyPicks.js?v=159';
 import { getStraightLineDistanceKm } from '../lib/geo-utils.js?v=159';

@@ -1,6 +1,6 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
 import { devWarn, devError } from '../lib/dev-log.js?v=159';
-import { HOME_CATEGORIES, getCategoryById, isPlaceLinkedAddressField } from '../config.js?v=159';
+import { HOME_CATEGORIES, getCategoryById, isPlaceLinkedAddressField } from '../config.js?v=160';
 import { addItem, updateItem } from '../firebase/firestore.js?v=159';
 import { patchCachedItem, upsertCachedItem, ensureItems, findCachedItemById } from '../data/appDataCache.js?v=159';
 import { setActiveTravelId } from '../lib/space-settings.js?v=159';

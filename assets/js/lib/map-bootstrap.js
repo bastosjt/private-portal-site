@@ -94,7 +94,7 @@ export function ensureMapStyles() {
   if (!mapStylesPromise) {
     mapStylesPromise = Promise.all([
       loadStylesheet('assets/css/maplibre-gl.css?v=1'),
-      loadStylesheet('assets/css/map.css?v=44'),
+      loadStylesheet('assets/css/map.css?v=45'),
     ]).catch((error) => {
       mapStylesPromise = null;
       throw error;
