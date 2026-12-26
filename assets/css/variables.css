@@ -101,8 +101,8 @@
   --ease-page-leave: cubic-bezier(0.4, 0, 1, 1);
   --duration-sidebar: 0.4s;
   --duration-overlay: 0.36s;
-  --duration-page: 0.4s;
-  --duration-page-leave: 0.22s;
+  --duration-page: 0.28s;
+  --duration-page-leave: 0.16s;
   --duration-step: 0.28s;
 
   --cat-on-accent: #0c1a22;

@@ -8,8 +8,8 @@ import {
   runPlacePhotoLoad,
   setCachedPlacePhotoMedia,
 } from './place-photo-cache.js?v=159';
-import { getItemPlacePhotoName, persistPlacePhotoName } from './place-photo-store.js?v=159';
-import { trackApiRequest } from './api-usage-tracker.js?v=159';
+import { getItemPlacePhotoName, persistPlacePhotoName } from './place-photo-store.js?v=160';
+import { trackApiRequest } from './api-usage-tracker.js?v=160';
 import { devWarn } from './dev-log.js?v=159';
 
 const PLACE_DETAILS_URL = 'https://places.googleapis.com/v1/places/';

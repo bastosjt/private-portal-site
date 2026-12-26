@@ -1,6 +1,6 @@
 import { escapeHtml } from './escape-html.js?v=159';
-import { applyAnimalAvatarStyles } from './profile-animal.js?v=159';
-import { getProfileAnimalEntry } from './user-profile.js?v=159';
+import { applyAnimalAvatarStyles } from './profile-animal.js?v=160';
+import { getProfileAnimalEntry } from './user-profile.js?v=160';
 import { renderNavIcon } from './lucide-icon.js?v=159';
 
 export function getInitialsFromEmail(email) {

@@ -1,13 +1,13 @@
-import { getCategoryById } from '../config.js?v=160';
+import { getCategoryById } from '../config.js?v=165';
 import { devError } from '../lib/dev-log.js?v=159';
-import { fetchActivityDetailMedia, canLoadActivityPlacePhoto, getPlacePhotoMediaFromItem } from '../lib/google-place-photo.js?v=159';
-import { createPlaceDetailMediaLoader } from './place-detail-media-loader.js?v=159';
+import { fetchActivityDetailMedia, canLoadActivityPlacePhoto, getPlacePhotoMediaFromItem } from '../lib/google-place-photo.js?v=160';
+import { createPlaceDetailMediaLoader } from './place-detail-media-loader.js?v=160';
 import { updateItem, deleteItem } from '../firebase/firestore.js?v=159';
-import { syncCachedItemWrite } from '../data/appDataCache.js?v=159';
+import { syncCachedItemWrite } from '../data/appDataCache.js?v=160';
 import { formatItemPrice, hasItemPrice } from '../lib/price-format.js?v=159';
-import { normalizeItemTags } from '../lib/item-tags.js?v=159';
-import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js?v=159';
-import { renderActivityScheduleNote } from '../pages/activites/scheduleDisplay.js?v=159';
+import { normalizeItemTags } from '../lib/item-tags.js?v=160';
+import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js?v=173';
+import { renderActivityScheduleNote } from '../pages/activites/scheduleDisplay.js?v=160';
 import { renderActivityTypeIcon } from '../pages/activites/IconsType.js?v=159';
 import { waitForTransition, nextFrame } from '../lib/transitions.js?v=159';
 import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
@@ -22,7 +22,7 @@ import {
   wrapDetailContentHtml,
   itemHasMapPin,
   confirmItemDeletion,
-} from './item-detail-shared.js?v=159';
+} from './item-detail-shared.js?v=160';
 import {
   createDetailListSelection,
   renderDetailBadge,
@@ -34,7 +34,7 @@ import {
   renderDetailTravelBadge,
   revealDetailPlacePhoto,
   showDetailMediaIconFallback,
-} from './category-detail-layout.js?v=159';
+} from './category-detail-layout.js?v=160';
 
 const COLLECTION = 'activities';
 const ITEM_ID_ATTR = 'data-activity-id';

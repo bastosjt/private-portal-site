@@ -1,33 +1,33 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
 import { devWarn, devError } from '../lib/dev-log.js?v=159';
-import { HOME_CATEGORIES, getCategoryById, isPlaceLinkedAddressField } from '../config.js?v=160';
+import { HOME_CATEGORIES, getCategoryById, isPlaceLinkedAddressField } from '../config.js?v=165';
 import { addItem, updateItem } from '../firebase/firestore.js?v=159';
-import { patchCachedItem, upsertCachedItem, ensureItems, findCachedItemById } from '../data/appDataCache.js?v=159';
-import { setActiveTravelId } from '../lib/space-settings.js?v=159';
+import { patchCachedItem, upsertCachedItem, ensureItems, findCachedItemById } from '../data/appDataCache.js?v=160';
+import { setActiveTravelId } from '../lib/space-settings.js?v=160';
 import { Timestamp } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
-import { sidebarIcon } from './sidebar.js?v=159';
-import { initFormAddressFields } from './address-autocomplete.js?v=159';
-import { initFormPlaceNameFields } from './place-name-autocomplete.js?v=159';
-import { initFormMovieTitleFields } from './movie-title-autocomplete.js?v=159';
+import { sidebarIcon } from './sidebar.js?v=160';
+import { initFormAddressFields } from './address-autocomplete.js?v=160';
+import { initFormPlaceNameFields } from './place-name-autocomplete.js?v=160';
+import { initFormMovieTitleFields } from './movie-title-autocomplete.js?v=160';
 import {
   resetMovieTitleImport,
   restoreMovieTitleImportFromDraft,
   syncMovieTitleImportFromItem,
-} from './movie-title-import.js?v=159';
+} from './movie-title-import.js?v=160';
 import {
   initFormPlaceMapsUrlFields,
   resetPlaceMapsUrlImport,
   restorePlaceMapsUrlImportFromDraft,
   syncPlaceMapsUrlImportFromItem,
-} from './place-maps-url-import.js?v=159';
+} from './place-maps-url-import.js?v=160';
 import {
   initFormWishlistPhotoFields,
   refreshWishlistPhotoFields,
   renderWishlistPhotoField,
 } from './wishlist-photo-field.js?v=159';
-import { initPlaceFieldSuggestions, clearPlaceFieldSuggestions, restorePlaceFieldSuggestionsFromDraft, hasPendingPlaceFieldSuggestions, getFirstPendingPlaceFieldSuggestion } from './place-field-suggestions.js?v=159';
+import { initPlaceFieldSuggestions, clearPlaceFieldSuggestions, restorePlaceFieldSuggestionsFromDraft, hasPendingPlaceFieldSuggestions, getFirstPendingPlaceFieldSuggestion } from './place-field-suggestions.js?v=160';
 import { initActivityScheduleFields, syncActivityScheduleFields } from './activity-schedule-fields.js?v=159';
-import { searchAddresses } from '../lib/address-search.js?v=159';
+import { searchAddresses } from '../lib/address-search.js?v=160';
 import { waitForTransition, nextFrame } from '../lib/transitions.js?v=159';
 import {
   initFormSelectFields,
@@ -36,7 +36,7 @@ import {
   renderSelectField,
   ADD_OPTION_VALUE,
   PLACEHOLDER_OPTION_VALUE,
-} from './select-custom.js?v=159';
+} from './select-custom.js?v=160';
 import { formatPrice, isMoneyField } from '../lib/price-format.js?v=159';
 import {
   isNameField,
@@ -54,7 +54,7 @@ import {
   renderPriceFieldInputWrap,
   validatePriceRangeFields,
 } from '../lib/form-price-field.js?v=159';
-import { getFieldOptionLabel } from '../lib/custom-types.js?v=159';
+import { getFieldOptionLabel } from '../lib/custom-types.js?v=173';
 import { getMapsUrl } from '../lib/item-location.js?v=159';
 import { getPlaceAddressFieldName } from '../lib/place-form-fields.js?v=159';
 import {
@@ -78,8 +78,8 @@ import {
   getMultiSelectFieldValues,
   renderMultiSelectField,
   setMultiSelectFieldValues,
-} from './multi-select-field.js?v=159';
-import { normalizeItemTags } from '../lib/item-tags.js?v=159';
+} from './multi-select-field.js?v=160';
+import { normalizeItemTags } from '../lib/item-tags.js?v=160';
 
 function renderField(field, categoryId) {
   const id = `add-field-${field.name}`;

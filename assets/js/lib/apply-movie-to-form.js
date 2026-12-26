@@ -1,6 +1,6 @@
 import { resolveAppGenresFromTmdb } from './tmdb-genre-mapping.js?v=159';
-import { getFieldOptionLabel, getCategoryFieldOptions } from './custom-types.js?v=159';
-import { setSelectFieldValue } from '../ui/select-custom.js?v=159';
+import { getFieldOptionLabel, getCategoryFieldOptions } from './custom-types.js?v=173';
+import { setSelectFieldValue } from '../ui/select-custom.js?v=160';
 import { updateMovieTitleFieldIcon } from './form-name-field.js?v=159';
 
 function shouldWriteField(el, onlyEmptyFields) {

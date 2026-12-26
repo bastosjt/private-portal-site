@@ -1,5 +1,5 @@
 import { updateItem } from '../firebase/firestore.js?v=159';
-import { patchCachedItem } from '../data/appDataCache.js?v=159';
+import { patchCachedItem } from '../data/appDataCache.js?v=160';
 import { devWarn } from './dev-log.js?v=159';
 
 export function getItemPlacePhotoName(item) {

@@ -1,5 +1,5 @@
 const APP_STYLESHEETS = [
-  'assets/css/home.css?v=102',
+  'assets/css/home.css?v=103',
   'assets/css/activities.css?v=134',
   'assets/css/item-author.css?v=8',
   'assets/css/add-item.css?v=81',

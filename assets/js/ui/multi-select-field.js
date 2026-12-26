@@ -8,9 +8,9 @@ import {
   getStorageKey,
   makeUniqueValue,
   slugifyLabel,
-} from '../lib/custom-types.js?v=159';
+} from '../lib/custom-types.js?v=173';
 import { formatOptionLabel, sortOptionsByLabel } from '../lib/options-labels.js?v=159';
-import { PLACEHOLDER_OPTION_VALUE } from './select-custom.js?v=159';
+import { PLACEHOLDER_OPTION_VALUE } from './select-custom.js?v=160';
 
 function getMergedOptions(categoryId, field, extra = []) {
   const options = getCategoryFieldOptions(categoryId, field.name);

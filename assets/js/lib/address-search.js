@@ -1,5 +1,5 @@
 import { buildGoogleMapsUrl } from './google-maps-url.js?v=159';
-import { trackApiRequest } from './api-usage-tracker.js?v=159';
+import { trackApiRequest } from './api-usage-tracker.js?v=160';
 
 const BAN_URL = 'https://api-adresse.data.gouv.fr/search/';
 const PHOTON_URL = 'https://photon.komoot.io/api/';

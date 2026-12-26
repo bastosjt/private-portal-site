@@ -1,13 +1,13 @@
-import { BASE_THEME, COUPLE_START_DATE, MAP_THEME, getCategoryById, getUserDisplayName } from '../../config.js?v=160';
+import { BASE_THEME, COUPLE_START_DATE, MAP_THEME, getCategoryById, getUserDisplayName } from '../../config.js?v=165';
 import {
   ensurePrefetch,
   findCachedItemById,
   getNearestMapPlacesFromCache,
   countGeolocatedPlacesFromCache,
-} from '../../data/appDataCache.js?v=159';
-import { getUserLocationLngLat, onUserLocationChange } from '../../lib/user-location.js?v=159';
-import { MAP_FALLBACK_CENTER } from '../carte/map-markers.js?v=164';
-import { initCustomOptions, getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
+} from '../../data/appDataCache.js?v=160';
+import { getUserLocationLngLat, onUserLocationChange } from '../../lib/user-location.js?v=160';
+import { MAP_FALLBACK_CENTER } from '../carte/map-markers.js?v=165';
+import { initCustomOptions, getFieldOptionLabel } from '../../lib/custom-types.js?v=173';
 import { animateCount, animateCountElements } from '../../lib/animate-count.js?v=159';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
@@ -17,29 +17,29 @@ import {
   getRouteFromHash,
   getPlaceFromHash,
   clearPlaceHash,
-} from '../../navigation/router.js?v=159';
-import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js?v=159';
-import { initAddItem } from '../../ui/add-item.js?v=159';
-import { sidebarIcon } from '../../ui/sidebar.js?v=159';
-import { warmMapForApp } from '../carte/map-warmup.js?v=164';
+} from '../../navigation/router.js?v=160';
+import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js?v=160';
+import { initAddItem } from '../../ui/add-item.js?v=160';
+import { sidebarIcon } from '../../ui/sidebar.js?v=160';
+import { warmMapForApp } from '../carte/map-warmup.js?v=165';
 import {
   destroyHomeMapPreview,
   initHomeMapPreview,
   isHomeMapPreviewActive,
   syncHomeMapPreview,
-} from './home-map-preview.js?v=164';
+} from './home-map-preview.js?v=165';
 import { destroyDaysStoryLoveHearts, initDaysStoryLoveHearts } from './days-story-love.js?v=159';
-import { renderExplorerSection } from '../../ui/explorer-section.js?v=159';
-import { setPageHeaderSub, setPageHeaderTitle } from '../../ui/page-header.js?v=159';
+import { renderExplorerSection } from '../../ui/explorer-section.js?v=160';
+import { setPageHeaderSub, setPageHeaderTitle } from '../../ui/page-header.js?v=160';
 import { renderActivityTypeIcon } from '../activites/IconsType.js?v=159';
 import {
   renderActivityListTypeIcon,
   renderTravelListTypeIcon,
-} from '../activites/scheduleDisplay.js?v=159';
+} from '../activites/scheduleDisplay.js?v=160';
 import { renderRestaurantTypeIcon } from '../restaurants/IconsType.js?v=159';
 import { renderTravelTypeIcon } from '../voyages/IconsType.js?v=159';
-import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=159';
-import { getDisplayNameForUid, getPartnerUid } from '../../lib/user-profile.js?v=159';
+import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=160';
+import { getDisplayNameForUid, getPartnerUid } from '../../lib/user-profile.js?v=160';
 
 const HOME_DETAIL_CATEGORIES = ['activities', 'restaurants', 'movies', 'travels', 'wishlist', 'decorations'];
 const HOME_COUNT_ANIM = { stagger: 48, duration: 980 };
@@ -107,7 +107,9 @@ function refreshHomeHeader() {
 
 function renderNearbySkeleton() {
   return `
-    <div class="home-nearby-map skel-block skel-shimmer" aria-hidden="true"></div>
+    <div class="home-nearby-map">
+      <div class="home-nearby-map-preview home-nearby-map-preview--skeleton skel-shimmer" aria-hidden="true"></div>
+    </div>
     <div class="home-nearby-places" aria-hidden="true">
       ${Array.from({ length: 3 }, () => `
         <div class="home-nearby-place home-nearby-place--skeleton">
@@ -485,7 +487,7 @@ export function destroyHomePage() {
 
 export async function initHomePage(user, { addItemModal: sharedModal } = {}) {
   destroyHomePage();
-  await initCustomOptions();
+  void initCustomOptions();
 
   currentUserName = getUserDisplayName(user);
   currentUserUid = user?.uid || '';
@@ -506,7 +508,7 @@ export async function initHomePage(user, { addItemModal: sharedModal } = {}) {
       renderNearbySection();
     }
   });
-  loadHomeData({ animateExplorerCounts: true });
+  await loadHomeData({ animateExplorerCounts: true });
 }
 
 function renderDaysCounter() {

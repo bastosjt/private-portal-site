@@ -1,6 +1,6 @@
-import { getCachedItems, findCachedItemById } from '../../data/appDataCache.js?v=159';
+import { getCachedItems, findCachedItemById } from '../../data/appDataCache.js?v=160';
 import { getTravelLinkId } from '../../lib/travel-link.js?v=159';
-import { getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
+import { getFieldOptionLabel } from '../../lib/custom-types.js?v=173';
 import { cuisineLabelForRestaurantType } from '../../lib/options-labels.js?v=159';
 import { formatListItemPrice } from '../../lib/price-format.js?v=159';
 import { getCategoryStatusLabels } from '../../lib/category-status-labels.js?v=159';
@@ -10,14 +10,14 @@ import {
   hasActivitySchedule,
   renderActivityListTypeIcon,
   renderTravelListTypeIcon,
-} from '../activites/scheduleDisplay.js?v=159';
+} from '../activites/scheduleDisplay.js?v=160';
 import { renderRestaurantTypeIcon } from '../restaurants/IconsType.js?v=159';
-import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=159';
+import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=160';
 import { renderTravelTypeIcon } from './IconsType.js?v=159';
-import { initTravelDetail } from '../../ui/travel-detail.js?v=159';
-import { initActivityDetail } from '../../ui/activity-detail.js?v=159';
-import { initRestaurantDetail } from '../../ui/restaurant-detail.js?v=159';
-import { getCategoryById } from '../../config.js?v=160';
+import { initTravelDetail } from '../../ui/travel-detail.js?v=160';
+import { initActivityDetail } from '../../ui/activity-detail.js?v=160';
+import { initRestaurantDetail } from '../../ui/restaurant-detail.js?v=160';
+import { getCategoryById } from '../../config.js?v=165';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 
 const TRAVEL_STATUS = getCategoryStatusLabels('travels');

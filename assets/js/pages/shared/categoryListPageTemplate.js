@@ -1,4 +1,4 @@
-import { getCategoryById } from '../../config.js?v=160';
+import { getCategoryById } from '../../config.js?v=165';
 import { renderListMapViewBlock, renderListViewBlock } from './listMapSection.js?v=159';
 import {
   renderCategoryListPageView,

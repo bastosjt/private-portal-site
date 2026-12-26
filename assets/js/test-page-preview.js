@@ -5,47 +5,47 @@ import { auth } from './firebase/config.js?v=159';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
 import { login, logout } from './auth/login.js?v=159';
 import { isAllowedUser } from './auth/session.js?v=159';
-import { initCustomOptions } from './lib/custom-types.js?v=159';
+import { initCustomOptions } from './lib/custom-types.js?v=173';
 import { waitForTransition, nextFrame } from './lib/transitions.js?v=159';
-import { prefetchAppData, clearAppDataCache } from './data/appDataCache.js?v=159';
-import { initUserProfiles, clearUserProfilesCache } from './lib/user-profile.js?v=159';
-import { initSpaceSettings, clearSpaceSettingsCache } from './lib/space-settings.js?v=159';
-import { initUserLocationAtLaunch, clearUserLocationState } from './lib/user-location.js?v=159';
+import { prefetchAppData, clearAppDataCache } from './data/appDataCache.js?v=160';
+import { initUserProfiles, clearUserProfilesCache } from './lib/user-profile.js?v=160';
+import { initSpaceSettings, clearSpaceSettingsCache } from './lib/space-settings.js?v=160';
+import { initUserLocationAtLaunch, clearUserLocationState } from './lib/user-location.js?v=160';
 import { releaseStalePageScrollLock } from './lib/scroll-lock.js?v=159';
-import { initAppTheme } from './lib/app-theme.js?v=159';
-import { resetMapWarmup } from './pages/carte/map-warmup.js?v=164';
-import { renderBottomNav, initBottomNav, updateBottomNavActive } from './bottom-nav.js?v=159';
-import { initAddItem } from './ui/add-item.js?v=159';
+import { initAppTheme } from './lib/app-theme.js?v=160';
+import { resetMapWarmup } from './pages/carte/map-warmup.js?v=165';
+import { renderBottomNav, initBottomNav, updateBottomNavActive } from './bottom-nav.js?v=160';
+import { initAddItem } from './ui/add-item.js?v=160';
 import {
   renderPageHeader,
   beginPageHeaderSwap,
   commitPageHeaderForRoute,
   revealPageHeader,
   setPageHeaderForRoute,
-} from './ui/page-header.js?v=159';
-import { initRouter, EXPLORER_ROUTE, getRouteFromHash, navigate } from './navigation/router.js?v=159';
-import { getPlaceholderViewHtml } from './navigation/placeholder.js?v=159';
+} from './ui/page-header.js?v=160';
+import { initRouter, EXPLORER_ROUTE, getRouteFromHash, navigate } from './navigation/router.js?v=160';
+import { getPlaceholderViewHtml } from './navigation/placeholder.js?v=160';
 import {
   init as initAccueil,
   destroy as destroyAccueil,
   refresh as refreshAccueil,
   HOME_VIEW_HTML,
-} from './pages/accueil/index.js?v=159';
+} from './pages/accueil/index.js?v=160';
 import {
   init as initCarte,
   destroy as destroyCarte,
   MAP_VIEW_HTML,
-} from './pages/carte/index.js?v=159';
+} from './pages/carte/index.js?v=160';
 import {
   init as initParametres,
   destroy as destroyParametres,
   SETTINGS_VIEW_HTML,
-} from './pages/parametres/index.js?v=159';
+} from './pages/parametres/index.js?v=160';
 import {
   init as initExplorer,
   destroy as destroyExplorer,
   EXPLORER_VIEW_HTML,
-} from './pages/explorer/index.js?v=159';
+} from './pages/explorer/index.js?v=160';
 
 const PAGE_TRANSITION_MS = 220;
 const PREVIEW_LOGIN_EMAIL = 'bastosjamet@gmail.com';

@@ -1615,9 +1615,8 @@
   height: 10px;
 }
 
-.home-nearby-map.skel-block {
-  min-height: 140px;
-  border-radius: var(--radius-sm);
+.home-nearby-map-preview--skeleton {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 
 .home-nearby-place--skeleton {

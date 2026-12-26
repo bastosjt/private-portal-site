@@ -1,8 +1,8 @@
-import { BASE_THEME, NAV_ITEMS } from './config.js?v=160';
-import { EXPLORER_ROUTE, getRouteFromHash } from './navigation/router.js?v=159';
-import { EXPLORER_CHILD_ROUTES } from './navigation/nav-request.js?v=159';
+import { BASE_THEME, NAV_ITEMS } from './config.js?v=165';
+import { EXPLORER_ROUTE, getRouteFromHash } from './navigation/router.js?v=160';
+import { EXPLORER_CHILD_ROUTES } from './navigation/nav-request.js?v=160';
 import { renderNavIcon } from './lib/lucide-icon.js?v=159';
-import { renderNavIconLoaderHtml } from './navigation/nav-refresh-indicator.js?v=159';
+import { renderNavIconLoaderHtml } from './navigation/nav-refresh-indicator.js?v=160';
 
 function icon(name, strokeWidth) {
   return renderNavIcon(name, strokeWidth != null ? { strokeWidth } : {});

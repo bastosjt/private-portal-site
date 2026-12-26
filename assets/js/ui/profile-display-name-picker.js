@@ -1,6 +1,6 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
-import { SETTINGS_THEME, getUserDisplayName } from '../config.js?v=160';
-import { setUserDisplayName } from '../lib/user-profile.js?v=159';
+import { SETTINGS_THEME, getUserDisplayName } from '../config.js?v=165';
+import { setUserDisplayName } from '../lib/user-profile.js?v=160';
 import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
 import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
 import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js?v=159';

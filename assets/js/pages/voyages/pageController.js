@@ -1,11 +1,11 @@
-import { getCategoryById } from '../../config.js?v=160';
+import { getCategoryById } from '../../config.js?v=165';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 import { renderTravelTypeIcon } from './IconsType.js?v=159';
 import {
   createCategoryStatusFilterOptions,
   getCategoryStatusLabels,
 } from '../../lib/category-status-labels.js?v=159';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=164';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=173';
 import {
   createListFilterSections,
   createListPageLabels,
@@ -15,14 +15,14 @@ import { createMapTabOptions } from '../shared/listMapSection.js?v=164';
 import { createGeoListPageDom } from '../shared/listPageDom.js?v=159';
 import {
   renderTravelListTypeIcon,
-} from '../activites/scheduleDisplay.js?v=159';
+} from '../activites/scheduleDisplay.js?v=160';
 import {
   initTravelHubDetail,
   renderTravelGroupHead,
   renderTravelGroupListItem,
   renderTravelListGroups,
   resolveTravelListItemFromRow,
-} from './travel-list-groups.js?v=159';
+} from './travel-list-groups.js?v=160';
 
 const TRAVEL_STATUS = getCategoryStatusLabels('travels');
 const STATUS_FILTER_OPTIONS = createCategoryStatusFilterOptions('travels');

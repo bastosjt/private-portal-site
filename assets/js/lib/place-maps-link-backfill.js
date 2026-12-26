@@ -1,4 +1,4 @@
-import { ensureItems, getCachedItems, patchCachedItem } from '../data/appDataCache.js?v=159';
+import { ensureItems, getCachedItems, patchCachedItem } from '../data/appDataCache.js?v=160';
 import { getMapsUrl } from './item-location.js?v=159';
 import { sanitizeHttpsUrl } from './safe-url.js?v=159';
 import { updateItem } from '../firebase/firestore.js?v=159';

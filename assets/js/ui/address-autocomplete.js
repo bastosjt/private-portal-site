@@ -1,6 +1,6 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
 import { devWarn } from '../lib/dev-log.js?v=159';
-import { searchAddresses } from '../lib/address-search.js?v=159';
+import { searchAddresses } from '../lib/address-search.js?v=160';
 
 function getSuggestionMeta(suggestion) {
   const parts = [suggestion.postcode, suggestion.city, suggestion.country]

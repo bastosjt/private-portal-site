@@ -1,4 +1,4 @@
-import { MAP_THEME } from '../config.js?v=160';
+import { MAP_THEME } from '../config.js?v=165';
 import { lockScroll, unlockScroll } from './scroll-lock.js?v=159';
 import { nextFrame, waitForTransition } from './transitions.js?v=159';
 import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from './modal-drag-close.js?v=159';

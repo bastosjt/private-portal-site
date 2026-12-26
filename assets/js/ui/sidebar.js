@@ -1,9 +1,9 @@
-import { NAV_ITEMS, APP_NAME, SETTINGS_ITEM } from '../config.js?v=160';
-import { getSpaceTagline } from '../lib/space-settings.js?v=159';
-import { getRouteFromHash } from '../navigation/router.js?v=159';
+import { NAV_ITEMS, APP_NAME, SETTINGS_ITEM } from '../config.js?v=165';
+import { getSpaceTagline } from '../lib/space-settings.js?v=160';
+import { getRouteFromHash } from '../navigation/router.js?v=160';
 import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
 import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
-import { renderNavIconLoaderHtml } from '../navigation/nav-refresh-indicator.js?v=159';
+import { renderNavIconLoaderHtml } from '../navigation/nav-refresh-indicator.js?v=160';
 
 const CLOSE_ICON = renderNavIcon('close', { strokeWidth: 2, width: 24, height: 24 });
 

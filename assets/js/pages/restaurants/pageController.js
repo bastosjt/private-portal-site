@@ -1,9 +1,9 @@
-import { getCategoryById } from '../../config.js?v=160';
+import { getCategoryById } from '../../config.js?v=165';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 import { renderRestaurantTypeIcon } from './IconsType.js?v=159';
-import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=159';
-import { initRestaurantDetail } from '../../ui/restaurant-detail.js?v=159';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
+import { renderTaggedListTypeIcon } from '../../lib/item-tags.js?v=160';
+import { initRestaurantDetail } from '../../ui/restaurant-detail.js?v=160';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=173';
 import {
   createListFilterSections,
   createListPageLabels,

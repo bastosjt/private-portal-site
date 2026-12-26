@@ -1,10 +1,10 @@
-import { findCachedItemById, formatPlaceDistanceKm } from '../../data/appDataCache.js?v=159';
+import { findCachedItemById, formatPlaceDistanceKm } from '../../data/appDataCache.js?v=160';
 import { isTravelLinkedItem } from '../../lib/travel-link.js?v=159';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 import { getStraightLineDistanceKm } from '../../lib/geo-utils.js?v=159';
 import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle, waitForContainerSize } from '../../lib/map-bootstrap.js?v=164';
 import { getOurSpaceMapStyle } from '../carte/map-style.js?v=159';
-import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js?v=159';
+import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js?v=160';
 import {
   fitMapToLocalArea,
   fitMapToVisibleMarkers,
@@ -16,20 +16,20 @@ import {
   setMapMarkerClickHandler,
   setMapMarkerFilters,
   setSelectedMapMarker,
-} from '../carte/map-markers.js?v=164';
+} from '../carte/map-markers.js?v=165';
 import {
   clearMapUserLocationLayer,
   destroyMapUserLocationLayer,
   syncMapUserLocationLayer,
-} from '../carte/map-user-location.js?v=159';
+} from '../carte/map-user-location.js?v=160';
 import {
   getGeolocationUserMessage,
   getUserLocationLngLat,
   isUserLocationEnabled,
   onUserLocationChange,
   requestUserLocationUpdate,
-} from '../../lib/user-location.js?v=159';
-import { ensureMapTilesPrewarmed, warmMapForApp } from '../carte/map-warmup.js?v=164';
+} from '../../lib/user-location.js?v=160';
+import { ensureMapTilesPrewarmed, warmMapForApp } from '../carte/map-warmup.js?v=165';
 
 const MAP_PADDING = { top: 48, bottom: 64, left: 40, right: 40 };
 const MARKER_FOCUS_ZOOM = 15;

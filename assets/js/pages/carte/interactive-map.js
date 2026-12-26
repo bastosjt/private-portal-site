@@ -1,4 +1,4 @@
-import { MAP_ACCENT } from '../../config.js?v=160';
+import { MAP_ACCENT } from '../../config.js?v=165';
 import { getOurSpaceMapStyle } from './map-style.js?v=159';
 import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
 import {
@@ -7,13 +7,13 @@ import {
   isUserLocationEnabled,
   onUserLocationChange,
   requestUserLocationUpdate,
-} from '../../lib/user-location.js?v=159';
-import { bindMapMarkerImageFallback } from './map-marker-images.js?v=159';
+} from '../../lib/user-location.js?v=160';
+import { bindMapMarkerImageFallback } from './map-marker-images.js?v=160';
 import {
   clearMapUserLocationLayer,
   destroyMapUserLocationLayer,
   syncMapUserLocationLayer,
-} from './map-user-location.js?v=159';
+} from './map-user-location.js?v=160';
 import {
   fitMapToLocalArea,
   fitMapToVisibleMarkers,
@@ -25,10 +25,10 @@ import {
   resetMapMarkersState,
   setMapLayerVisible,
   setMapMarkerClickHandler,
-} from './map-markers.js?v=164';
+} from './map-markers.js?v=165';
 import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle } from '../../lib/map-bootstrap.js?v=164';
 
-export { refreshTravelMapZones } from './map-markers.js?v=164';
+export { refreshTravelMapZones } from './map-markers.js?v=165';
 
 const DEFAULT_CENTER = MAP_FALLBACK_CENTER;
 const DEFAULT_ZOOM = 10;

@@ -1,12 +1,12 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
 import { auth } from '../firebase/config.js?v=159';
-import { paintAvatarElement, renderAvatarContent } from '../lib/profile-avatar.js?v=159';
+import { paintAvatarElement, renderAvatarContent } from '../lib/profile-avatar.js?v=160';
 import {
   getDisplayNameForUid,
   getItemAuthorAriaLabel,
   getItemAuthorDisplayLabel,
   getItemAuthorHeadline,
-} from '../lib/user-profile.js?v=159';
+} from '../lib/user-profile.js?v=160';
 
 export function getItemAuthorUid(item) {
   return item?.createdBy || item?.userId || null;

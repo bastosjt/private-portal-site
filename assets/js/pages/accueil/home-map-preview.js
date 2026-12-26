@@ -1,25 +1,25 @@
-import { MAP_ACCENT } from '../../config.js?v=160';
+import { MAP_ACCENT } from '../../config.js?v=165';
 import { getLngLatDeltaForRadiusKm } from '../../lib/geo-utils.js?v=159';
 import { ensureMapLibre, getMapLibre, revealMapCanvasWhenIdle, waitForContainerSize } from '../../lib/map-bootstrap.js?v=164';
 import { getOurSpaceMapStyle } from '../carte/map-style.js?v=159';
-import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js?v=159';
+import { bindMapMarkerImageFallback } from '../carte/map-marker-images.js?v=160';
 import {
   clearMapUserLocationLayer,
   destroyMapUserLocationLayer,
   syncMapUserLocationLayer,
-} from '../carte/map-user-location.js?v=159';
-import { warmMapForApp, ensureMapTilesPrewarmed } from '../carte/map-warmup.js?v=164';
+} from '../carte/map-user-location.js?v=160';
+import { warmMapForApp, ensureMapTilesPrewarmed } from '../carte/map-warmup.js?v=165';
 import {
   MAP_FALLBACK_CENTER,
   MAP_LOCAL_RADIUS_KM,
   refreshMapMarkers,
   setIncludeTravelLinkedMarkers,
-} from '../carte/map-markers.js?v=164';
+} from '../carte/map-markers.js?v=165';
 import {
   getUserLocationLngLat,
   isUserLocationEnabled,
   onUserLocationChange,
-} from '../../lib/user-location.js?v=159';
+} from '../../lib/user-location.js?v=160';
 
 const PREVIEW_ZOOM = 14;
 const PREVIEW_PADDING = { top: 14, bottom: 42, left: 14, right: 14 };

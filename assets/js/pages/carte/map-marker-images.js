@@ -6,7 +6,7 @@ import {
   getTagBadgeImageId,
   PIN_TAG_BADGE_DEFS,
   TAG_BADGE_CATEGORIES,
-} from '../../lib/item-tags.js?v=159';
+} from '../../lib/item-tags.js?v=160';
 import { getActivityTypeLucideIcon } from '../activites/IconsType.js?v=159';
 import { getRestaurantTypeLucideIcon } from '../restaurants/IconsType.js?v=159';
 import { getTravelTypeLucideIcon } from '../voyages/IconsType.js?v=159';

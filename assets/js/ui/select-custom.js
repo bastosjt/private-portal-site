@@ -8,9 +8,9 @@ import {
   initCustomOptions,
   makeUniqueValue,
   slugifyLabel,
-} from '../lib/custom-types.js?v=159';
+} from '../lib/custom-types.js?v=173';
 import { formatOptionLabel, sortOptionsByLabel } from '../lib/options-labels.js?v=159';
-import { ensureItems, getCachedItems } from '../data/appDataCache.js?v=159';
+import { ensureItems, getCachedItems } from '../data/appDataCache.js?v=160';
 
 export const PLACEHOLDER_OPTION_VALUE = '';
 

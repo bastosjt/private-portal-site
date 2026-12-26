@@ -8,8 +8,8 @@ import {
   getUserDisplayName,
   SETTINGS_ITEM,
   SETTINGS_THEME,
-} from '../../config.js?v=160';
-import { resetMapWarmup } from '../carte/map-warmup.js?v=164';
+} from '../../config.js?v=165';
+import { resetMapWarmup } from '../carte/map-warmup.js?v=165';
 import {
   getCacheAgeMs,
   getCollectionCountFromCache,
@@ -17,20 +17,20 @@ import {
   ITEM_COLLECTIONS,
   refreshAppData,
   clearAppDataCache,
-} from '../../data/appDataCache.js?v=159';
-import { applyAnimalAvatarStyles, getProfileAnimalEntry, getProfileAnimalColorStyle, getProfileAnimalMeta } from '../../lib/profile-animal.js?v=159';
-import { paintAvatarElement, renderAvatarContent } from '../../lib/profile-avatar.js?v=159';
+} from '../../data/appDataCache.js?v=160';
+import { applyAnimalAvatarStyles, getProfileAnimalEntry, getProfileAnimalColorStyle, getProfileAnimalMeta } from '../../lib/profile-animal.js?v=160';
+import { paintAvatarElement, renderAvatarContent } from '../../lib/profile-avatar.js?v=160';
 import {
   getDisplayNameForUid,
   getKnownMemberUids,
   getPartnerBadgeLabel,
   getPartnerNickname,
   getPartnerUid,
-} from '../../lib/user-profile.js?v=159';
-import { getSpaceTagline } from '../../lib/space-settings.js?v=159';
-import { getAppTheme, getAppThemeMeta, setAppTheme } from '../../lib/app-theme.js?v=159';
+} from '../../lib/user-profile.js?v=160';
+import { getSpaceTagline } from '../../lib/space-settings.js?v=160';
+import { getAppTheme, getAppThemeMeta, setAppTheme } from '../../lib/app-theme.js?v=160';
 import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
-import { renderCategoryApiCatalogHtml, mountApiUsageSection, updateApiUsageMetrics } from '../../lib/category-api-sources.js?v=159';
+import { renderCategoryApiCatalogHtml, mountApiUsageSection, updateApiUsageMetrics } from '../../lib/category-api-sources.js?v=160';
 import { isGooglePlacesConfigured } from '../../lib/google-places-config.js?v=159';
 import { isTmdbConfigured } from '../../lib/tmdb-config.js?v=159';
 import {
@@ -38,19 +38,19 @@ import {
   getUserLocationLngLat,
   onUserLocationChange,
   setUserLocationEnabled,
-} from '../../lib/user-location.js?v=159';
-import { initProfileAnimalPicker } from '../../ui/profile-animal-picker.js?v=159';
-import { initProfileDisplayNamePicker } from '../../ui/profile-display-name-picker.js?v=159';
-import { initProfilePartnerNicknamePicker } from '../../ui/profile-partner-nickname-picker.js?v=159';
-import { initSpaceTaglinePicker } from '../../ui/space-tagline-picker.js?v=159';
-import { updateSidebarTagline } from '../../ui/sidebar.js?v=159';
+} from '../../lib/user-location.js?v=160';
+import { initProfileAnimalPicker } from '../../ui/profile-animal-picker.js?v=160';
+import { initProfileDisplayNamePicker } from '../../ui/profile-display-name-picker.js?v=160';
+import { initProfilePartnerNicknamePicker } from '../../ui/profile-partner-nickname-picker.js?v=160';
+import { initSpaceTaglinePicker } from '../../ui/space-tagline-picker.js?v=160';
+import { updateSidebarTagline } from '../../ui/sidebar.js?v=160';
 import {
   setPageHeader,
   setPageHeaderBackHandler,
   clearPageHeaderBackHandler,
   beginPageHeaderSwap,
   revealPageHeader,
-} from '../../ui/page-header.js?v=159';
+} from '../../ui/page-header.js?v=160';
 import { nextFrame, waitForTransition } from '../../lib/transitions.js?v=159';
 
 const VIEW_TRANSITION_MS = 220; // aligné sur --duration-page-leave

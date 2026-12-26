@@ -1,14 +1,14 @@
-import { getCategoryById } from '../../config.js?v=160';
+import { getCategoryById } from '../../config.js?v=165';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
-import { getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
+import { getFieldOptionLabel } from '../../lib/custom-types.js?v=173';
 import { renderActivityTypeIcon } from './IconsType.js?v=159';
-import { initActivityDetail } from '../../ui/activity-detail.js?v=159';
+import { initActivityDetail } from '../../ui/activity-detail.js?v=160';
 import {
   getActivityListMetaParts,
   hasActivitySchedule,
   renderActivityListTypeIcon,
-} from './scheduleDisplay.js?v=159';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
+} from './scheduleDisplay.js?v=160';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=173';
 import {
   createListFilterSections,
   createListPageLabels,

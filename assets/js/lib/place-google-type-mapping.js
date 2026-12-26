@@ -1,4 +1,4 @@
-import { getCategoryFieldOptions } from './custom-types.js?v=159';
+import { getCategoryFieldOptions } from './custom-types.js?v=173';
 
 /** Types Google (New) → slug `restaurants.type` (uniquement si présent dans l'app). */
 const GOOGLE_TYPE_TO_APP = {

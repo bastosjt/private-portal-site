@@ -4,41 +4,41 @@ import { devWarn, devError } from './lib/dev-log.js?v=159';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
 import { login, logout } from './auth/login.js?v=159';
 import { isAllowedUser } from './auth/session.js?v=159';
-import { NAV_ITEMS, APP_NAME, APP_VERSION, SETTINGS_ITEM, renderVersionBadgeHtml } from './config.js?v=160';
-import { initRouter } from './navigation/router.js?v=159';
-import { resolveNavAction, navigateToRoute } from './navigation/nav-request.js?v=159';
-import { withNavRefreshIndicator } from './navigation/nav-refresh-indicator.js?v=159';
-import { renderSidebar, initSidebar, updateSidebarActive } from './ui/sidebar.js?v=159';
-import { renderPageHeader, beginPageHeaderSwap, commitPageHeaderForRoute, revealPageHeader, setPageHeaderForRoute } from './ui/page-header.js?v=159';
-import { renderBottomNav, initBottomNav, updateBottomNavActive } from './bottom-nav.js?v=159';
+import { NAV_ITEMS, APP_NAME, APP_VERSION, SETTINGS_ITEM, renderVersionBadgeHtml } from './config.js?v=165';
+import { initRouter } from './navigation/router.js?v=160';
+import { resolveNavAction, navigateToRoute } from './navigation/nav-request.js?v=160';
+import { withNavRefreshIndicator } from './navigation/nav-refresh-indicator.js?v=160';
+import { renderSidebar, initSidebar, updateSidebarActive } from './ui/sidebar.js?v=160';
+import { renderPageHeader, beginPageHeaderSwap, commitPageHeaderForRoute, revealPageHeader, setPageHeaderForRoute } from './ui/page-header.js?v=160';
+import { renderBottomNav, initBottomNav, updateBottomNavActive } from './bottom-nav.js?v=160';
 import { waitForTransition, nextFrame } from './lib/transitions.js?v=159';
-import { initSplash, dismissSplash, setSplashProgress } from './ui/splash.js?v=159';
-import { prefetchAppData, clearAppDataCache, scheduleBackgroundRefreshIfNeeded, onSecondaryPrefetchDone, onPrefetchProgress } from './data/appDataCache.js?v=159';
-import { backfillMissingPlaceMapsLinks } from './lib/place-maps-link-backfill.js?v=159';
+import { initSplash, dismissSplash, setSplashProgress } from './ui/splash.js?v=187';
+import { prefetchAppData, clearAppDataCache, scheduleBackgroundRefreshIfNeeded, onSecondaryPrefetchDone, onPrefetchProgress } from './data/appDataCache.js?v=160';
+import { backfillMissingPlaceMapsLinks } from './lib/place-maps-link-backfill.js?v=160';
 import { ensureMapStyles } from './lib/map-bootstrap.js?v=164';
-import { ensureAppStyles } from './lib/app-styles.js?v=166';
-import { initUserProfiles, clearUserProfilesCache } from './lib/user-profile.js?v=159';
-import { clearSpaceSettingsCache } from './lib/space-settings.js?v=159';
-import { initAppTheme, restoreSplashThemeHint, applyAuthTheme } from './lib/app-theme.js?v=159';
-import { initUserLocationAtLaunch, clearUserLocationState } from './lib/user-location.js?v=159';
+import { ensureAppStyles } from './lib/app-styles.js?v=167';
+import { initUserProfiles, clearUserProfilesCache } from './lib/user-profile.js?v=160';
+import { clearSpaceSettingsCache } from './lib/space-settings.js?v=160';
+import { initAppTheme, restoreSplashThemeHint, applyAuthTheme } from './lib/app-theme.js?v=160';
+import { initUserLocationAtLaunch, clearUserLocationState } from './lib/user-location.js?v=160';
 import { debounce } from './lib/debounce.js?v=159';
 import { releaseStalePageScrollLock } from './lib/scroll-lock.js?v=159';
-import { initCustomOptions } from './lib/custom-types.js?v=159';
+import { initCustomOptions } from './lib/custom-types.js?v=173';
 import { startDailyPickMidnightReset } from './firebase/dailyPicks.js?v=159';
-import { getPlaceholderViewHtml } from './navigation/placeholder.js?v=159';
-import { EXPLORER_ROUTE, getRouteFromHash } from './navigation/router.js?v=159';
+import { getPlaceholderViewHtml } from './navigation/placeholder.js?v=160';
+import { EXPLORER_ROUTE, getRouteFromHash } from './navigation/router.js?v=160';
 
 const PAGE_LOADERS = {
-  accueil: () => import('./pages/accueil/index.js?v=164'),
-  carte: () => import('./pages/carte/index.js?v=164'),
-  activites: () => import('./pages/activites/index.js?v=159'),
-  restaurants: () => import('./pages/restaurants/index.js?v=159'),
-  films: () => import('./pages/films/index.js?v=159'),
-  wishlist: () => import('./pages/wishlist/index.js?v=159'),
-  decorations: () => import('./pages/decorations/index.js?v=162'),
-  voyages: () => import('./pages/voyages/index.js?v=164'),
-  parametres: () => import('./pages/parametres/index.js?v=165'),
-  [EXPLORER_ROUTE]: () => import('./pages/explorer/index.js?v=159'),
+  accueil: () => import('./pages/accueil/index.js?v=166'),
+  carte: () => import('./pages/carte/index.js?v=165'),
+  activites: () => import('./pages/activites/index.js?v=160'),
+  restaurants: () => import('./pages/restaurants/index.js?v=160'),
+  films: () => import('./pages/films/index.js?v=160'),
+  wishlist: () => import('./pages/wishlist/index.js?v=160'),
+  decorations: () => import('./pages/decorations/index.js?v=163'),
+  voyages: () => import('./pages/voyages/index.js?v=165'),
+  parametres: () => import('./pages/parametres/index.js?v=166'),
+  [EXPLORER_ROUTE]: () => import('./pages/explorer/index.js?v=160'),
 };
 
 const pageModuleCache = new Map();
@@ -60,12 +60,12 @@ function loadPage(routeId) {
 }
 
 function loadAddItemModule() {
-  addItemModulePromise ??= import('./ui/add-item.js?v=159');
+  addItemModulePromise ??= import('./ui/add-item.js?v=173');
   return addItemModulePromise;
 }
 
 function loadMapWarmup() {
-  mapWarmupModulePromise ??= import('./pages/carte/map-warmup.js?v=164');
+  mapWarmupModulePromise ??= import('./pages/carte/map-warmup.js?v=165');
   return mapWarmupModulePromise;
 }
 
@@ -80,7 +80,7 @@ function scheduleIdle(task, timeout = 1800) {
 let pageBackgroundPromise = null;
 
 function loadPageBackground() {
-  pageBackgroundPromise ??= import('./page-bg-gradient.js?v=159')
+  pageBackgroundPromise ??= import('./page-bg-gradient.js?v=160')
     .then(() => {
       window.dispatchEvent(new Event('resize'));
     })
@@ -118,7 +118,7 @@ function scheduleRoutePrefetch(currentRouteId) {
     });
   };
 
-  scheduleIdle(loadNext, 2800);
+  scheduleIdle(loadNext, 700);
 }
 
 const PAGE_TITLES = {
@@ -151,7 +151,7 @@ const bootMountDone = new Promise((resolve) => {
 });
 let bootMountResolved = false;
 
-const PAGE_TRANSITION_MS = 220; // aligné sur --duration-page-leave
+const PAGE_TRANSITION_MS = 160; // aligné sur --duration-page-leave
 
 const authView = document.getElementById('auth-view');
 const appView = document.getElementById('app-view');
@@ -307,6 +307,12 @@ async function mountRoute(routeId) {
   let headerSwapToken = null;
   const pagePromise = loadPage(routeId);
   const sharedModalPromise = ensureSharedAddItem(currentUser);
+  const needsMapStyles = routeId === 'accueil' || routeId === 'carte' || routeId === 'voyages';
+  const mapStylesPromise = needsMapStyles
+    ? ensureMapStyles().catch((error) => {
+      devWarn(error?.message || error);
+    })
+    : Promise.resolve();
 
   // Chrome immédiat : la nav ne doit pas attendre la transition de contenu.
   updateSidebarActive(routeId);
@@ -316,21 +322,19 @@ async function mountRoute(routeId) {
   try {
   pageRoot.classList.remove('is-home-settle');
   document.getElementById('page-header-root')?.classList.add('is-home-fade');
+  let leavePromise = Promise.resolve();
   if (hasContent) {
     pageRoot.classList.add('is-page-leaving');
     headerSwapToken = beginPageHeaderSwap();
-    await waitForTransition(pageRoot, PAGE_TRANSITION_MS);
-    if (token !== pageTransitionToken) return;
-    commitPageHeaderForRoute(routeId);
+    leavePromise = waitForTransition(pageRoot, PAGE_TRANSITION_MS);
   } else {
     void setPageHeaderForRoute(routeId, { animate: false });
   }
 
-  destroyCurrentView();
   currentRoute = routeId;
   setPageTitle(routeId);
 
-  document.body.classList.toggle('app-page', true);
+  document.body.classList.add('app-page');
   document.body.classList.remove('auth-page');
 
   const finishPageEnter = async () => {
@@ -351,13 +355,10 @@ async function mountRoute(routeId) {
     revealPageHeader(headerSwapToken);
   };
 
-  const page = await pagePromise;
+  const [page] = await Promise.all([pagePromise, mapStylesPromise, leavePromise]);
   if (token !== pageTransitionToken) return;
-
-  if (routeId === 'accueil' || routeId === 'carte' || routeId === 'voyages') {
-    await ensureMapStyles();
-    if (token !== pageTransitionToken) return;
-  }
+  destroyCurrentView();
+  if (hasContent) commitPageHeaderForRoute(routeId);
 
   if (!page) {
     pageRoot.innerHTML = getPlaceholderViewHtml(routeId);
@@ -437,9 +438,11 @@ function showAuthView({ reveal = true } = {}) {
   sidebarInitialized = false;
   bottomNavInitialized = false;
 
-  document.body.classList.add('auth-page');
-  document.body.classList.remove('app-page', 'route-no-fab');
-  applyAuthTheme();
+  if (!splashActive || reveal) {
+    document.body.classList.add('auth-page');
+    document.body.classList.remove('app-page', 'route-no-fab');
+    applyAuthTheme();
+  }
   clearApiKeys();
   appView?.classList.add('hidden');
 
@@ -459,28 +462,40 @@ function showAppView(user, options = {}) {
   return run;
 }
 
-async function mountAppView(user, { reveal = true, awaitData = false } = {}) {
-  await ensureAppStyles().catch((error) => {
+async function mountAppView(user, { reveal = true } = {}) {
+  const stylesReady = ensureAppStyles().catch((error) => {
     devWarn(error?.message || error);
   });
-  await loadApiKeysFromFirestore();
+  if (reveal || !splashActive) {
+    await stylesReady;
+  } else {
+    void stylesReady;
+  }
+
+  void loadApiKeysFromFirestore().catch((error) => {
+    devWarn(error?.message || error);
+  });
   const prefetch = prefetchAppData();
-  await Promise.all([
-    initCustomOptions(),
-    initUserProfiles(user.uid),
-  ]);
+  void initCustomOptions().catch((error) => {
+    devWarn(error?.message || error);
+  });
+  void initUserProfiles(user.uid)
+    .then(() => {
+      if (currentUser) refreshCurrentView();
+    })
+    .catch((error) => {
+      devWarn(error?.message || error);
+    });
   void prefetch.then(async () => {
     backfillMissingPlaceMapsLinks();
-    const { initApiUsageTracking } = await import('./lib/api-usage-tracker.js?v=159');
+    const { initApiUsageTracking } = await import('./lib/api-usage-tracker.js?v=160');
     await initApiUsageTracking();
-    const { updateApiUsageMetrics } = await import('./lib/category-api-sources.js?v=159');
+    const { updateApiUsageMetrics } = await import('./lib/category-api-sources.js?v=160');
     updateApiUsageMetrics({ animate: false });
+  }).catch((error) => {
+    devWarn(error?.message || error);
   });
   if (!splashActive) initAppTheme();
-  if (awaitData) {
-    await prefetch;
-    await warmMapForApp();
-  }
   if (!splashActive) void initUserLocationAtLaunch();
   currentUser = user;
   authView?.classList.add('hidden');
@@ -530,14 +545,17 @@ async function mountAppView(user, { reveal = true, awaitData = false } = {}) {
 async function finishSplashForApp() {
   setSplashProgress(0.12);
   await Promise.all([
-    prefetchAppData(),
     bootMountDone,
+    ensureAppStyles().catch((error) => {
+      devWarn(error?.message || error);
+    }),
   ]);
-  setSplashProgress(0.97);
+  setSplashProgress(1);
   document.body.classList.add('app-page');
   document.body.classList.remove('auth-page');
   initAppTheme();
-  await loadPageBackground();
+  appView?.classList.remove('hidden');
+  void loadPageBackground();
   const homeArrival = playHomeArrival();
   await dismissSplash();
   await homeArrival;
@@ -549,15 +567,18 @@ async function finishSplashForApp() {
 }
 
 async function finishSplashForAuth() {
-  setSplashProgress(0.55);
+  setSplashProgress(0.72);
   showAuthView({ reveal: false });
-  await ensureAppStyles().catch((error) => {
-    devWarn(error?.message || error);
-  });
-  await loadPageBackground();
-  await dismissSplash();
+  document.body.classList.add('auth-page');
+  document.body.classList.remove('app-page');
+  applyAuthTheme();
   authView?.classList.remove('hidden');
   document.title = `${APP_NAME}`;
+  void ensureAppStyles().catch((error) => {
+    devWarn(error?.message || error);
+  });
+  void loadPageBackground();
+  await dismissSplash();
   splashActive = false;
 }
 
@@ -616,7 +637,7 @@ function setupLoginForm() {
         return;
       }
 
-      await showAppView(user, { awaitData: true });
+      await showAppView(user);
     } catch (err) {
       devError(err.code, err.message);
 

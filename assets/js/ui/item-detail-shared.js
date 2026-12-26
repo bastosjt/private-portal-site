@@ -9,7 +9,7 @@ const MODAL_CLOSE_ICON = `
 `;
 
 import { getCategoryStatusLabels } from '../lib/category-status-labels.js?v=159';
-import { findCachedItemById } from '../data/appDataCache.js?v=159';
+import { findCachedItemById } from '../data/appDataCache.js?v=160';
 import { openConfirmDeleteDialog } from './confirm-delete-dialog.js?v=159';
 
 export const DETAIL_MODAL_MS = 420;

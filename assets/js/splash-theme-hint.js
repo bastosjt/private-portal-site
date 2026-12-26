@@ -48,6 +48,16 @@
 
   if (!document.body) return;
 
+  var standalone = false;
+  try {
+    standalone = window.navigator.standalone === true
+      || window.matchMedia('(display-mode: standalone)').matches
+      || window.matchMedia('(display-mode: fullscreen)').matches;
+  } catch (e) {
+    standalone = window.navigator.standalone === true;
+  }
+  if (standalone) document.documentElement.classList.add('is-standalone');
+
   document.body.dataset.appTheme = theme;
   document.documentElement.style.backgroundColor = PAGE_COLORS[theme] || PAGE_COLORS.navy;
 

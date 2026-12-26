@@ -1,8 +1,8 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
 import { devWarn } from '../lib/dev-log.js?v=159';
 import { sanitizeHttpsUrl } from '../lib/safe-url.js?v=159';
-import { applyPlaceToForm } from '../lib/apply-place-to-form.js?v=159';
-import { fetchPlaceFromMapsUrl, MapsUrlImportError } from '../lib/google-maps-place-import.js?v=159';
+import { applyPlaceToForm } from '../lib/apply-place-to-form.js?v=160';
+import { fetchPlaceFromMapsUrl, MapsUrlImportError } from '../lib/google-maps-place-import.js?v=160';
 import { isGooglePlacesConfigured } from '../lib/google-places-config.js?v=159';
 import { isGoogleMapsUrl } from '../lib/google-maps-url-parse.js?v=159';
 import { renderPlaceTypeIconHtml } from '../lib/form-name-field.js?v=159';

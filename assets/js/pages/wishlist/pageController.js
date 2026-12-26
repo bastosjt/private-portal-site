@@ -1,10 +1,10 @@
-import { getCategoryById } from '../../config.js?v=160';
+import { getCategoryById } from '../../config.js?v=165';
 import { formatListItemPrice, formatPrice } from '../../lib/price-format.js?v=159';
 import { renderWishlistListIcon } from './IconsType.js?v=159';
-import { initWishlistDetail } from '../../ui/wishlist-detail.js?v=159';
+import { initWishlistDetail } from '../../ui/wishlist-detail.js?v=160';
 import { initWishlistControls } from './wishlist-controls.js?v=159';
 import { getCategoryStatusLabels } from '../../lib/category-status-labels.js?v=159';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=173';
 import { createListPageLabels, createSortOnlyFilterSections } from '../shared/listPageBoilerplate.js?v=159';
 import { createWishlistPageDom } from '../shared/listPageDom.js?v=159';
 import { createDotJoinedListMetaRenderer } from '../shared/listMetaRenderers.js?v=159';
@@ -12,7 +12,7 @@ import {
   AUTHOR_FILTER_OPTIONS,
   filterWishlistByAuthor,
   getAuthorFilterOptions,
-} from './wishlistAuthorFilters.js?v=159';
+} from './wishlistAuthorFilters.js?v=160';
 
 const WISHLIST_STATUS = getCategoryStatusLabels('wishlist');
 

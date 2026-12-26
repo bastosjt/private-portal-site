@@ -6,14 +6,14 @@ import {
   isGeographicPlace,
   retrievePlace,
   suggestPlaces,
-} from '../lib/google-places-search.js?v=159';
-import { resolvePlaceSearchContext } from '../lib/place-search-context.js?v=159';
+} from '../lib/google-places-search.js?v=160';
+import { resolvePlaceSearchContext } from '../lib/place-search-context.js?v=160';
 import { isGooglePlacesConfigured } from '../lib/google-places-config.js?v=159';
-import { applyPlaceToForm } from '../lib/apply-place-to-form.js?v=159';
+import { applyPlaceToForm } from '../lib/apply-place-to-form.js?v=160';
 import {
   clearPlaceFieldSuggestions,
-} from './place-field-suggestions.js?v=159';
-import { supportsPlaceFieldSuggestions } from '../lib/place-google-type-mapping.js?v=159';
+} from './place-field-suggestions.js?v=160';
+import { supportsPlaceFieldSuggestions } from '../lib/place-google-type-mapping.js?v=160';
 
 export function initPlaceNameAutocomplete(input, {
   form,

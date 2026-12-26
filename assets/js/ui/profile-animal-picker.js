@@ -1,5 +1,5 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
-import { SETTINGS_THEME } from '../config.js?v=160';
+import { SETTINGS_THEME } from '../config.js?v=165';
 import {
   PROFILE_ANIMALS,
   PROFILE_ANIMAL_COLORS,
@@ -8,7 +8,7 @@ import {
   getProfileAnimalEntry,
   getProfileAnimalMeta,
   setProfileAnimal,
-} from '../lib/profile-animal.js?v=159';
+} from '../lib/profile-animal.js?v=160';
 import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
 import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
 import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js?v=159';

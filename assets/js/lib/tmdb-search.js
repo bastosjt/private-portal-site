@@ -1,5 +1,5 @@
 import { TMDB_READ_ACCESS_TOKEN, isTmdbConfigured } from './tmdb-config.js?v=159';
-import { trackApiRequest } from './api-usage-tracker.js?v=159';
+import { trackApiRequest } from './api-usage-tracker.js?v=160';
 import { devWarn } from './dev-log.js?v=159';
 
 const TMDB_API_BASE = 'https://api.themoviedb.org/3';

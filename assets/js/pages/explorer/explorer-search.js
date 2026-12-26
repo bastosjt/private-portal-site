@@ -1,6 +1,6 @@
-import { HOME_CATEGORIES, getCategoryById } from '../../config.js?v=160';
-import { findCachedItemById, getCachedItems } from '../../data/appDataCache.js?v=159';
-import { getFieldOptionLabel } from '../../lib/custom-types.js?v=159';
+import { HOME_CATEGORIES, getCategoryById } from '../../config.js?v=165';
+import { findCachedItemById, getCachedItems } from '../../data/appDataCache.js?v=160';
+import { getFieldOptionLabel } from '../../lib/custom-types.js?v=173';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
 import { renderMapSearchEmptyHtml } from '../../lib/map-search-empty.js?v=159';
 import {
@@ -10,11 +10,11 @@ import {
   updateMapSearchResultsPanel,
 } from '../../lib/map-search-results-panel.js?v=159';
 import { getItemLocationLabel } from '../../lib/item-location.js?v=159';
-import { normalizeItemTags } from '../../lib/item-tags.js?v=159';
+import { normalizeItemTags } from '../../lib/item-tags.js?v=160';
 import { renderNavIcon } from '../../lib/lucide-icon.js?v=159';
 import { normalizeSearchText } from '../../lib/normalize-search.js?v=159';
 import { getTravelLinkId, isTravelLinkedItem } from '../../lib/travel-link.js?v=159';
-import { renderMapMarkerTypeIcon } from '../carte/map-marker-images.js?v=159';
+import { renderMapMarkerTypeIcon } from '../carte/map-marker-images.js?v=160';
 import { renderTravelTypeIcon } from '../voyages/IconsType.js?v=159';
 
 const MAX_RESULTS = 10;

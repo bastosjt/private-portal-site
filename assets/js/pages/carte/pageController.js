@@ -1,13 +1,13 @@
-import { clearMapPlaceHash, getMapPlaceFromHash, placeReturnHref } from '../../navigation/router.js?v=159';
+import { clearMapPlaceHash, getMapPlaceFromHash, placeReturnHref } from '../../navigation/router.js?v=160';
 import { devWarn } from '../../lib/dev-log.js?v=159';
 import {
   ensureMapDataReady,
   findCachedItemById,
   getMapMarkersFromCache,
-} from '../../data/appDataCache.js?v=159';
-import { initCustomOptions } from '../../lib/custom-types.js?v=159';
+} from '../../data/appDataCache.js?v=160';
+import { initCustomOptions } from '../../lib/custom-types.js?v=173';
 import { getTravelLinkId, shouldShowInGlobalCategoryList } from '../../lib/travel-link.js?v=159';
-import { setUserLocationEnabled } from '../../lib/user-location.js?v=159';
+import { setUserLocationEnabled } from '../../lib/user-location.js?v=160';
 import {
   destroyInteractiveMap,
   focusMapOnUserLocation,
@@ -18,12 +18,12 @@ import {
   showMapControlFeedback,
   syncMapLayerButtons,
   syncMapTravelModeButton,
-} from './interactive-map.js?v=164';
-import { ensureMapTilesPrewarmed } from './map-warmup.js?v=164';
-import { destroyMapFilters, initMapFilters, onMapLayerToggled, updateMapFilterBadge } from './map-filters.js?v=164';
-import { destroyMapSearch, initMapSearch } from './map-search.js?v=164';
+} from './interactive-map.js?v=165';
+import { ensureMapTilesPrewarmed } from './map-warmup.js?v=165';
+import { destroyMapFilters, initMapFilters, onMapLayerToggled, updateMapFilterBadge } from './map-filters.js?v=165';
+import { destroyMapSearch, initMapSearch } from './map-search.js?v=165';
 import { nextFrame } from '../../lib/transitions.js?v=159';
-import { setPageHeaderSub } from '../../ui/page-header.js?v=159';
+import { setPageHeaderSub } from '../../ui/page-header.js?v=160';
 import {
   clearSelectedMapMarker,
   getSelectedTravelId,
@@ -32,10 +32,10 @@ import {
   setMapMarkerSelectionPrunedHandler,
   setSelectedMapMarker,
   tryInitialMapFit,
-} from './map-markers.js?v=164';
-import { isMapPinMoveActive, startMapPinMove, stopMapPinMove } from './map-pin-move.js?v=164';
-import { initMapTravelModeControls } from './map-travel-mode.js?v=164';
-import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js?v=159';
+} from './map-markers.js?v=165';
+import { isMapPinMoveActive, startMapPinMove, stopMapPinMove } from './map-pin-move.js?v=165';
+import { initMapTravelModeControls } from './map-travel-mode.js?v=165';
+import { destroyCategoryDetailModals, initCategoryDetailModals } from '../../ui/category-detail-registry.js?v=160';
 
 const MAP_DETAIL_CATEGORIES = ['activities', 'restaurants', 'travels'];
 
@@ -252,27 +252,25 @@ function handleMarkerClick({ categoryId, itemId }) {
 
 function openMapFocusFromHash(map) {
   const focus = getMapPlaceFromHash();
-  if (!focus) return;
-
-  clearMapPlaceHash();
+  if (!focus) return false;
 
   if (focus.move) {
     const item = findCachedItemById(focus.categoryId, focus.itemId);
-    if (item) {
-      const handlers = createMapPinMoveHandlers(focus.categoryId, focus.itemId, { from: focus.from });
-      void startMapPinMove({
-        map,
-        categoryId: focus.categoryId,
-        item,
-        ...handlers,
-      });
-      return;
-    }
-    devWarn('move pin: item introuvable', focus);
-    return;
+    if (!item) return false;
+    clearMapPlaceHash();
+    const handlers = createMapPinMoveHandlers(focus.categoryId, focus.itemId, { from: focus.from });
+    void startMapPinMove({
+      map,
+      categoryId: focus.categoryId,
+      item,
+      ...handlers,
+    });
+    return true;
   }
 
-  openMapItemDetail(focus.categoryId, focus.itemId);
+  const opened = openMapItemDetail(focus.categoryId, focus.itemId);
+  if (opened) clearMapPlaceHash();
+  return opened;
 }
 
 function handleMarkersReady(map) {
@@ -307,8 +305,10 @@ export async function initMapPage(user, { addItemModal: sharedModal } = {}) {
   resetMapPageFit();
   stopMapPinMove({ restore: false });
 
-  await initCustomOptions();
-  await ensureMapDataReady();
+  void initCustomOptions();
+  const mapDataReady = ensureMapDataReady().catch((error) => {
+    devWarn(error?.message || error);
+  });
 
   addItemModal = sharedModal ?? initAddItem({
     user,
@@ -333,7 +333,7 @@ export async function initMapPage(user, { addItemModal: sharedModal } = {}) {
   updateHeaderSub();
   syncMapTravelFocusChip();
 
-  await ensureMapTilesPrewarmed();
+  void ensureMapTilesPrewarmed();
 
   await initInteractiveMap({
     signal: pageAbort.signal,
@@ -343,6 +343,17 @@ export async function initMapPage(user, { addItemModal: sharedModal } = {}) {
     onTravelModeToggle: (opts) => travelModeControls?.toggleTravelMode(opts),
   });
   if (pageAbort?.signal.aborted) return;
+
+  void mapDataReady.then(() => {
+    if (pageAbort?.signal.aborted) return;
+    handleMapDataChanged();
+    const map = getInteractiveMap();
+    if (map && getMapPlaceFromHash() && !openMapFocusFromHash(map)) {
+      const focus = getMapPlaceFromHash();
+      clearMapPlaceHash();
+      if (focus?.move) devWarn('move pin: item introuvable', focus);
+    }
+  });
 
   const map = getInteractiveMap();
   const controlsRoot = document.getElementById('map-controls');

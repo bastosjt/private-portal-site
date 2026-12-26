@@ -2,7 +2,7 @@
 
 Application web privée à deux. Idées, lieux et envies communes, synchronisés en temps réel, avec carte interactive.
 
-**Version** `2.8.1` · SPA JavaScript, Firebase, MapLibre · GitHub Pages
+**Version** `2.8.2` · SPA JavaScript, Firebase, MapLibre · GitHub Pages
 
 ## Fonctionnalités
 
@@ -49,6 +49,17 @@ python3 -m http.server 8080
 
 ## Versions
 
+### 2.8.2
+
+- Splash fixe au démarrage, sans laisser voir l’écran suivant
+- Le splash se termine quand l’accueil est prêt, animation de fin comprise
+- Démarrage et changements de page plus rapides
+- Squelette de la carte d’accueil à la même taille que la carte chargée
+- iPhone, app installée : nav et modales jusqu’au bord bas de l’écran
+
+<details>
+<summary>Versions précédentes</summary>
+
 ### 2.8.1
 
 - Chargement plus léger : styles différés, pages préchargées, carte préchauffée
@@ -57,9 +68,6 @@ python3 -m http.server 8080
 - Voyages : Liste / Carte au-dessus des destinations, carte avec le chargement de la carte interactive
 - Téléphone : barre du bas collée au bord de l’écran
 - Modales du bas : fond continu jusqu’en bas de l’écran
-
-<details>
-<summary>Versions précédentes</summary>
 
 ### 2.8.0
 

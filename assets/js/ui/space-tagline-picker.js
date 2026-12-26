@@ -1,7 +1,7 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
-import { SETTINGS_THEME } from '../config.js?v=160';
-import { APP_TAGLINE } from '../config.js?v=160';
-import { getSpaceTagline, setSpaceTagline } from '../lib/space-settings.js?v=159';
+import { SETTINGS_THEME } from '../config.js?v=165';
+import { APP_TAGLINE } from '../config.js?v=165';
+import { getSpaceTagline, setSpaceTagline } from '../lib/space-settings.js?v=160';
 import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
 import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
 import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js?v=159';

@@ -1,15 +1,16 @@
-import { APP_NAME, SPLASH_MIN_DURATION_MS } from '../config.js?v=160';
+import { APP_NAME, SPLASH_MIN_DURATION_MS } from '../config.js?v=165';
 import { createLoveHeartsController } from '../lib/love-hearts.js?v=159';
 import { waitForTransition } from '../lib/transitions.js?v=159';
 
-export const SPLASH_FADE_MS = 280;
-const SPLASH_PROGRESS_SETTLE_MS = 250;
-/** Durée visuelle de l’anneau de fin (CSS splash). */
-const SPLASH_RINGS_MS = 700;
+export const SPLASH_FADE_MS = 120;
+/** Anneau + pulse de fin. */
+const SPLASH_RINGS_MS = 1000;
 
 let splashStartedAt = 0;
 let splashLoveController = null;
 let splashProgress = 0;
+let splashLayoutLocked = false;
+let splashLockedCenterY = 0;
 
 /**
  * xPct / yPct : position absolue (% viewport, coin supérieur gauche).
@@ -144,10 +145,117 @@ export function setSplashProgress(ratio) {
   if (progressEl) progressEl.style.strokeDashoffset = String(100 - pct);
 }
 
+function isStandaloneDisplay() {
+  return window.navigator.standalone === true
+    || window.matchMedia('(display-mode: standalone)').matches
+    || window.matchMedia('(display-mode: fullscreen)').matches;
+}
+
+function readSplashViewport() {
+  const viewport = window.visualViewport;
+  const width = Math.round(viewport?.width || window.innerWidth || document.documentElement.clientWidth || 0);
+  let height = Math.round(viewport?.height || window.innerHeight || document.documentElement.clientHeight || 0);
+
+  // Portrait installé : le viewport peut manquer la barre d’état, le centre final est celui de l’écran.
+  if (isStandaloneDisplay() && window.innerHeight >= window.innerWidth) {
+    const screenH = Math.round(window.screen?.height || 0);
+    const delta = screenH - height;
+    if (delta > 0 && delta <= 80) height = screenH;
+  }
+
+  return { width, height };
+}
+
+let splashViewportFollowBound = false;
+let splashLockedHeight = 0;
+
+function recenterSplashLayout() {
+  const splash = document.getElementById('splash-view');
+  const content = splash?.querySelector('.splash-content');
+  if (!splash || !content || splash.classList.contains('hidden')) return;
+
+  const { height } = readSplashViewport();
+  if (!height) return;
+
+  splashLayoutLocked = true;
+  splashLockedHeight = height;
+  splashLockedCenterY = Math.round(height / 2);
+
+  content.style.position = 'fixed';
+  content.style.left = '50%';
+  content.style.top = `${splashLockedCenterY}px`;
+  content.style.transform = 'translate(-50%, -50%)';
+}
+
+function followStandaloneViewportGrow() {
+  if (!isStandaloneDisplay() || splashViewportFollowBound) return;
+  splashViewportFollowBound = true;
+
+  const sync = () => {
+    const splash = document.getElementById('splash-view');
+    if (!splash || splash.classList.contains('hidden') || splash.classList.contains('is-exiting')) return;
+    const { height } = readSplashViewport();
+    if (!height || Math.abs(height - splashLockedHeight) < 2) return;
+    recenterSplashLayout();
+  };
+
+  window.visualViewport?.addEventListener('resize', sync);
+  window.addEventListener('resize', sync);
+}
+
+/** Fige le centre du splash dès le démarrage, sans suivre les variations de viewport. */
+function lockSplashLayout({ force = false } = {}) {
+  const splash = document.getElementById('splash-view');
+  const content = splash?.querySelector('.splash-content');
+  if (!splash || !content || splash.classList.contains('hidden')) return;
+  if (splashLayoutLocked && !force) return;
+
+  const { width, height } = readSplashViewport();
+  if (!width || !height) return;
+
+  const contentRect = content.getBoundingClientRect();
+  const paintedCenterY = contentRect.height
+    ? Math.round(contentRect.top + contentRect.height / 2)
+    : Math.round(height / 2);
+
+  splashLayoutLocked = true;
+  splashLockedHeight = Math.round(window.visualViewport?.height || window.innerHeight || height);
+  splashLockedCenterY = paintedCenterY;
+
+  content.style.position = 'fixed';
+  content.style.left = '50%';
+  content.style.top = `${splashLockedCenterY}px`;
+  content.style.transform = 'translate(-50%, -50%)';
+}
+
+function unlockSplashLayout() {
+  const content = document.querySelector('.splash-content');
+  splashLayoutLocked = false;
+  splashLockedCenterY = 0;
+  splashLockedHeight = 0;
+  if (content) {
+    content.style.position = '';
+    content.style.left = '';
+    content.style.top = '';
+    content.style.transform = '';
+  }
+}
+
 export function initSplash() {
   splashStartedAt = Date.now();
   splashProgress = 0;
+  splashLayoutLocked = false;
   setSplashProgress(0);
+  lockSplashLayout({ force: true });
+  requestAnimationFrame(() => {
+    if (!splashLayoutLocked) lockSplashLayout({ force: true });
+  });
+  if (isStandaloneDisplay()) {
+    const visual = Math.round(window.visualViewport?.height || window.innerHeight || 0);
+    const { height } = readSplashViewport();
+    if (height > visual + 1) recenterSplashLayout();
+  }
+  followStandaloneViewportGrow();
 
   const titleEl = document.querySelector('.splash-title');
   const cornerRoot = document.getElementById('splash-corner-hearts');
@@ -202,7 +310,7 @@ function waitForAnimationEnd(element, fallbackMs) {
   });
 }
 
-/** Battement de fin : anneaux uniquement, puis enchaîne dès qu’ils disparaissent. */
+/** Battement de fin : l’anneau se termine, puis le pulse, sans couper l’animation. */
 async function playCompletionBeat(splash) {
   if (!splash || prefersReducedMotion()) return;
 
@@ -221,13 +329,8 @@ export async function dismissSplash() {
   if (!splash || splash.classList.contains('hidden')) return;
 
   setSplashProgress(1);
-
-  const progressEl = document.querySelector('.splash-loader-progress');
-  await Promise.all([
-    waitForMinSplashDuration(),
-    waitForTransition(progressEl, SPLASH_PROGRESS_SETTLE_MS),
-  ]);
-
+  splash.classList.add('is-complete');
+  await waitForMinSplashDuration();
   await playCompletionBeat(splash);
 
   splashLoveController?.destroy();
@@ -239,4 +342,5 @@ export async function dismissSplash() {
   splash.classList.add('hidden');
   splash.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('splash-page');
+  unlockSplashLayout();
 }

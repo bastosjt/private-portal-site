@@ -2,17 +2,17 @@ import { getPlaceAddressFieldName, getPlaceNameField, getPlaceSearchField } from
 import { buildGoogleMapsUrl, buildPlaceIdMapsUrl } from './google-maps-url.js?v=159';
 import { populatePriceRangeFields } from './form-price-field.js?v=159';
 import { updatePlaceNameFieldIcon } from './form-name-field.js?v=159';
-import { getFieldOptionLabel } from './custom-types.js?v=159';
+import { getFieldOptionLabel } from './custom-types.js?v=173';
 import {
   getPlaceSuggestionFieldNames,
   resolvePlaceGoogleFieldSuggestions,
   supportsPlaceFieldSuggestions,
-} from './place-google-type-mapping.js?v=159';
+} from './place-google-type-mapping.js?v=160';
 import {
   clearPlaceFieldSuggestions,
   showPlaceFieldSuggestions,
-} from '../ui/place-field-suggestions.js?v=159';
-import { setSelectFieldValue } from '../ui/select-custom.js?v=159';
+} from '../ui/place-field-suggestions.js?v=160';
+import { setSelectFieldValue } from '../ui/select-custom.js?v=160';
 
 function shouldWriteField(el, onlyEmptyFields) {
   if (!el) return false;

@@ -1,10 +1,10 @@
-import { getCategoryById, BASE_THEME } from '../config.js?v=160';
-import { initActivityDetail } from './activity-detail.js?v=159';
-import { initRestaurantDetail } from './restaurant-detail.js?v=159';
-import { initMovieDetail } from './movie-detail.js?v=159';
-import { initTravelDetail } from './travel-detail.js?v=159';
-import { initWishlistDetail } from './wishlist-detail.js?v=159';
-import { initDecorationDetail } from './decoration-detail.js?v=159';
+import { getCategoryById, BASE_THEME } from '../config.js?v=165';
+import { initActivityDetail } from './activity-detail.js?v=160';
+import { initRestaurantDetail } from './restaurant-detail.js?v=160';
+import { initMovieDetail } from './movie-detail.js?v=160';
+import { initTravelDetail } from './travel-detail.js?v=160';
+import { initWishlistDetail } from './wishlist-detail.js?v=160';
+import { initDecorationDetail } from './decoration-detail.js?v=160';
 
 const DETAIL_INIT_BY_CATEGORY = {
   activities: initActivityDetail,

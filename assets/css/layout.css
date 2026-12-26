@@ -64,8 +64,8 @@
 /* Toutes les pages : le contenu se pose, sans glisser. */
 #page-root.is-home-settle {
   transition:
-    opacity 0.42s var(--ease-premium),
-    transform 0.42s var(--ease-premium);
+    opacity 0.24s var(--ease-premium),
+    transform 0.24s var(--ease-premium);
 }
 
 #page-root.is-page-entering-home {
@@ -81,8 +81,8 @@
 #page-header-root.is-home-fade .page-header-back {
   transform-origin: left center;
   transition:
-    opacity 0.42s var(--ease-premium),
-    transform 0.42s var(--ease-premium);
+    opacity 0.24s var(--ease-premium),
+    transform 0.24s var(--ease-premium);
 }
 
 #page-header-root.is-home-fade .page-header.is-swapping .page-header-title,

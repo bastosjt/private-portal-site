@@ -40,6 +40,35 @@ body.scroll-locked {
   right: 0;
 }
 
+/*
+ * iPhone, app ajoutée à l’écran d’accueil : au lancement portrait, 100dvh
+ * s’arrête une barre d’état avant le bas. 100vh pousse iOS à remplir l’écran,
+ * et la nav comme les modales suivent le bord physique.
+ */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html,
+  body {
+    height: 100vh;
+    min-height: 100vh;
+  }
+
+  body.scroll-locked {
+    height: 100vh;
+    bottom: 0;
+  }
+}
+
+html.is-standalone,
+html.is-standalone body {
+  height: 100vh;
+  min-height: 100vh;
+}
+
+html.is-standalone body.scroll-locked {
+  height: 100vh;
+  bottom: 0;
+}
+
 .hidden {
   display: none !important;
 }

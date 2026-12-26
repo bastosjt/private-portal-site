@@ -4,8 +4,8 @@ import {
   NAV_ITEMS,
   SETTINGS_ITEM,
   SETTINGS_THEME,
-} from '../config.js?v=160';
-import { EXPLORER_ROUTE, navigate } from '../navigation/router.js?v=159';
+} from '../config.js?v=165';
+import { EXPLORER_ROUTE, navigate } from '../navigation/router.js?v=160';
 import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
 import { syncPageIntro } from './page-intro.js?v=159';
 

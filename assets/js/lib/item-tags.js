@@ -2,7 +2,7 @@
  * Tags partagés activités / restos + badge pin (priorité).
  */
 import { Binoculars, Cat, Tag } from '../vendor/lucide-subset.mjs?v=159';
-import { getFieldOptionLabel } from './custom-types.js?v=159';
+import { getFieldOptionLabel } from './custom-types.js?v=173';
 import { renderLucideIcon } from './lucide-icon.js?v=159';
 
 /** Tags avec icône pin dédiée (ordre = priorité d’affichage). Couleur = thème catégorie. */

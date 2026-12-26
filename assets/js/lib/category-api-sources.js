@@ -8,7 +8,7 @@ import {
   getApiUsageServiceIdForName,
   getApiUsageSummary,
   onApiUsageChange,
-} from './api-usage-tracker.js?v=159';
+} from './api-usage-tracker.js?v=160';
 import {
   animateApiUsageEntrance,
   mountApiUsageDashboard,

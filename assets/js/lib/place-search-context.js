@@ -1,5 +1,5 @@
-import { findCachedItemById } from '../data/appDataCache.js?v=159';
-import { getActiveTravelId } from '../lib/space-settings.js?v=159';
+import { findCachedItemById } from '../data/appDataCache.js?v=160';
+import { getActiveTravelId } from '../lib/space-settings.js?v=160';
 
 /** Biais doux par défaut (Paris) — ne filtre pas hors zone, aide les recherches FR. */
 const DEFAULT_PROXIMITY = '2.3522,48.8566';

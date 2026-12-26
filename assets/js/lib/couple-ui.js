@@ -1,4 +1,4 @@
-import { COUPLE_UI_ENABLED } from '../config.js?v=160';
+import { COUPLE_UI_ENABLED } from '../config.js?v=165';
 
 export function isCoupleUiEnabled() {
   return COUPLE_UI_ENABLED;

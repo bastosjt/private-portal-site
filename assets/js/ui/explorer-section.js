@@ -1,13 +1,13 @@
-import { HOME_CATEGORIES, MAP_THEME } from '../config.js?v=160';
+import { HOME_CATEGORIES, MAP_THEME } from '../config.js?v=165';
 import {
   countGeolocatedPlacesFromCache,
   getCachedItems,
   getCollectionCountFromCache,
-} from '../data/appDataCache.js?v=159';
+} from '../data/appDataCache.js?v=160';
 import { escapeHtml } from '../lib/escape-html.js?v=159';
 import { isTravelLinkedItem } from '../lib/travel-link.js?v=159';
 import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
-import { sidebarIcon } from './sidebar.js?v=159';
+import { sidebarIcon } from './sidebar.js?v=160';
 
 export const EXPLORER_SEARCH_HTML = `
       <div class="map-search explorer-search" id="explorer-search">

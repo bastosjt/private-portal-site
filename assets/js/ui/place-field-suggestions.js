@@ -1,11 +1,11 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
-import { getFieldOptionLabel } from '../lib/custom-types.js?v=159';
+import { getFieldOptionLabel } from '../lib/custom-types.js?v=173';
 import {
   getPlaceSuggestionFieldNames,
   resolvePlaceGoogleFieldSuggestions,
   supportsPlaceFieldSuggestions,
-} from '../lib/place-google-type-mapping.js?v=159';
-import { setSelectFieldValue } from './select-custom.js?v=159';
+} from '../lib/place-google-type-mapping.js?v=160';
+import { setSelectFieldValue } from './select-custom.js?v=160';
 import { applyPlaceTypeVisuals } from '../lib/place-type-visuals.js?v=159';
 
 function getSelectFieldWrap(form, fieldName) {

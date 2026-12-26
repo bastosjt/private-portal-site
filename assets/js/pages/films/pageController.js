@@ -1,7 +1,7 @@
-import { getCategoryById } from '../../config.js?v=160';
+import { getCategoryById } from '../../config.js?v=165';
 import { renderMovieTypeIcon } from './IconsType.js?v=159';
-import { initMovieDetail } from '../../ui/movie-detail.js?v=159';
-import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=159';
+import { initMovieDetail } from '../../ui/movie-detail.js?v=160';
+import { createListPageController, DEFAULT_SORT_OPTIONS } from '../shared/listPageController.js?v=173';
 import {
   createListFilterSections,
   createListPageLabels,

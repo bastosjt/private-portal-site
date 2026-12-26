@@ -1,9 +1,9 @@
-import { getCategoryById } from '../config.js?v=160';
+import { getCategoryById } from '../config.js?v=165';
 import { devError } from '../lib/dev-log.js?v=159';
 import { updateItem, deleteItem } from '../firebase/firestore.js?v=159';
-import { syncCachedItemWrite } from '../data/appDataCache.js?v=159';
+import { syncCachedItemWrite } from '../data/appDataCache.js?v=160';
 import { formatItemPrice, formatPrice, hasItemPrice } from '../lib/price-format.js?v=159';
-import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js?v=159';
+import { getFieldOptionLabel, initCustomOptions } from '../lib/custom-types.js?v=173';
 import { waitForTransition, nextFrame } from '../lib/transitions.js?v=159';
 import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
 import { sanitizeHttpsUrl, sanitizeImageUrl } from '../lib/safe-url.js?v=159';
@@ -17,9 +17,9 @@ import {
   wireModalDragClose,
   wrapDetailContentHtml,
   confirmItemDeletion,
-} from './item-detail-shared.js?v=159';
+} from './item-detail-shared.js?v=160';
 import { renderWishlistPriorityIcon } from '../pages/wishlist/IconsType.js?v=159';
-import { createDetailImageMediaLoader } from './place-detail-media-loader.js?v=159';
+import { createDetailImageMediaLoader } from './place-detail-media-loader.js?v=160';
 import {
   createDetailListSelection,
   renderDetailMediaBlock,
@@ -27,7 +27,7 @@ import {
   renderDetailPlaceMedia,
   revealDetailPlacePhoto,
   showDetailMediaIconFallback,
-} from './category-detail-layout.js?v=159';
+} from './category-detail-layout.js?v=160';
 
 const COLLECTION = 'wishlist';
 const DONE_LABELS = getCategoryDoneToggleLabels('wishlist');

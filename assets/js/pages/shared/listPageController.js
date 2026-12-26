@@ -1,10 +1,10 @@
-import { getCategoryById, getUserDisplayName, MAP_ACCENT } from '../../config.js?v=160';
-import { getListPreferences, saveListPreferences } from '../../lib/user-profile.js?v=159';
+import { getCategoryById, getUserDisplayName, MAP_ACCENT } from '../../config.js?v=165';
+import { getListPreferences, saveListPreferences } from '../../lib/user-profile.js?v=160';
 import { formatItemPrice, formatListItemPrice, compareItemsByPrice } from '../../lib/price-format.js?v=159';
-import { ensureItems, hasCachedItems, getCachedItems, findCachedItemById } from '../../data/appDataCache.js?v=159';
-import { sidebarIcon } from '../../ui/sidebar.js?v=159';
+import { ensureItems, hasCachedItems, getCachedItems, findCachedItemById } from '../../data/appDataCache.js?v=160';
+import { sidebarIcon } from '../../ui/sidebar.js?v=160';
 import { renderEmptyStateHtml, renderEmptyStateCta } from '../../ui/empty-state.js?v=159';
-import { initAddItem } from '../../ui/add-item.js?v=159';
+import { initAddItem } from '../../ui/add-item.js?v=160';
 import { initListFilters } from '../../ui/list-filters.js?v=159';
 import {
   cleanupPickRollAnimation,
@@ -12,7 +12,7 @@ import {
   syncPickInnerLayout,
 } from '../../ui/pick-roll-animation.js?v=159';
 import { renderPickLocationLine, renderPickPeriodLabel } from '../../ui/pick-result-display.js?v=159';
-import { getCategoryFieldOptions, getFieldOptionLabel, initCustomOptions } from '../../lib/custom-types.js?v=159';
+import { getCategoryFieldOptions, getFieldOptionLabel, initCustomOptions } from '../../lib/custom-types.js?v=173';
 import { shouldShowInGlobalCategoryList } from '../../lib/travel-link.js?v=159';
 import {
   addTodayPick,
@@ -25,7 +25,7 @@ import {
   MAX_DAILY_PICKS,
   resetTodayPicks,
 } from '../../firebase/dailyPicks.js?v=159';
-import { buildFieldFilterOptions } from './filterOptions.js?v=159';
+import { buildFieldFilterOptions } from './filterOptions.js?v=160';
 import { renderListToolbarHtml } from './listLayoutToolbar.js?v=159';
 import { normalizeSearchText } from '../../lib/normalize-search.js?v=159';
 import { escapeHtml } from '../../lib/escape-html.js?v=159';
@@ -35,8 +35,8 @@ import {
   getRouteFromHash,
   getPlaceFromHash,
   clearPlaceHash,
-} from '../../navigation/router.js?v=159';
-import { setPageHeaderSub } from '../../ui/page-header.js?v=159';
+} from '../../navigation/router.js?v=160';
+import { setPageHeaderSub } from '../../ui/page-header.js?v=160';
 import { nextFrame, waitForTransition } from '../../lib/transitions.js?v=159';
 import { swapViewPanels, resetViewSwap } from '../../ui/view-panel-swap.js?v=159';
 
@@ -1543,7 +1543,7 @@ export function createListPageController(config) {
 
   async function init(user, { addItemModal: sharedModal } = {}) {
     destroy();
-    await initCustomOptions();
+    void initCustomOptions();
     pageAbort = new AbortController();
     const { signal } = pageAbort;
     currentUserUid = user?.uid ?? null;
@@ -1582,7 +1582,7 @@ export function createListPageController(config) {
     });
 
     if (mapTabOptions) {
-      const { createCategoryMapTab } = await import('./category-map-tab.js?v=164');
+      const { createCategoryMapTab } = await import('./category-map-tab.js?v=165');
       categoryMapTab = createCategoryMapTab({
         ...mapTabOptions,
         categoryId,

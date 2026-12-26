@@ -1,12 +1,12 @@
 import { escapeHtml } from '../lib/escape-html.js?v=159';
-import { SETTINGS_THEME } from '../config.js?v=160';
+import { SETTINGS_THEME } from '../config.js?v=165';
 import {
   DEFAULT_PARTNER_NICKNAME_LABEL,
   getDisplayNameForUid,
   getPartnerNickname,
   getPartnerUid,
   setPartnerNickname,
-} from '../lib/user-profile.js?v=159';
+} from '../lib/user-profile.js?v=160';
 import { renderNavIcon } from '../lib/lucide-icon.js?v=159';
 import { lockScroll, unlockScroll } from '../lib/scroll-lock.js?v=159';
 import { MODAL_DRAG_HANDLE_HTML, wireModalDragClose } from '../lib/modal-drag-close.js?v=159';

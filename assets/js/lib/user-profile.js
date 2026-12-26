@@ -1,4 +1,4 @@
-import { DEFAULT_APP_THEME, normalizeAppTheme } from '../config.js?v=160';
+import { DEFAULT_APP_THEME, normalizeAppTheme } from '../config.js?v=165';
 import { fetchAllUserProfiles, upsertUserProfile } from '../firebase/userProfiles.js?v=159';
 import { devWarn } from '../lib/dev-log.js?v=159';
 import {

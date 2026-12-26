@@ -1,6 +1,6 @@
 import { formatOptionLabel, formatCuisineLabel } from './options-labels.js?v=159';
 import { DEFAULT_FIELD_OPTIONS } from './field-options-defaults.js?v=159';
-import { HOME_CATEGORIES } from '../config.js?v=160';
+import { HOME_CATEGORIES } from '../config.js?v=165';
 import { fetchAllCustomOptions, persistCustomOptions } from '../firebase/firestore.js?v=159';
 
 /** Ancienne clé localStorage — migrée vers Firestore au premier chargement. */
@@ -195,7 +195,24 @@ async function migrateLegacyLocalStorage() {
 
 export async function reloadCustomOptions() {
   cache = await fetchAllCustomOptions();
+}
+
+async function finishCustomOptionsSetup() {
   await migrateStorageKeyAliases();
+
+  const initializedKeys = new Set(Object.keys(cache));
+  await migrateLegacyLocalStorage();
+
+  for (const storageKey of Object.keys(cache)) {
+    initializedKeys.add(storageKey);
+  }
+
+  await seedMissingDefaultOptions(initializedKeys);
+  await mergeMissingDefaultOptions();
+  await migrateRestaurantGastronomiqueType();
+  await removeRetiredActivityCategories();
+  await fixRestaurantCuisineLabels();
+  await removeRetiredRestaurantOptions();
 }
 
 export async function initCustomOptions() {
@@ -203,21 +220,7 @@ export async function initCustomOptions() {
 
   initPromise = (async () => {
     await reloadCustomOptions();
-    await migrateStorageKeyAliases();
-
-    const initializedKeys = new Set(Object.keys(cache));
-    await migrateLegacyLocalStorage();
-
-    for (const storageKey of Object.keys(cache)) {
-      initializedKeys.add(storageKey);
-    }
-
-    await seedMissingDefaultOptions(initializedKeys);
-    await mergeMissingDefaultOptions();
-    await migrateRestaurantGastronomiqueType();
-    await removeRetiredActivityCategories();
-    await fixRestaurantCuisineLabels();
-    await removeRetiredRestaurantOptions();
+    void finishCustomOptionsSetup().catch(() => {});
   })();
 
   return initPromise;

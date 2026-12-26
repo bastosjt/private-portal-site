@@ -1,4 +1,4 @@
-import { revokePlaceDetailMediaUrl } from '../lib/google-place-photo.js?v=159';
+import { revokePlaceDetailMediaUrl } from '../lib/google-place-photo.js?v=160';
 import { isPlacePhotoPreloaded, preloadPlacePhotoUrl } from '../lib/place-photo-prefetch.js?v=159';
 import { devWarn } from '../lib/dev-log.js?v=159';
 

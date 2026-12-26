@@ -1,4 +1,4 @@
-import { renderListOnlyCategoryPageView } from '../shared/categoryListPageTemplate.js?v=159';
+import { renderListOnlyCategoryPageView } from '../shared/categoryListPageTemplate.js?v=160';
 
 export const FILMS_VIEW_HTML = renderListOnlyCategoryPageView({
   categoryId: 'movies',

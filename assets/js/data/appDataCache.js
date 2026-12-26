@@ -1,12 +1,12 @@
-import { HOME_CATEGORIES } from '../config.js?v=160';
+import { HOME_CATEGORIES } from '../config.js?v=165';
 import { fetchAllItems } from '../firebase/firestore.js?v=159';
 import { loadDailyPicks, resetDailyPicksLoadState } from '../firebase/dailyPicks.js?v=159';
 import { getStraightLineDistanceKm } from '../lib/geo-utils.js?v=159';
-import { hasActivityLimitedDuration } from '../pages/activites/scheduleDisplay.js?v=159';
+import { hasActivityLimitedDuration } from '../pages/activites/scheduleDisplay.js?v=160';
 import { getItemLocationLabel } from '../lib/item-location.js?v=159';
-import { initSpaceSettings, clearSpaceSettingsCache } from '../lib/space-settings.js?v=159';
+import { initSpaceSettings, clearSpaceSettingsCache } from '../lib/space-settings.js?v=160';
 import { shouldShowInGlobalCategoryList } from '../lib/travel-link.js?v=159';
-import { normalizeItemTags } from '../lib/item-tags.js?v=159';
+import { normalizeItemTags } from '../lib/item-tags.js?v=160';
 import { Timestamp } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
 
 export const ITEM_COLLECTIONS = HOME_CATEGORIES.map((cat) => cat.id);

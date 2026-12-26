@@ -1,5 +1,5 @@
-import { getPartnerUid, getPartnerBadgeLabel, getDisplayNameForUid, DEFAULT_PARTNER_NICKNAME_LABEL } from '../../lib/user-profile.js?v=159';
-import { getItemAuthorUid } from '../../ui/item-author.js?v=159';
+import { getPartnerUid, getPartnerBadgeLabel, getDisplayNameForUid, DEFAULT_PARTNER_NICKNAME_LABEL } from '../../lib/user-profile.js?v=160';
+import { getItemAuthorUid } from '../../ui/item-author.js?v=160';
 
 export const AUTHOR_FILTER_OPTIONS = [
   { value: 'mine', label: 'Moi', ariaLabel: 'Mes envies' },

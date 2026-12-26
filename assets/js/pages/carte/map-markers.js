@@ -1,23 +1,23 @@
-import { getMapMarkersFromCache } from '../../data/appDataCache.js?v=159';
-import { getPinTagValue, getTagBadgeImageId } from '../../lib/item-tags.js?v=159';
+import { getMapMarkersFromCache } from '../../data/appDataCache.js?v=160';
+import { getPinTagValue, getTagBadgeImageId } from '../../lib/item-tags.js?v=160';
 import { getTravelLinkId, isTravelLinkedItem } from '../../lib/travel-link.js?v=159';
 import { devWarn } from '../../lib/dev-log.js?v=159';
 import { getLngLatDeltaForRadiusKm, getStraightLineDistanceKm } from '../../lib/geo-utils.js?v=159';
-import { getUserLocationLngLat } from '../../lib/user-location.js?v=159';
+import { getUserLocationLngLat } from '../../lib/user-location.js?v=160';
 import {
   ensureMapMarkerImages,
   getMarkerIconImageId,
   bindMapMarkerImageFallback,
   MAP_MARKER_DONE_BADGE_ID,
   MAP_MARKER_LIMITED_BADGE_ID,
-} from './map-marker-images.js?v=159';
+} from './map-marker-images.js?v=160';
 import {
   ensureTravelZoneLayers,
   resetTravelZonesState,
   syncTravelZoneVisibility,
   syncTravelZones,
   warmupTravelBoundaries,
-} from './map-travel-zones.js?v=159';
+} from './map-travel-zones.js?v=160';
 
 const MAP_FALLBACK_CENTER = [2.3522, 48.8566]; // Paris
 const MAP_LOCAL_RADIUS_KM = 2;
